@@ -695,16 +695,94 @@
 
     .biz-row {
       padding: 14px 0;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), opacity 0.16s var(--ease-out);
     }
 
     .biz-row:first-child { padding-top: 2px; }
     .biz-row:last-child { padding-bottom: 2px; }
     .biz-row + .biz-row { border-top: 1px solid var(--border); }
 
+    .biz-row.biz-selectable {
+      cursor: pointer;
+      margin: 0 -10px;
+      padding: 12px 10px 12px 13px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid transparent;
+    }
+
+    .biz-row.biz-selectable:hover {
+      background: var(--bg-hover);
+      border-top-color: transparent;
+    }
+
+    .biz-row.biz-selectable:hover + .biz-row {
+      border-top-color: transparent;
+    }
+
+    .biz-row.biz-selectable:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .biz-row.biz-selectable.is-selected {
+      border-top-color: transparent;
+    }
+
+    .biz-row.biz-selectable.is-selected + .biz-row {
+      border-top-color: transparent;
+    }
+
+    .biz-row.biz-selectable.is-selected-blue {
+      background: var(--bg-incheon);
+      border-left-color: var(--accent-blue);
+    }
+
+    .biz-row.biz-selectable.is-selected-blue:hover {
+      background: var(--bg-incheon);
+      filter: brightness(0.97);
+    }
+
+    [data-theme="dark"] .biz-row.biz-selectable.is-selected-blue:hover {
+      filter: brightness(1.1);
+    }
+
+    .biz-row.biz-selectable.is-selected-blue .biz-row-name {
+      color: var(--accent-blue);
+    }
+
+    .biz-row.biz-selectable.is-selected-teal {
+      background: rgba(15, 118, 110, 0.08);
+      border-left-color: var(--accent-teal);
+    }
+
+    .biz-row.biz-selectable.is-selected-teal:hover {
+      background: rgba(15, 118, 110, 0.12);
+    }
+
+    [data-theme="dark"] .biz-row.biz-selectable.is-selected-teal {
+      background: rgba(20, 184, 166, 0.14);
+    }
+
+    [data-theme="dark"] .biz-row.biz-selectable.is-selected-teal:hover {
+      background: rgba(20, 184, 166, 0.2);
+    }
+
+    .biz-row.biz-selectable.is-selected-teal .biz-row-name {
+      color: var(--accent-teal);
+    }
+
+    .biz-row.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .biz-row.biz-selectable.is-dimmed:hover {
+      opacity: 0.9;
+    }
+
     .biz-row-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       margin-bottom: 8px;
     }
@@ -713,13 +791,35 @@
       font-size: var(--fs-body);
       font-weight: 700;
       color: var(--text-primary);
+      word-break: keep-all;
     }
 
     .biz-row-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: var(--fs-sm);
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
+
+    .biz-selected-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .biz-selected-pill.blue { background: var(--accent-blue); }
+    .biz-selected-pill.teal { background: var(--accent-teal); }
+
+    [data-theme="dark"] .biz-selected-pill.blue { color: #0b1120; }
+    [data-theme="dark"] .biz-selected-pill.teal { color: #0b1120; }
 
     .biz-row-stats {
       display: grid;
@@ -839,8 +939,8 @@
     <div class="container control-inner">
       <div class="biz-switcher" role="tablist" aria-label="사업명 전환">
         <button type="button" role="tab" aria-selected="true" class="biz-btn active" data-biz="ALL">안전일터 조성지원 사업(건설업) 합계</button>
-        <button type="button" role="tab" aria-selected="false" class="biz-btn" data-biz="B">건설업 산재예방 안전시설 지원 사업</button>
-        <button type="button" role="tab" aria-selected="false" class="biz-btn" data-biz="IG">소규모 특화 안전일터 조성지원(떨어짐)</button>
+        <button type="button" role="tab" aria-selected="false" class="biz-btn" data-biz="B" title="다시 클릭하면 선택이 취소되어 합계로 돌아갑니다">건설업 산재예방 안전시설 지원 사업</button>
+        <button type="button" role="tab" aria-selected="false" class="biz-btn" data-biz="IG" title="다시 클릭하면 선택이 취소되어 합계로 돌아갑니다">소규모 특화 안전일터 조성지원(떨어짐)</button>
       </div>
       <div class="filter-controls">
         <select id="region-filter" class="select-input" aria-label="광역권 필터">
@@ -1552,12 +1652,23 @@
             : d.ig_subtypes;
         const igScopeTag = state.region === "ALL" ? "전국" : getRegionLabel(state.region);
 
-        $("#biz-breakdown-sub").textContent = `${state.region === "ALL" ? "전국 합계" : getRegionLabel(state.region)} 기준 · 단위: ${unitSuffixLabel()}`;
+        const isSelB = state.biz === "B";
+        const isSelIG = state.biz === "IG";
+        const clsB = isSelB ? "is-selected is-selected-blue" : isSelIG ? "is-dimmed" : "";
+        const clsIG = isSelIG ? "is-selected is-selected-teal" : isSelB ? "is-dimmed" : "";
+        const clsIGSub = isSelB ? "is-dimmed" : "";
+
+        const pctB = ((scopeB.target / scopeAll.target) * 100).toFixed(1);
+        const pctIG = ((scopeIG.target / scopeAll.target) * 100).toFixed(1);
+
+        $("#biz-breakdown-sub").textContent = `${state.region === "ALL" ? "전국 합계" : getRegionLabel(state.region)} 기준 · 클릭 시 사업 필터 (재클릭 해제)`;
         $("#biz-breakdown").innerHTML = `
-          <div class="biz-row">
+          <div class="biz-row biz-selectable ${clsB}" data-biz="B" role="button" tabindex="0" aria-pressed="${isSelB ? "true" : "false"}" title="클릭 시 건설업 산재예방 안전시설 필터 적용 (다시 클릭 시 해제)">
             <div class="biz-row-head">
               <span class="biz-row-name">2-1. 건설업 산재예방 안전시설 (B)</span>
-              <span class="biz-row-meta num" style="color:var(--accent-blue)">${((scopeB.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
+              <span class="biz-row-meta num" style="color:var(--accent-blue)">
+                ${isSelB ? `<span class="biz-selected-pill blue">선택</span>${pctB}%` : `${pctB}% 비중`}
+              </span>
             </div>
             <div class="biz-row-stats num">
               <div><span>목표</span><strong>${fmtMoney(scopeB.target)}</strong></div>
@@ -1567,10 +1678,12 @@
             <div class="progress-track" style="margin-top:8px"><div class="progress-fill teal" style="width:${Math.min(100, scopeB.payment_rate).toFixed(1)}%"></div></div>
           </div>
 
-          <div class="biz-row">
+          <div class="biz-row biz-selectable ${clsIG}" data-biz="IG" role="button" tabindex="0" aria-pressed="${isSelIG ? "true" : "false"}" title="클릭 시 소규모 특화(떨어짐) 필터 적용 (다시 클릭 시 해제)">
             <div class="biz-row-head">
               <span class="biz-row-name">2-2. 소규모 특화(떨어짐) (I+G)</span>
-              <span class="biz-row-meta num" style="color:var(--accent-teal)">${((scopeIG.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
+              <span class="biz-row-meta num" style="color:var(--accent-teal)">
+                ${isSelIG ? `<span class="biz-selected-pill teal">선택</span>${pctIG}%` : `${pctIG}% 비중`}
+              </span>
             </div>
             <div class="biz-row-stats num">
               <div><span>목표</span><strong>${fmtMoney(scopeIG.target)}</strong></div>
@@ -1580,7 +1693,7 @@
             <div class="progress-track" style="margin-top:8px"><div class="progress-fill teal" style="width:${Math.min(100, scopeIG.payment_rate).toFixed(1)}%"></div></div>
           </div>
 
-          <div class="biz-row">
+          <div class="biz-row ${clsIGSub}">
             <div class="biz-row-head">
               <span class="biz-row-name">소규모 특화 세부 유형 (${escapeHtml(igScopeTag)})</span>
               <span class="biz-row-meta" style="color:var(--text-muted)">I 신속 · G 상시</span>
@@ -1599,6 +1712,21 @@
             </div>
           </div>
         `;
+
+        $$("#biz-breakdown .biz-selectable").forEach((row) => {
+          row.addEventListener("click", () => {
+            setBizFilter(row.dataset.biz, { toggle: true });
+          });
+          row.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              const key = row.dataset.biz;
+              setBizFilter(key, { toggle: true });
+              const nextEl = $(`#biz-breakdown .biz-selectable[data-biz="${key}"]`);
+              if (nextEl) nextEl.focus();
+            }
+          });
+        });
 
         // 3. Regional Summary Table (Unified Column Order)
         const tbody = $("#table-regions tbody");
@@ -2196,16 +2324,21 @@
         });
       }
 
+      function setBizFilter(bizKey, { toggle = false } = {}) {
+        const next = toggle && bizKey !== "ALL" && state.biz === bizKey ? "ALL" : bizKey;
+        state.biz = next;
+        $$(".biz-btn").forEach((b) => {
+          const active = b.dataset.biz === next;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderAll();
+      }
+
       function bindEvents() {
         $$(".biz-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            state.biz = btn.dataset.biz;
-            $$(".biz-btn").forEach((b) => {
-              const active = b === btn;
-              b.classList.toggle("active", active);
-              b.setAttribute("aria-selected", active ? "true" : "false");
-            });
-            renderAll();
+            setBizFilter(btn.dataset.biz, { toggle: true });
           });
         });
 
