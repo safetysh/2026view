@@ -1,7 +1,7 @@
 window.__DASHBOARD_DATA__ = {
   "meta": {
     "title": "2026년 안전일터 조성지원 사업(건설업) 전국 실적 통합 대시보드",
-    "generated_at": "2026-12-01T03:40:55Z",
+    "generated_at": "2026-12-01T04:54:43Z",
     "data_as_of": "2026-11-30",
     "max_dates": {
       "접수일": "2026-12-01",
@@ -498,7 +498,7 @@ window.__DASHBOARD_DATA__ = {
     {
       "region": "인천광역본부",
       "short": "인천권역",
-      "cap_rate": 140,
+      "cap_rate": 120,
       "org_count": 4,
       "orgs": [
         "인천광역본부",
@@ -1705,7 +1705,7 @@ window.__DASHBOARD_DATA__ = {
       "region": "인천광역본부",
       "region_short": "인천권역",
       "org": "인천광역본부",
-      "cap_rate": 140,
+      "cap_rate": 120,
       "metrics": {
         "ALL": {
           "target": 3120000000,
@@ -1759,7 +1759,7 @@ window.__DASHBOARD_DATA__ = {
       "region": "인천광역본부",
       "region_short": "인천권역",
       "org": "경기북부지사",
-      "cap_rate": 140,
+      "cap_rate": 120,
       "metrics": {
         "ALL": {
           "target": 2280000000,
@@ -1813,7 +1813,7 @@ window.__DASHBOARD_DATA__ = {
       "region": "인천광역본부",
       "region_short": "인천권역",
       "org": "고양파주지사",
-      "cap_rate": 140,
+      "cap_rate": 120,
       "metrics": {
         "ALL": {
           "target": 1600000000,
@@ -1867,7 +1867,7 @@ window.__DASHBOARD_DATA__ = {
       "region": "인천광역본부",
       "region_short": "인천권역",
       "org": "경기중부지사",
-      "cap_rate": 140,
+      "cap_rate": 120,
       "metrics": {
         "ALL": {
           "target": 1370000000,
