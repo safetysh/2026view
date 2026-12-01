@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 안전일터 조성지원 사업(건설업) 전국 실적 통합 대시보드</title>
+  <meta name="description" content="2026년 안전일터 조성지원 사업(건설업) 전국 7개 광역권 · 31개 일선기관 사업실적, 월별 추이, 특이사업장 감액 및 선지급 모니터링 통합 대시보드" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316325c'/%3E%3Crect x='6' y='16' width='5' height='10' rx='1.5' fill='%2360a5fa'/%3E%3Crect x='13.5' y='10' width='5' height='16' rx='1.5' fill='%23ffffff'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1.5' fill='%232dd4bf'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-canvas: #f3f5f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --bg-incheon: #eff6ff;
+      --bg-total: #e8f0fe;
+      --border: #dfe5ee;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-navy: #16325c;
+      --brand-navy-2: #1f487e;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: #dbeafe;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #ccfbf1;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fef3c7;
+      --accent-red: #b91c1c;
+      --accent-red-soft: #fee2e2;
+      --accent-slate: #475569;
+      --chart-target: #cbd5e1;
+      --chart-decision: #1d4ed8;
+      --chart-payment: #0f766e;
+      --chart-grid: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #182234;
+      --bg-hover: #1e293b;
+      --bg-incheon: #132541;
+      --bg-total: #162a47;
+      --border: #243044;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --brand-navy: #0f1e36;
+      --brand-navy-2: #1b365d;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: rgba(59, 130, 246, 0.18);
+      --accent-teal: #2dd4bf;
+      --accent-teal-soft: rgba(20, 184, 166, 0.18);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(245, 158, 11, 0.18);
+      --accent-red: #f87171;
+      --accent-red-soft: rgba(239, 68, 68, 0.2);
+      --accent-slate: #94a3b8;
+      --chart-target: #475569;
+      --chart-decision: #3b82f6;
+      --chart-payment: #14b8a6;
+      --chart-grid: #1e293b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-navy-2) 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 0;
+    }
+
+    .header-title-wrap h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .header-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent-blue); }
+
+    /* Sticky Control Bar */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .biz-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .biz-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .biz-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .biz-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.24);
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-input, .text-input {
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .select-input:focus, .text-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .segmented button + button {
+      border-left: 1px solid var(--border);
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--accent-blue);
+    }
+
+    /* Main Content */
+    main {
+      padding: 20px 0 48px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+    }
+
+    .kpi-sub-won {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .kpi-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .kpi-footer strong { color: var(--text-primary); font-weight: 700; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
+    .badge-teal { background: var(--accent-teal-soft); color: var(--accent-teal); }
+    .badge-amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .badge-red { background: var(--accent-red-soft); color: var(--accent-red); }
+    .badge-slate { background: var(--bg-hover); color: var(--text-secondary); }
+
+    /* Progress bars */
+    .progress-track {
+      position: relative;
+      height: 8px;
+      background: var(--bg-hover);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.blue { background: var(--accent-blue); }
+    .progress-fill.teal { background: var(--accent-teal); }
+    .progress-fill.amber { background: var(--accent-amber); }
+    .progress-fill.red { background: var(--accent-red); }
+
+    .progress-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--text-primary);
+      opacity: 0.35;
+    }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      bottom: -2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); }
+
+    .tab-btn.active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards / Panels */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .panel-body {
+      padding: 16px 18px;
+    }
+
+    /* Two-column highlight row */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Chart Container & Tooltip */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-width: 210px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .chart-tooltip.visible { opacity: 1; }
+    .chart-tooltip .tt-title { font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; color: #ffffff; }
+    .chart-tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; }
+    .chart-tooltip .tt-label { color: #cbd5e1; }
+    .chart-tooltip .tt-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      white-space: nowrap;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: right;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    table.data-table th.col-left, table.data-table td.col-left { text-align: left; }
+    table.data-table th.col-center, table.data-table td.col-center { text-align: center; }
+
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      color: var(--text-primary);
+    }
+
+    table.data-table.compact {
+      font-size: 0.79rem;
+    }
+
+    table.data-table.compact th,
+    table.data-table.compact td {
+      padding: 7px 7px;
+    }
+
+    table.data-table tbody tr:hover { background: var(--bg-hover); }
+    table.data-table tbody tr.row-incheon { background: var(--bg-incheon); }
+    table.data-table tbody tr.row-incheon:hover { filter: brightness(0.97); }
+    table.data-table tbody tr.row-clickable { cursor: pointer; }
+    table.data-table tbody tr.row-alert { background: var(--accent-red-soft); }
+    table.data-table tbody tr.row-warn { background: var(--accent-amber-soft); }
+
+    table.data-table tfoot td {
+      background: var(--bg-total);
+      font-weight: 800;
+      border-top: 2px solid var(--border-strong);
+      border-bottom: none;
+      padding: 10px 12px;
+    }
+
+    .mini-bar-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 62px;
+    }
+
+    .mini-bar {
+      width: 56px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--bg-hover);
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* Business breakdown mini cards */
+    .biz-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .biz-mini-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .biz-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .biz-mini-name { font-size: 0.84rem; font-weight: 700; }
+
+    .biz-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.77rem;
+    }
+
+    .biz-mini-stats span { color: var(--text-muted); display: block; }
+    .biz-mini-stats strong { font-size: 0.86rem; color: var(--text-primary); }
+
+    /* Sub-tabs in Tab 4 */
+    .sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-strip {
+      padding: 10px 16px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 20px 0 28px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer-grid h4 {
+      margin: 0 0 6px;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .footer-grid p { margin: 3px 0; line-height: 1.55; }
+
+    @media print {
+      .control-bar, .header-actions, .main-tabs, .toolbar { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      body { background: #ffffff; color: #000000; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="header-title-wrap">
+        <h1>2026년 안전일터 조성지원 사업(건설업) 통합 실적 대시보드</h1>
+        <div class="header-subtitle">
+          <span>전국 7개 광역권 · 31개 일선기관 사업실적 모니터링</span>
+          <span class="meta-chip" id="meta-asof">기준일 로딩중...</span>
+          <span class="meta-chip" id="meta-privacy">사업장명 마스킹</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-header" href="./reports/전국_7개권역_2026년_사업실적_통합.xlsx" download>
+          통합 엑셀 다운로드 (.xlsx)
+        </a>
+        <button type="button" class="btn btn-header" id="btn-theme" aria-label="테마 전환">
+          다크 모드
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Filter Bar -->
+  <section class="control-bar" aria-label="사업 및 권역 필터">
+    <div class="container control-inner">
+      <div class="biz-switcher" role="tablist" aria-label="사업명 전환">
+        <button type="button" class="biz-btn active" data-biz="ALL">안전일터 조성지원 사업(건설업) 합계</button>
+        <button type="button" class="biz-btn" data-biz="B">건설업 산재예방 안전시설 지원 사업</button>
+        <button type="button" class="biz-btn" data-biz="IG">소규모 특화 안전일터 조성지원(떨어짐)</button>
+      </div>
+      <div class="filter-controls">
+        <select id="region-filter" class="select-input" aria-label="광역권 필터">
+          <option value="ALL">전국 7개 광역권 (전체 31개 기관)</option>
+        </select>
+        <div class="segmented" role="group" aria-label="금액 단위">
+          <button type="button" class="active" data-unit="eok">억원</button>
+          <button type="button" data-unit="million">백만원</button>
+          <button type="button" data-unit="won">원</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpi-grid" aria-label="핵심 성과 지표"></section>
+
+    <!-- Main View Tabs -->
+    <nav class="main-tabs" role="tablist" aria-label="분석 탭">
+      <button type="button" class="tab-btn active" data-tab="regions">1. 광역권별 총괄</button>
+      <button type="button" class="tab-btn" data-tab="institutions">2. 31개 기관별 실적·순위</button>
+      <button type="button" class="tab-btn" data-tab="monthly">3. 월별 2026 추이</button>
+      <button type="button" class="tab-btn" data-tab="risk">4. 특이사업장 · 선지급 점검</button>
+    </nav>
+
+    <!-- TAB 1: Regions -->
+    <section class="tab-panel active" id="tab-regions">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">7개 광역권 목표물량 vs 2026 결정 · 지급 현황</h2>
+              <p class="panel-subtitle" id="region-chart-sub">막대 클릭 시 해당 권역 필터 적용 · 마우스 오버 시 원 단위 상세 조회</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-target)"></i>목표(100%)</span>
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-decision)"></i>2026 결정</span>
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-payment)"></i>2026 지급</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="chart-wrap" id="region-svg-wrap"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">사업별 구성 및 집행 요약</h2>
+              <p class="panel-subtitle" id="biz-breakdown-sub">현재 선택 권역 기준 세부 사업 현황</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="biz-breakdown-list" id="biz-breakdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">광역권별 실적 총괄표</h2>
+            <p class="panel-subtitle">열 순서: 광역권 · 목표물량(100%) · 120% 결정한도 · 140% 결정한도 · 2026 결정금액 · 결정률 · 2026 지급금액 · 지급률 · 이월금액</p>
+          </div>
+          <button type="button" class="btn" id="btn-csv-regions">CSV 다운로드</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="table-regions">
+            <thead>
+              <tr>
+                <th class="col-left">광역권</th>
+                <th>목표물량(100%)</th>
+                <th>120% 결정한도</th>
+                <th>140% 결정한도</th>
+                <th>2026 결정금액</th>
+                <th>결정률</th>
+                <th>2026 지급금액</th>
+                <th>지급률</th>
+                <th>이월금액</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="note-strip">
+          <span>※ 인천광역본부(4개 기관)는 2026년 결정한도 <strong>140%</strong> 상향 운영 중 (타 6개 권역 120% 한도).</span>
+          <span>※ 2026 결정금액 = 전년이월(보조결정금액 전액) + 2026 신규 결정금액</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 31 Institutions -->
+    <section class="tab-panel" id="tab-institutions">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">전국 31개 일선기관별 실적 및 순위</h2>
+            <p class="panel-subtitle" id="inst-table-sub">기관명 기준 집계 · 정렬 및 검색 후 CSV 다운로드 지원</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-csv-inst">CSV 다운로드</button>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="sub-pills" id="inst-sort-pills">
+              <button type="button" class="pill-btn active" data-sort="order">권역순</button>
+              <button type="button" class="pill-btn" data-sort="payment_rate">지급률순</button>
+              <button type="button" class="pill-btn" data-sort="decision_rate">결정률순</button>
+              <button type="button" class="pill-btn" data-sort="decision">결정금액순</button>
+              <button type="button" class="pill-btn" data-sort="payment">지급금액순</button>
+            </div>
+            <button type="button" class="btn" id="btn-sort-dir" title="정렬 방향 전환">내림차순 ↓</button>
+          </div>
+          <div class="toolbar-group">
+            <input type="search" id="inst-search" class="text-input" placeholder="기관명 또는 권역 검색..." aria-label="기관명 검색" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="table-institutions">
+            <thead>
+              <tr>
+                <th class="col-center">순위</th>
+                <th class="col-left">기관명</th>
+                <th>목표물량(100%)</th>
+                <th>120% 결정한도</th>
+                <th>140% 결정한도</th>
+                <th>2026 결정금액</th>
+                <th>결정률</th>
+                <th>2026 지급금액</th>
+                <th>지급률</th>
+                <th>이월금액</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="note-strip">
+          <span id="inst-count-note">총 31개 기관 표시</span>
+          <span>※ 파란 배경 행은 결정한도 140% 적용 대상(인천권역 4개 기관)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Monthly 2026 Trend -->
+    <section class="tab-panel" id="tab-monthly">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">2026년 월별 신규 결정 vs 전체 지급 추이</h2>
+            <p class="panel-subtitle" id="monthly-chart-sub">2026년 1월 ~ 최신월 실적 (선지급 중복 제외 · 순지급액 기준)</p>
+          </div>
+          <div class="toolbar-group">
+            <div class="segmented" id="monthly-mode-seg">
+              <button type="button" class="active" data-mode="monthly">월별 추이</button>
+              <button type="button" data-mode="cumulative">누적 추이(이월포함)</button>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-decision)"></i><span id="legend-m-dec">월별 신규 결정</span></span>
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-payment)"></i><span id="legend-m-pay">월별 전체 지급</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="chart-wrap" id="monthly-svg-wrap"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">월별 실적 상세표</h2>
+            <p class="panel-subtitle">누적 결정금액은 전년 이월금액을 기초값으로 합산하여 연간 목표 대비 진도율을 산출</p>
+          </div>
+          <button type="button" class="btn" id="btn-csv-monthly">CSV 다운로드</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="table-monthly">
+            <thead>
+              <tr>
+                <th class="col-center">기준월</th>
+                <th>신규 결정금액</th>
+                <th>신규 결정건수</th>
+                <th>2026 지급금액</th>
+                <th>지급건수</th>
+                <th>누적 결정(이월포함)</th>
+                <th>누적 결정률</th>
+                <th>누적 지급금액</th>
+                <th>누적 지급률</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Special Reductions & Prepay Monitoring -->
+    <section class="tab-panel" id="tab-risk">
+      <!-- Special Reductions -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">특이사업장 점검 — 현장확인 감액 500만원 이상</h2>
+            <p class="panel-subtitle">보조결정금액 - 보조확정금액 ≥ 500만원 (1,000만원 초과 및 선지급 초과지급 환수 대상 별도 강조)</p>
+          </div>
+          <button type="button" class="btn" id="btn-csv-special">CSV 다운로드</button>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="sub-pills" id="special-filter-pills">
+              <button type="button" class="pill-btn active" data-sfilter="all">전체 (500만원↑)</button>
+              <button type="button" class="pill-btn" data-sfilter="over10m">1,000만원 초과만</button>
+              <button type="button" class="pill-btn" data-sfilter="overprepay">초과선지급만</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <input type="search" id="special-search" class="text-input" placeholder="지원번호 · 기관명 · 사업장 검색..." aria-label="특이사업장 검색" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table compact" id="table-special">
+            <thead>
+              <tr>
+                <th class="col-center">재정지원번호</th>
+                <th class="col-left">기관명</th>
+                <th class="col-left">사업구분</th>
+                <th class="col-left">사업장명</th>
+                <th class="col-center">결정일</th>
+                <th class="col-center">완료확인일</th>
+                <th>보조결정금액</th>
+                <th>보조확정금액</th>
+                <th>감액금액</th>
+                <th>감액률</th>
+                <th>선지급액</th>
+                <th>환수액</th>
+                <th class="col-center">상태 / 리스크</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="note-strip" id="special-summary-strip"></div>
+      </div>
+
+      <!-- Prepay Monitoring -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">2026년 선지급 후 잔금 미교부 모니터링</h2>
+            <p class="panel-subtitle">선지급 한도 70% 이내 · 현장확인 감액률 30% 초과 시 초과지급 환수 발생 위험 사전 관리</p>
+          </div>
+          <button type="button" class="btn" id="btn-csv-prepay">CSV 다운로드</button>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="sub-pills" id="prepay-filter-pills">
+              <button type="button" class="pill-btn active" data-pfilter="all">전체</button>
+              <button type="button" class="pill-btn" data-pfilter="완료확인(잔금대기)">완료확인(잔금대기)</button>
+              <button type="button" class="pill-btn" data-pfilter="투자진행중">투자진행중</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <input type="search" id="prepay-search" class="text-input" placeholder="지원번호 · 기관명 · 사업장 검색..." aria-label="선지급 검색" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table compact" id="table-prepay">
+            <thead>
+              <tr>
+                <th class="col-center">재정지원번호</th>
+                <th class="col-left">기관명</th>
+                <th class="col-left">사업구분</th>
+                <th class="col-left">사업장명</th>
+                <th class="col-center">결정일</th>
+                <th class="col-center">선지급일</th>
+                <th>보조결정금액</th>
+                <th>선지급금액</th>
+                <th>선지급률</th>
+                <th>보조확정금액</th>
+                <th>잔금예상액</th>
+                <th class="col-center">진행상태</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="note-strip" id="prepay-summary-strip"></div>
+      </div>
+
+      <!-- Pending 2026 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">2026년 접수 후 미결정 대기 목록</h2>
+            <p class="panel-subtitle">2026년 접수 건 중 결정일 미기재 사업장 (결정의사결정·보완 대기 현황)</p>
+          </div>
+          <div class="toolbar-group">
+            <input type="search" id="pending-search" class="text-input" placeholder="지원번호 · 기관명 검색..." aria-label="미결정 대기 검색" />
+            <button type="button" class="btn" id="btn-csv-pending">CSV 다운로드</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height: 380px; overflow-y: auto;">
+          <table class="data-table" id="table-pending">
+            <thead>
+              <tr>
+                <th class="col-center">재정지원번호</th>
+                <th class="col-left">기관명</th>
+                <th class="col-left">사업구분</th>
+                <th class="col-left">사업장명</th>
+                <th class="col-center">접수일</th>
+                <th>보조신청금액</th>
+                <th class="col-center">보완요청일</th>
+                <th class="col-center">투자계획확인일</th>
+                <th>확인자판단금액</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="note-strip" id="pending-summary-strip"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>2026년 안전일터 조성지원 사업(건설업) 집계 기준</h4>
+        <p>• <strong>결정한도</strong>: 전년 이월 포함 연간 120% (초과 시 본부 사전승인, <strong>인천권역 140% 상향 운영</strong>). 광역권 내 기관별 재원조정 가능.</p>
+        <p>• <strong>이월금액</strong>: 2025년 이전 결정 유효건 중 미지급·2026년 지급·전기 선지급 후 잔금 미교부 건의 <strong>보조결정금액 전액</strong> 합산.</p>
+        <p>• <strong>2026 지급금액</strong>: 전기 선지급 중복 합산 차단 (교부일 2026년 &amp; 전기 선지급 존재 시 잔금에서 2026 환수액 차감).</p>
+      </div>
+      <div>
+        <h4>데이터 무결성 검증 결과</h4>
+        <p id="footer-validation">검증 정보 로딩중...</p>
+        <p id="footer-dates"></p>
+        <p>재생성: <code>/usr/bin/python3 scripts/build_report.py</code> · 공개 저장소 보호를 위해 원천 ERP 파일은 <code>.gitignore</code>로 차단됨.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Tooltip -->
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip"></div>
+
+  <!-- Local file:// compatible dataset + JSON fetch fallback -->
+  <script src="./data/national_2026.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const state = {
+        data: null,
+        biz: "ALL",
+        region: "ALL",
+        unit: "eok", // 'eok' | 'million' | 'won'
+        tab: "regions",
+        instSort: "order",
+        instAsc: true,
+        instSearch: "",
+        monthlyMode: "monthly", // 'monthly' | 'cumulative'
+        specialFilter: "all",
+        specialSearch: "",
+        prepayFilter: "all",
+        prepaySearch: "",
+        pendingSearch: "",
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      // =========================================================================
+      // Formatters
+      // =========================================================================
+      const fmtInt = (n) => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+      const fmtPct = (n) => `${(Number(n) || 0).toFixed(1)}%`;
+
+      function fmtMoney(won, unit = state.unit) {
+        const v = Number(won) || 0;
+        if (unit === "won") return `${fmtInt(v)}원`;
+        if (unit === "million") return `${(v / 1e6).toLocaleString("ko-KR", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}백만`;
+        return `${(v / 1e8).toLocaleString("ko-KR", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}억`;
+      }
+
+      function fmtTableMoney(won) {
+        const v = Number(won) || 0;
+        if (state.unit === "won") return fmtInt(v);
+        if (state.unit === "million") return (v / 1e6).toLocaleString("ko-KR", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+        return (v / 1e8).toLocaleString("ko-KR", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+      }
+
+      function unitSuffixLabel() {
+        return state.unit === "won" ? "원" : state.unit === "million" ? "백만원" : "억원";
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function downloadCSV(filename, headers, rows) {
+        const csvLines = [headers, ...rows].map((row) =>
+          row
+            .map((cell) => {
+              const s = String(cell ?? "");
+              return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+            })
+            .join(",")
+        );
+        const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // =========================================================================
+      // Theme Toggle
+      // =========================================================================
+      function initTheme() {
+        const saved = localStorage.getItem("view2026_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved || (prefersDark ? "dark" : "light");
+        applyTheme(theme);
+
+        $("#btn-theme").addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          localStorage.setItem("view2026_theme", next);
+          applyTheme(next);
+        });
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        $("#btn-theme").textContent = theme === "dark" ? "라이트 모드" : "다크 모드";
+      }
+
+      // =========================================================================
+      // Tooltip helpers
+      // =========================================================================
+      const tooltipEl = $("#chart-tooltip");
+
+      function showTooltip(evt, html) {
+        tooltipEl.innerHTML = html;
+        tooltipEl.classList.add("visible");
+        moveTooltip(evt);
+      }
+
+      function moveTooltip(evt) {
+        const pad = 14;
+        const rect = tooltipEl.getBoundingClientRect();
+        let x = evt.clientX + pad;
+        let y = evt.clientY + pad;
+        if (x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
+        if (y + rect.height > window.innerHeight - 10) y = evt.clientY - rect.height - pad;
+        tooltipEl.style.left = `${Math.max(8, x)}px`;
+        tooltipEl.style.top = `${Math.max(8, y)}px`;
+      }
+
+      function hideTooltip() {
+        tooltipEl.classList.remove("visible");
+      }
+
+      // =========================================================================
+      // Derived current scope data
+      // =========================================================================
+      function getScopeMetrics(bizKey = state.biz) {
+        const d = state.data;
+        if (state.region === "ALL") {
+          return {
+            label: "전국 7개 광역권",
+            cap_rate: 120,
+            metrics: d.summary[bizKey],
+          };
+        }
+        const reg = d.regions.find((r) => r.region === state.region);
+        return {
+          label: reg.region,
+          cap_rate: reg.cap_rate,
+          metrics: reg.metrics[bizKey],
+        };
+      }
+
+      function filterByScope(list) {
+        return list.filter((item) => {
+          if (state.region !== "ALL" && item.region !== state.region) return false;
+          if (state.biz !== "ALL" && item.biz !== state.biz) return false;
+          return true;
+        });
+      }
+
+      // =========================================================================
+      // Render KPI Cards
+      // =========================================================================
+      function renderKPIs() {
+        const { label, cap_rate, metrics: m } = getScopeMetrics();
+        const bizLabel = state.data.businesses.find((b) => b.key === state.biz).short;
+        const execVsDec = m.decision > 0 ? ((m.payment / m.decision) * 100).toFixed(1) : "0.0";
+
+        const spList = filterByScope(state.data.special_reductions);
+        const sp10 = spList.filter((x) => x.over_10m).length;
+        const spOver = spList.filter((x) => x.over_prepay).length;
+        const prList = filterByScope(state.data.prepay_monitoring);
+        const prAmt = prList.reduce((acc, x) => acc + x.prepay_amt, 0);
+        const pdList = filterByScope(state.data.pending_2026);
+
+        const decFillClass =
+          m.decision_rate > cap_rate
+            ? "amber"
+            : m.decision_rate >= 100
+            ? "blue"
+            : "blue";
+        const decPctBar = Math.min(100, (m.decision_rate / 150) * 100);
+        const payPctBar = Math.min(100, m.payment_rate);
+
+        const decBadgeClass = m.decision_rate > cap_rate ? "badge-amber" : "badge-blue";
+
+        $("#kpi-grid").innerHTML = `
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">목표물량 (100%) · ${escapeHtml(bizLabel)}</span>
+              <span class="badge badge-slate">${escapeHtml(label)}</span>
+            </div>
+            <div>
+              <div class="kpi-value num">${fmtMoney(m.target)}</div>
+              <div class="kpi-sub-won num">${fmtInt(m.target)}원</div>
+            </div>
+            <div class="kpi-footer num">
+              <span>120% 한도 <strong>${fmtMoney(m.limit_120)}</strong></span>
+              <span>140% 한도 <strong>${fmtMoney(m.limit_140)}</strong>${cap_rate === 140 ? ' <em style="color:var(--accent-blue);font-style:normal">(적용)</em>' : ""}</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">2026 결정금액 (이월 포함)</span>
+              <span class="badge ${decBadgeClass} num">결정률 ${fmtPct(m.decision_rate)}</span>
+            </div>
+            <div>
+              <div class="kpi-value num">${fmtMoney(m.decision)}</div>
+              <div class="kpi-sub-won num">${fmtInt(m.decision)}원 · ${fmtInt(m.decision_count)}건</div>
+              <div class="progress-track" title="100% / 120% / 140% 기준선 (최대 150% 스케일)">
+                <div class="progress-fill ${decFillClass}" style="width:${decPctBar.toFixed(1)}%"></div>
+                <span class="progress-marker" style="left:${(100 / 150 * 100).toFixed(1)}%" title="100%"></span>
+                <span class="progress-marker" style="left:${(120 / 150 * 100).toFixed(1)}%" title="120%"></span>
+                <span class="progress-marker" style="left:${(140 / 150 * 100).toFixed(1)}%" title="140%"></span>
+              </div>
+            </div>
+            <div class="kpi-footer num">
+              <span>2026 신규 <strong>${fmtMoney(m.new_decision)}</strong> (${fmtInt(m.new_decision_count)}건)</span>
+              <span>이월 <strong>${fmtMoney(m.carryover)}</strong> (${fmtInt(m.carryover_count)}건)</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">2026 지급금액 (순지급)</span>
+              <span class="badge badge-teal num">지급률 ${fmtPct(m.payment_rate)}</span>
+            </div>
+            <div>
+              <div class="kpi-value num">${fmtMoney(m.payment)}</div>
+              <div class="kpi-sub-won num">${fmtInt(m.payment)}원 · ${fmtInt(m.payment_count)}건</div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width:${payPctBar.toFixed(1)}%"></div>
+              </div>
+            </div>
+            <div class="kpi-footer num">
+              <span>결정 대비 집행률 <strong>${execVsDec}%</strong></span>
+              <span>목표 잔여 <strong>${fmtMoney(Math.max(0, m.target - m.payment))}</strong></span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">특이감액 · 선지급 · 미결정 점검</span>
+              <button type="button" class="badge badge-red" id="kpi-jump-risk" style="border:none;cursor:pointer;">점검 보기 →</button>
+            </div>
+            <div>
+              <div class="kpi-value num">${fmtInt(spList.length)}건 <span style="font-size:0.95rem;font-weight:600;color:var(--text-secondary)">감액 500만↑</span></div>
+              <div class="kpi-sub-won num">1천만 초과 ${sp10}건 · 초과선지급 ${spOver}건${spOver > 0 ? " (환수완료)" : ""}</div>
+            </div>
+            <div class="kpi-footer num">
+              <span>2026 선지급 <strong>${fmtInt(prList.length)}건</strong> (${fmtMoney(prAmt)})</span>
+              <span>미결정 대기 <strong>${fmtInt(pdList.length)}건</strong></span>
+            </div>
+          </article>
+        `;
+
+        $("#kpi-jump-risk").addEventListener("click", () => switchTab("risk"));
+      }
+
+      // =========================================================================
+      // TAB 1: Regions SVG Chart + Breakdown + Summary Table
+      // =========================================================================
+      function renderRegionsTab() {
+        const d = state.data;
+        const regs = d.regions;
+        const biz = state.biz;
+
+        // 1. SVG Grouped Bar Chart
+        const maxVal = Math.max(
+          ...regs.map((r) => Math.max(r.metrics[biz].target, r.metrics[biz].decision, r.metrics[biz].payment)),
+          1
+        );
+        const yMax = maxVal * 1.14;
+
+        const W = 780;
+        const H = 310;
+        const padL = 56;
+        const padR = 16;
+        const padT = 22;
+        const padB = 56;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const ticks = 4;
+        let gridSvg = "";
+        for (let i = 0; i <= ticks; i++) {
+          const val = (yMax / ticks) * i;
+          const y = padT + plotH - (val / yMax) * plotH;
+          const lbl = state.unit === "million" ? `${Math.round(val / 1e6)}백만` : `${(val / 1e8).toFixed(0)}억`;
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="${i === 0 ? "" : "3 3"}" />`;
+          gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)" class="num">${lbl}</text>`;
+        }
+
+        const groupW = plotW / regs.length;
+        const barW = Math.min(20, groupW * 0.23);
+        const gap = 4;
+
+        let barsSvg = "";
+        regs.forEach((r, idx) => {
+          const m = r.metrics[biz];
+          const cx = padL + groupW * idx + groupW / 2;
+          const isSelected = state.region === r.region;
+          const dimmed = state.region !== "ALL" && !isSelected;
+
+          const hT = (m.target / yMax) * plotH;
+          const hD = (m.decision / yMax) * plotH;
+          const hP = (m.payment / yMax) * plotH;
+
+          const x0 = cx - (barW * 3 + gap * 2) / 2;
+          const yT = padT + plotH - hT;
+          const yD = padT + plotH - hD;
+          const yP = padT + plotH - hP;
+
+          // Cap line (120% or 140% for Incheon)
+          const capAmt = r.cap_rate === 140 ? m.limit_140 : m.limit_120;
+          const yCap = padT + plotH - Math.min(capAmt / yMax, 1) * plotH;
+
+          barsSvg += `
+            <g class="reg-bar-group" data-region="${escapeHtml(r.region)}" style="cursor:pointer;opacity:${dimmed ? 0.35 : 1}">
+              ${isSelected ? `<rect x="${padL + groupW * idx + 4}" y="${padT}" width="${groupW - 8}" height="${plotH}" rx="6" fill="var(--accent-blue-soft)" opacity="0.55" />` : ""}
+              <rect x="${x0}" y="${yT}" width="${barW}" height="${Math.max(1, hT)}" rx="3" fill="var(--chart-target)" />
+              <rect x="${x0 + barW + gap}" y="${yD}" width="${barW}" height="${Math.max(1, hD)}" rx="3" fill="var(--chart-decision)" />
+              <rect x="${x0 + (barW + gap) * 2}" y="${yP}" width="${barW}" height="${Math.max(1, hP)}" rx="3" fill="var(--chart-payment)" />
+              <line x1="${x0 - 2}" y1="${yCap}" x2="${x0 + barW * 3 + gap * 2 + 2}" y2="${yCap}" stroke="${r.cap_rate === 140 ? "var(--accent-blue)" : "var(--accent-amber)"}" stroke-width="1.5" stroke-dasharray="3 2" />
+              <text x="${cx}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11.5" font-weight="${isSelected ? "800" : "600"}" fill="var(--text-primary)">${escapeHtml(r.short.replace("권역", ""))}</text>
+              <text x="${cx}" y="${padT + plotH + 33}" text-anchor="middle" font-size="10.5" fill="var(--accent-teal)" font-weight="700" class="num">${fmtPct(m.payment_rate)}</text>
+              ${r.cap_rate === 140 ? `<text x="${cx}" y="${padT + plotH + 47}" text-anchor="middle" font-size="9.5" fill="var(--accent-blue)" font-weight="700">140%한도</text>` : ""}
+              <rect x="${padL + groupW * idx}" y="${padT}" width="${groupW}" height="${plotH + 36}" fill="transparent" />
+            </g>
+          `;
+        });
+
+        $("#region-svg-wrap").innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:330px;min-width:560px;display:block" role="img" aria-label="7개 광역권 목표 대비 결정 및 지급 차트">
+            ${gridSvg}
+            ${barsSvg}
+          </svg>
+        `;
+
+        $$("#region-svg-wrap .reg-bar-group").forEach((g) => {
+          const rName = g.dataset.region;
+          const rObj = regs.find((x) => x.region === rName);
+          const m = rObj.metrics[biz];
+          g.addEventListener("mouseenter", (e) => {
+            showTooltip(
+              e,
+              `<div class="tt-title">${escapeHtml(rObj.region)} (${rObj.org_count}개 기관 · 한도 ${rObj.cap_rate}%)</div>
+               <div class="tt-row"><span class="tt-label">목표물량(100%)</span><span class="tt-val">${fmtInt(m.target)}원</span></div>
+               <div class="tt-row"><span class="tt-label">2026 결정금액</span><span class="tt-val">${fmtInt(m.decision)}원 (${fmtPct(m.decision_rate)})</span></div>
+               <div class="tt-row"><span class="tt-label">2026 지급금액</span><span class="tt-val">${fmtInt(m.payment)}원 (${fmtPct(m.payment_rate)})</span></div>
+               <div class="tt-row"><span class="tt-label">이월금액</span><span class="tt-val">${fmtInt(m.carryover)}원</span></div>`
+            );
+          });
+          g.addEventListener("mousemove", moveTooltip);
+          g.addEventListener("mouseleave", hideTooltip);
+          g.addEventListener("click", () => {
+            state.region = state.region === rName ? "ALL" : rName;
+            $("#region-filter").value = state.region;
+            renderAll();
+          });
+        });
+
+        // 2. Business Breakdown Side Card
+        const scopeB = getScopeMetrics("B").metrics;
+        const scopeIG = getScopeMetrics("IG").metrics;
+        const scopeAll = getScopeMetrics("ALL").metrics;
+        const igSub = d.ig_subtypes;
+
+        $("#biz-breakdown-sub").textContent = `${state.region === "ALL" ? "전국 합계" : state.region} 기준 · 단위: ${unitSuffixLabel()}`;
+        $("#biz-breakdown").innerHTML = `
+          <div class="biz-mini-card">
+            <div class="biz-mini-head">
+              <span class="biz-mini-name">2-1. 건설업 산재예방 안전시설 (B)</span>
+              <span class="badge badge-blue num">${((scopeB.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
+            </div>
+            <div class="biz-mini-stats num">
+              <div><span>목표</span><strong>${fmtMoney(scopeB.target)}</strong></div>
+              <div><span>결정 (${fmtPct(scopeB.decision_rate)})</span><strong>${fmtMoney(scopeB.decision)}</strong></div>
+              <div><span>지급 (${fmtPct(scopeB.payment_rate)})</span><strong>${fmtMoney(scopeB.payment)}</strong></div>
+            </div>
+            <div class="progress-track" style="margin-top:8px"><div class="progress-fill teal" style="width:${Math.min(100, scopeB.payment_rate).toFixed(1)}%"></div></div>
+          </div>
+
+          <div class="biz-mini-card">
+            <div class="biz-mini-head">
+              <span class="biz-mini-name">2-2. 소규모 특화(떨어짐) (I+G)</span>
+              <span class="badge badge-teal num">${((scopeIG.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
+            </div>
+            <div class="biz-mini-stats num">
+              <div><span>목표</span><strong>${fmtMoney(scopeIG.target)}</strong></div>
+              <div><span>결정 (${fmtPct(scopeIG.decision_rate)})</span><strong>${fmtMoney(scopeIG.decision)}</strong></div>
+              <div><span>지급 (${fmtPct(scopeIG.payment_rate)})</span><strong>${fmtMoney(scopeIG.payment)}</strong></div>
+            </div>
+            <div class="progress-track" style="margin-top:8px"><div class="progress-fill teal" style="width:${Math.min(100, scopeIG.payment_rate).toFixed(1)}%"></div></div>
+          </div>
+
+          <div class="biz-mini-card">
+            <div class="biz-mini-head">
+              <span class="biz-mini-name">소규모 특화 세부 유형 (전국)</span>
+              <span class="badge badge-slate">I 신속 · G 상시</span>
+            </div>
+            <div class="biz-mini-stats num" style="grid-template-columns:1fr 1fr">
+              <div>
+                <span>신속지원 Quick-pass (I)</span>
+                <strong>${fmtMoney(igSub.I.decision)} (${fmtInt(igSub.I.decision_count)}건)</strong>
+                <span>지급 ${fmtMoney(igSub.I.payment)}</span>
+              </div>
+              <div>
+                <span>상시지원 (G)</span>
+                <strong>${fmtMoney(igSub.G.decision)} (${fmtInt(igSub.G.decision_count)}건)</strong>
+                <span>지급 ${fmtMoney(igSub.G.payment)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // 3. Regional Summary Table (Unified Column Order)
+        const tbody = $("#table-regions tbody");
+        const tfoot = $("#table-regions tfoot");
+        tbody.innerHTML = regs
+          .map((r) => {
+            const m = r.metrics[biz];
+            const isIncheon = r.cap_rate === 140;
+            const overCap = m.decision_rate > r.cap_rate;
+            return `
+              <tr class="row-clickable ${isIncheon ? "row-incheon" : ""}" data-region="${escapeHtml(r.region)}">
+                <td class="col-left">
+                  <strong>${escapeHtml(r.region)}</strong>
+                  ${isIncheon ? '<span class="badge badge-blue" style="margin-left:5px">140%</span>' : ""}
+                  ${state.region === r.region ? '<span class="badge badge-teal" style="margin-left:4px">선택됨</span>' : ""}
+                </td>
+                <td class="num">${fmtTableMoney(m.target)}</td>
+                <td class="num">${fmtTableMoney(m.limit_120)}</td>
+                <td class="num">${fmtTableMoney(m.limit_140)}</td>
+                <td class="num"><strong>${fmtTableMoney(m.decision)}</strong></td>
+                <td class="num">
+                  <span class="${overCap ? "badge badge-amber" : ""}">${fmtPct(m.decision_rate)}</span>
+                </td>
+                <td class="num"><strong>${fmtTableMoney(m.payment)}</strong></td>
+                <td class="num">
+                  <div class="mini-bar-wrap">
+                    <span>${fmtPct(m.payment_rate)}</span>
+                    <span class="mini-bar"><span style="width:${Math.min(100, m.payment_rate)}%;background:var(--accent-teal)"></span></span>
+                  </div>
+                </td>
+                <td class="num">${fmtTableMoney(m.carryover)}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        const tot = d.summary[biz];
+        tfoot.innerHTML = `
+          <tr>
+            <td class="col-left">전국 합계 (7개 권역 · 31개 기관) <span style="font-weight:500;color:var(--text-muted)">[${unitSuffixLabel()}]</span></td>
+            <td class="num">${fmtTableMoney(tot.target)}</td>
+            <td class="num">${fmtTableMoney(tot.limit_120)}</td>
+            <td class="num">${fmtTableMoney(tot.limit_140)}</td>
+            <td class="num">${fmtTableMoney(tot.decision)}</td>
+            <td class="num">${fmtPct(tot.decision_rate)}</td>
+            <td class="num">${fmtTableMoney(tot.payment)}</td>
+            <td class="num">${fmtPct(tot.payment_rate)}</td>
+            <td class="num">${fmtTableMoney(tot.carryover)}</td>
+          </tr>
+        `;
+
+        $$("#table-regions tbody tr").forEach((tr) => {
+          tr.addEventListener("click", () => {
+            const rName = tr.dataset.region;
+            state.region = state.region === rName ? "ALL" : rName;
+            $("#region-filter").value = state.region;
+            renderAll();
+          });
+        });
+      }
+
+      // =========================================================================
+      // TAB 2: 31 Institutions Table
+      // =========================================================================
+      function getFilteredSortedInstitutions() {
+        const biz = state.biz;
+        const q = state.instSearch.trim().toLowerCase();
+        let list = state.data.institutions.filter((inst) => {
+          if (state.region !== "ALL" && inst.region !== state.region) return false;
+          if (q && !inst.org.toLowerCase().includes(q) && !inst.region.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const dir = state.instAsc ? 1 : -1;
+        list.sort((a, b) => {
+          if (state.instSort === "order") return (a.order - b.order) * dir;
+          const va = a.metrics[biz][state.instSort];
+          const vb = b.metrics[biz][state.instSort];
+          if (va !== vb) return (va - vb) * dir;
+          return a.order - b.order;
+        });
+        return list;
+      }
+
+      function renderInstitutionsTab() {
+        const biz = state.biz;
+        const list = getFilteredSortedInstitutions();
+        const tbody = $("#table-institutions tbody");
+        const tfoot = $("#table-institutions tfoot");
+
+        $("#btn-sort-dir").textContent = state.instAsc ? "오름차순 ↑" : "내림차순 ↓";
+
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="10" class="empty-state">조건에 해당하는 기관이 없습니다.</td></tr>`;
+          tfoot.innerHTML = "";
+          $("#inst-count-note").textContent = "0개 기관 표시";
+          return;
+        }
+
+        tbody.innerHTML = list
+          .map((inst, idx) => {
+            const m = inst.metrics[biz];
+            const isIncheon = inst.cap_rate === 140;
+            const overCap = m.decision_rate > inst.cap_rate;
+            return `
+              <tr class="${isIncheon ? "row-incheon" : ""}">
+                <td class="col-center num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="col-left">
+                  <strong>${escapeHtml(inst.org)}</strong>
+                  <span style="font-size:0.74rem;color:var(--text-muted);margin-left:6px">${escapeHtml(inst.region_short.replace("권역", ""))}</span>
+                </td>
+                <td class="num">${fmtTableMoney(m.target)}</td>
+                <td class="num">${fmtTableMoney(m.limit_120)}</td>
+                <td class="num">${fmtTableMoney(m.limit_140)}</td>
+                <td class="num"><strong>${fmtTableMoney(m.decision)}</strong></td>
+                <td class="num">
+                  <span class="${overCap ? "badge badge-amber" : ""}">${fmtPct(m.decision_rate)}</span>
+                </td>
+                <td class="num"><strong>${fmtTableMoney(m.payment)}</strong></td>
+                <td class="num">
+                  <div class="mini-bar-wrap">
+                    <span>${fmtPct(m.payment_rate)}</span>
+                    <span class="mini-bar"><span style="width:${Math.min(100, m.payment_rate)}%;background:var(--accent-teal)"></span></span>
+                  </div>
+                </td>
+                <td class="num">${fmtTableMoney(m.carryover)}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        const sum = list.reduce(
+          (acc, inst) => {
+            const m = inst.metrics[biz];
+            acc.target += m.target;
+            acc.limit_120 += m.limit_120;
+            acc.limit_140 += m.limit_140;
+            acc.decision += m.decision;
+            acc.payment += m.payment;
+            acc.carryover += m.carryover;
+            return acc;
+          },
+          { target: 0, limit_120: 0, limit_140: 0, decision: 0, payment: 0, carryover: 0 }
+        );
+        const decRate = sum.target > 0 ? (sum.decision / sum.target) * 100 : 0;
+        const payRate = sum.target > 0 ? (sum.payment / sum.target) * 100 : 0;
+
+        tfoot.innerHTML = `
+          <tr>
+            <td class="col-center">-</td>
+            <td class="col-left">조회 합계 (${list.length}개 기관) <span style="font-weight:500;color:var(--text-muted)">[${unitSuffixLabel()}]</span></td>
+            <td class="num">${fmtTableMoney(sum.target)}</td>
+            <td class="num">${fmtTableMoney(sum.limit_120)}</td>
+            <td class="num">${fmtTableMoney(sum.limit_140)}</td>
+            <td class="num">${fmtTableMoney(sum.decision)}</td>
+            <td class="num">${fmtPct(decRate)}</td>
+            <td class="num">${fmtTableMoney(sum.payment)}</td>
+            <td class="num">${fmtPct(payRate)}</td>
+            <td class="num">${fmtTableMoney(sum.carryover)}</td>
+          </tr>
+        `;
+        $("#inst-count-note").textContent = `총 ${list.length}개 기관 표시 (단위: ${unitSuffixLabel()})`;
+      }
+
+      // =========================================================================
+      // TAB 3: Monthly 2026 Trend
+      // =========================================================================
+      function renderMonthlyTab() {
+        const d = state.data;
+        const biz = state.biz;
+        const series =
+          state.region === "ALL"
+            ? d.monthly.national[biz]
+            : d.monthly.by_region[state.region][biz];
+        const scopeM = getScopeMetrics(biz).metrics;
+        const isCum = state.monthlyMode === "cumulative";
+
+        $("#legend-m-dec").textContent = isCum ? "누적 결정금액 (이월포함)" : "월별 신규 결정금액";
+        $("#legend-m-pay").textContent = isCum ? "누적 지급금액" : "월별 전체 지급금액";
+
+        const maxSeries = Math.max(
+          ...series.map((s) => Math.max(isCum ? s.cum_decision : s.new_decision, isCum ? s.cum_payment : s.payment)),
+          isCum ? scopeM.target : 0,
+          1
+        );
+        const yMax = maxSeries * 1.15;
+
+        const W = 900;
+        const H = 310;
+        const padL = 62;
+        const padR = 24;
+        const padT = 22;
+        const padB = 42;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        let gridSvg = "";
+        for (let i = 0; i <= 4; i++) {
+          const val = (yMax / 4) * i;
+          const y = padT + plotH - (val / yMax) * plotH;
+          const lbl = state.unit === "million" ? `${Math.round(val / 1e6)}백만` : `${(val / 1e8).toFixed(0)}억`;
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="${i === 0 ? "" : "3 3"}" />`;
+          gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)" class="num">${lbl}</text>`;
+        }
+
+        let targetLineSvg = "";
+        if (isCum && scopeM.target > 0) {
+          const yT = padT + plotH - (scopeM.target / yMax) * plotH;
+          targetLineSvg = `
+            <line x1="${padL}" y1="${yT}" x2="${W - padR}" y2="${yT}" stroke="var(--accent-amber)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text x="${W - padR}" y="${yT - 5}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--accent-amber)">목표물량 100% (${fmtMoney(scopeM.target)})</text>
+          `;
+        }
+
+        const slotW = plotW / series.length;
+        const barW = Math.min(22, slotW * 0.34);
+        const gap = 4;
+
+        let bodySvg = "";
+        if (!isCum) {
+          series.forEach((s, i) => {
+            const cx = padL + slotW * i + slotW / 2;
+            const hD = (s.new_decision / yMax) * plotH;
+            const hP = (s.payment / yMax) * plotH;
+            const xD = cx - barW - gap / 2;
+            const xP = cx + gap / 2;
+            const yD = padT + plotH - hD;
+            const yP = padT + plotH - hP;
+            bodySvg += `
+              <g class="m-slot" data-idx="${i}" style="cursor:pointer">
+                <rect x="${xD}" y="${yD}" width="${barW}" height="${Math.max(1, hD)}" rx="3" fill="var(--chart-decision)" />
+                <rect x="${xP}" y="${yP}" width="${barW}" height="${Math.max(1, hP)}" rx="3" fill="var(--chart-payment)" />
+                <text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">${s.label}</text>
+                <rect x="${padL + slotW * i}" y="${padT}" width="${slotW}" height="${plotH + 26}" fill="transparent" />
+              </g>
+            `;
+          });
+        } else {
+          const ptsD = series.map((s, i) => {
+            const cx = padL + slotW * i + slotW / 2;
+            const y = padT + plotH - (s.cum_decision / yMax) * plotH;
+            return `${cx.toFixed(1)},${y.toFixed(1)}`;
+          });
+          const ptsP = series.map((s, i) => {
+            const cx = padL + slotW * i + slotW / 2;
+            const y = padT + plotH - (s.cum_payment / yMax) * plotH;
+            return `${cx.toFixed(1)},${y.toFixed(1)}`;
+          });
+          bodySvg += `<polyline fill="none" stroke="var(--chart-decision)" stroke-width="2.6" points="${ptsD.join(" ")}" />`;
+          bodySvg += `<polyline fill="none" stroke="var(--chart-payment)" stroke-width="2.6" points="${ptsP.join(" ")}" />`;
+          series.forEach((s, i) => {
+            const cx = padL + slotW * i + slotW / 2;
+            const yD = padT + plotH - (s.cum_decision / yMax) * plotH;
+            const yP = padT + plotH - (s.cum_payment / yMax) * plotH;
+            bodySvg += `
+              <g class="m-slot" data-idx="${i}" style="cursor:pointer">
+                <circle cx="${cx}" cy="${yD}" r="4.2" fill="var(--chart-decision)" stroke="var(--bg-surface)" stroke-width="1.5" />
+                <circle cx="${cx}" cy="${yP}" r="4.2" fill="var(--chart-payment)" stroke="var(--bg-surface)" stroke-width="1.5" />
+                <text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">${s.label}</text>
+                <rect x="${padL + slotW * i}" y="${padT}" width="${slotW}" height="${plotH + 26}" fill="transparent" />
+              </g>
+            `;
+          });
+        }
+
+        $("#monthly-svg-wrap").innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:330px;min-width:620px;display:block" role="img" aria-label="2026년 월별 결정 및 지급 추이 차트">
+            ${gridSvg}
+            ${targetLineSvg}
+            ${bodySvg}
+          </svg>
+        `;
+
+        $$("#monthly-svg-wrap .m-slot").forEach((g) => {
+          const s = series[Number(g.dataset.idx)];
+          const cumDecRate = scopeM.target > 0 ? (s.cum_decision / scopeM.target) * 100 : 0;
+          const cumPayRate = scopeM.target > 0 ? (s.cum_payment / scopeM.target) * 100 : 0;
+          g.addEventListener("mouseenter", (e) => {
+            showTooltip(
+              e,
+              `<div class="tt-title">${s.month} (${state.region === "ALL" ? "전국" : state.region})</div>
+               <div class="tt-row"><span class="tt-label">월 신규 결정</span><span class="tt-val">${fmtInt(s.new_decision)}원 (${fmtInt(s.new_decision_count)}건)</span></div>
+               <div class="tt-row"><span class="tt-label">월 전체 지급</span><span class="tt-val">${fmtInt(s.payment)}원 (${fmtInt(s.payment_count)}건)</span></div>
+               <div class="tt-row"><span class="tt-label">누적 결정(이월포함)</span><span class="tt-val">${fmtInt(s.cum_decision)}원 (${fmtPct(cumDecRate)})</span></div>
+               <div class="tt-row"><span class="tt-label">누적 지급</span><span class="tt-val">${fmtInt(s.cum_payment)}원 (${fmtPct(cumPayRate)})</span></div>`
+            );
+          });
+          g.addEventListener("mousemove", moveTooltip);
+          g.addEventListener("mouseleave", hideTooltip);
+        });
+
+        // Monthly table
+        const tbody = $("#table-monthly tbody");
+        const tfoot = $("#table-monthly tfoot");
+
+        const carryRow = `
+          <tr style="background:var(--bg-subtle)">
+            <td class="col-center"><strong>전년 이월</strong></td>
+            <td class="num">-</td>
+            <td class="num">-</td>
+            <td class="num">-</td>
+            <td class="num">-</td>
+            <td class="num"><strong>${fmtTableMoney(scopeM.carryover)}</strong></td>
+            <td class="num">${fmtPct(scopeM.target > 0 ? (scopeM.carryover / scopeM.target) * 100 : 0)}</td>
+            <td class="num">0</td>
+            <td class="num">0.0%</td>
+          </tr>
+        `;
+
+        tbody.innerHTML =
+          carryRow +
+          series
+            .map((s) => {
+              const cdr = scopeM.target > 0 ? (s.cum_decision / scopeM.target) * 100 : 0;
+              const cpr = scopeM.target > 0 ? (s.cum_payment / scopeM.target) * 100 : 0;
+              return `
+                <tr>
+                  <td class="col-center"><strong>${s.month}</strong></td>
+                  <td class="num">${fmtTableMoney(s.new_decision)}</td>
+                  <td class="num">${fmtInt(s.new_decision_count)}건</td>
+                  <td class="num">${fmtTableMoney(s.payment)}</td>
+                  <td class="num">${fmtInt(s.payment_count)}건</td>
+                  <td class="num"><strong>${fmtTableMoney(s.cum_decision)}</strong></td>
+                  <td class="num">${fmtPct(cdr)}</td>
+                  <td class="num"><strong>${fmtTableMoney(s.cum_payment)}</strong></td>
+                  <td class="num">${fmtPct(cpr)}</td>
+                </tr>
+              `;
+            })
+            .join("");
+
+        tfoot.innerHTML = `
+          <tr>
+            <td class="col-center">합계 [${unitSuffixLabel()}]</td>
+            <td class="num">${fmtTableMoney(scopeM.new_decision)}</td>
+            <td class="num">${fmtInt(scopeM.new_decision_count)}건</td>
+            <td class="num">${fmtTableMoney(scopeM.payment)}</td>
+            <td class="num">${fmtInt(scopeM.payment_count)}건</td>
+            <td class="num">${fmtTableMoney(scopeM.decision)}</td>
+            <td class="num">${fmtPct(scopeM.decision_rate)}</td>
+            <td class="num">${fmtTableMoney(scopeM.payment)}</td>
+            <td class="num">${fmtPct(scopeM.payment_rate)}</td>
+          </tr>
+        `;
+      }
+
+      // =========================================================================
+      // TAB 4: Special Reductions + Prepay + Pending
+      // =========================================================================
+      function getFilteredSpecial() {
+        const q = state.specialSearch.trim().toLowerCase();
+        return filterByScope(state.data.special_reductions).filter((x) => {
+          if (state.specialFilter === "over10m" && !x.over_10m) return false;
+          if (state.specialFilter === "overprepay" && !x.over_prepay) return false;
+          if (
+            q &&
+            !x.support_no.toLowerCase().includes(q) &&
+            !x.org.toLowerCase().includes(q) &&
+            !x.company.toLowerCase().includes(q)
+          ) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function getFilteredPrepay() {
+        const q = state.prepaySearch.trim().toLowerCase();
+        return filterByScope(state.data.prepay_monitoring).filter((x) => {
+          if (state.prepayFilter !== "all" && x.status !== state.prepayFilter) return false;
+          if (
+            q &&
+            !x.support_no.toLowerCase().includes(q) &&
+            !x.org.toLowerCase().includes(q) &&
+            !x.company.toLowerCase().includes(q)
+          ) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function getFilteredPending() {
+        const q = state.pendingSearch.trim().toLowerCase();
+        return filterByScope(state.data.pending_2026).filter((x) => {
+          if (
+            q &&
+            !x.support_no.toLowerCase().includes(q) &&
+            !x.org.toLowerCase().includes(q) &&
+            !x.company.toLowerCase().includes(q)
+          ) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function renderRiskTab() {
+        // 1. Special Reductions
+        const sp = getFilteredSpecial();
+        const spBody = $("#table-special tbody");
+        const spFoot = $("#table-special tfoot");
+        if (!sp.length) {
+          spBody.innerHTML = `<tr><td colspan="13" class="empty-state">해당 조건의 감액 500만원 이상 특이사업장이 없습니다.</td></tr>`;
+          spFoot.innerHTML = "";
+        } else {
+          spBody.innerHTML = sp
+            .map((x) => {
+              const rowCls = x.over_prepay ? "row-alert" : x.over_10m ? "row-warn" : "";
+              const badges = [];
+              if (x.over_prepay) badges.push(`<span class="badge badge-red">${escapeHtml(x.status)}</span>`);
+              else badges.push(`<span class="badge badge-slate">${escapeHtml(x.status)}</span>`);
+              if (x.over_10m) badges.push(`<span class="badge badge-amber">1천만↑</span>`);
+              return `
+                <tr class="${rowCls}">
+                  <td class="col-center num"><strong>${escapeHtml(x.support_no)}</strong></td>
+                  <td class="col-left">${escapeHtml(x.org)}</td>
+                  <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${x.biz_code})`}</td>
+                  <td class="col-left">${escapeHtml(x.company)}</td>
+                  <td class="col-center num">${x.decision_date || "-"}</td>
+                  <td class="col-center num">${x.confirm_date || "-"}</td>
+                  <td class="num">${fmtInt(x.decision_amt)}</td>
+                  <td class="num">${fmtInt(x.confirm_amt)}</td>
+                  <td class="num"><strong style="color:${x.over_10m ? "var(--accent-red)" : "var(--accent-amber)"}">${fmtInt(x.reduction_amt)}</strong></td>
+                  <td class="num">${fmtPct(x.reduction_rate)}</td>
+                  <td class="num">${x.prepay_amt > 0 ? fmtInt(x.prepay_amt) : "-"}</td>
+                  <td class="num">${x.recovery_amt > 0 ? fmtInt(x.recovery_amt) : "-"}</td>
+                  <td class="col-center">${badges.join(" ")}</td>
+                </tr>
+              `;
+            })
+            .join("");
+
+          const sumDec = sp.reduce((a, b) => a + b.decision_amt, 0);
+          const sumConf = sp.reduce((a, b) => a + b.confirm_amt, 0);
+          const sumRed = sp.reduce((a, b) => a + b.reduction_amt, 0);
+          const sumPre = sp.reduce((a, b) => a + b.prepay_amt, 0);
+          const sumRec = sp.reduce((a, b) => a + b.recovery_amt, 0);
+          spFoot.innerHTML = `
+            <tr>
+              <td class="col-center">합계</td>
+              <td class="col-left" colspan="5">${sp.length}건 (단위: 원)</td>
+              <td class="num">${fmtInt(sumDec)}</td>
+              <td class="num">${fmtInt(sumConf)}</td>
+              <td class="num">${fmtInt(sumRed)}</td>
+              <td class="num">${fmtPct(sumDec > 0 ? (sumRed / sumDec) * 100 : 0)}</td>
+              <td class="num">${fmtInt(sumPre)}</td>
+              <td class="num">${fmtInt(sumRec)}</td>
+              <td class="col-center">1천만↑ ${sp.filter((x) => x.over_10m).length}건</td>
+            </tr>
+          `;
+        }
+        $("#special-summary-strip").innerHTML = `
+          <span>표시 건수: <strong>${sp.length}건</strong> (1천만원 초과 ${sp.filter((x) => x.over_10m).length}건 · 초과선지급 ${sp.filter((x) => x.over_prepay).length}건)</span>
+          <span>※ 금액 표시 단위: 원 (세부 검증용)</span>
+        `;
+
+        // 2. Prepay Monitoring
+        const pr = getFilteredPrepay();
+        const prBody = $("#table-prepay tbody");
+        const prFoot = $("#table-prepay tfoot");
+        if (!pr.length) {
+          prBody.innerHTML = `<tr><td colspan="12" class="empty-state">해당 조건의 2026년 선지급 미교부 건이 없습니다.</td></tr>`;
+          prFoot.innerHTML = "";
+        } else {
+          prBody.innerHTML = pr
+            .map((x) => {
+              const stBadge =
+                x.status === "완료확인(잔금대기)"
+                  ? `<span class="badge badge-amber">${escapeHtml(x.status)}</span>`
+                  : `<span class="badge badge-blue">${escapeHtml(x.status)}</span>`;
+              return `
+                <tr>
+                  <td class="col-center num"><strong>${escapeHtml(x.support_no)}</strong></td>
+                  <td class="col-left">${escapeHtml(x.org)}</td>
+                  <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${x.biz_code})`}</td>
+                  <td class="col-left">${escapeHtml(x.company)}</td>
+                  <td class="col-center num">${x.decision_date || "-"}</td>
+                  <td class="col-center num">${x.prepay_date || "-"}</td>
+                  <td class="num">${fmtInt(x.decision_amt)}</td>
+                  <td class="num"><strong>${fmtInt(x.prepay_amt)}</strong></td>
+                  <td class="num">${fmtPct(x.prepay_rate)}</td>
+                  <td class="num">${x.confirm_amt > 0 ? fmtInt(x.confirm_amt) : "-"}</td>
+                  <td class="num">${fmtInt(x.expected_balance)}</td>
+                  <td class="col-center">${stBadge}</td>
+                </tr>
+              `;
+            })
+            .join("");
+
+          const sDec = pr.reduce((a, b) => a + b.decision_amt, 0);
+          const sPre = pr.reduce((a, b) => a + b.prepay_amt, 0);
+          const sConf = pr.reduce((a, b) => a + b.confirm_amt, 0);
+          const sBal = pr.reduce((a, b) => a + b.expected_balance, 0);
+          prFoot.innerHTML = `
+            <tr>
+              <td class="col-center">합계</td>
+              <td class="col-left" colspan="5">${pr.length}건 (단위: 원)</td>
+              <td class="num">${fmtInt(sDec)}</td>
+              <td class="num">${fmtInt(sPre)}</td>
+              <td class="num">${fmtPct(sDec > 0 ? (sPre / sDec) * 100 : 0)}</td>
+              <td class="num">${fmtInt(sConf)}</td>
+              <td class="num">${fmtInt(sBal)}</td>
+              <td class="col-center">-</td>
+            </tr>
+          `;
+        }
+        $("#prepay-summary-strip").innerHTML = `
+          <span>표시 건수: <strong>${pr.length}건</strong> (선지급액 합계 <strong>${fmtInt(pr.reduce((a, b) => a + b.prepay_amt, 0))}원</strong>)</span>
+          <span>※ 선지급일 오름차순 정렬 (장기 미교부 건 우선 점검)</span>
+        `;
+
+        // 3. Pending 2026
+        const pd = getFilteredPending();
+        const pdBody = $("#table-pending tbody");
+        const pdFoot = $("#table-pending tfoot");
+        if (!pd.length) {
+          pdBody.innerHTML = `<tr><td colspan="9" class="empty-state">해당 조건의 2026년 미결정 대기 건이 없습니다.</td></tr>`;
+          pdFoot.innerHTML = "";
+        } else {
+          pdBody.innerHTML = pd
+            .map(
+              (x) => `
+              <tr>
+                <td class="col-center num"><strong>${escapeHtml(x.support_no)}</strong></td>
+                <td class="col-left">${escapeHtml(x.org)}</td>
+                <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${x.biz_code})`}</td>
+                <td class="col-left">${escapeHtml(x.company)}</td>
+                <td class="col-center num">${x.receipt_date || "-"}</td>
+                <td class="num">${fmtInt(x.request_amt)}</td>
+                <td class="col-center num">${x.supplement_req_date || "-"}</td>
+                <td class="col-center num">${x.plan_check_date || "-"}</td>
+                <td class="num">${x.reviewer_amt > 0 ? fmtInt(x.reviewer_amt) : "-"}</td>
+              </tr>
+            `
+            )
+            .join("");
+
+          pdFoot.innerHTML = `
+            <tr>
+              <td class="col-center">합계</td>
+              <td class="col-left" colspan="4">${pd.length}건 (단위: 원)</td>
+              <td class="num">${fmtInt(pd.reduce((a, b) => a + b.request_amt, 0))}</td>
+              <td colspan="2"></td>
+              <td class="num">${fmtInt(pd.reduce((a, b) => a + b.reviewer_amt, 0))}</td>
+            </tr>
+          `;
+        }
+        $("#pending-summary-strip").innerHTML = `
+          <span>표시 건수: <strong>${pd.length}건</strong> (보조신청액 합계 <strong>${fmtInt(pd.reduce((a, b) => a + b.request_amt, 0))}원</strong>)</span>
+          <span>※ 2026년 접수 후 결정일 미기재 건</span>
+        `;
+      }
+
+      // =========================================================================
+      // Render Everything & Wire Events
+      // =========================================================================
+      function switchTab(tabKey) {
+        state.tab = tabKey;
+        $$(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabKey));
+        $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabKey}`));
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderRegionsTab();
+        renderInstitutionsTab();
+        renderMonthlyTab();
+        renderRiskTab();
+      }
+
+      function hydrateMeta() {
+        const d = state.data;
+        const v = d.meta.validation;
+        $("#meta-asof").textContent = `${d.meta.data_as_of} 기준`;
+        const privMap = { mask: "사업장명 마스킹", full: "실명 포함", aggregate: "기관별 집계" };
+        $("#meta-privacy").textContent = privMap[d.meta.privacy_mode] || d.meta.privacy_mode;
+
+        const sel = $("#region-filter");
+        d.regions.forEach((r) => {
+          const opt = document.createElement("option");
+          opt.value = r.region;
+          opt.textContent = `${r.region} (${r.org_count}개 기관${r.cap_rate === 140 ? " · 140%한도" : ""})`;
+          sel.appendChild(opt);
+        });
+
+        $("#footer-validation").textContent =
+          `원천 ${fmtInt(v.total_rows)}건 → 제외 ${fmtInt(v.excluded_rows)}건(전체취소 ${fmtInt(v.excluded_cancel_all)} · 반려 ${fmtInt(v.excluded_rejected)}) → 유효 ${fmtInt(v.valid_rows)}건 | 사업구분 교차검증 100% 일치`;
+        $("#footer-dates").textContent =
+          `최신 일자: 접수 ${d.meta.max_dates["접수일"] || "-"} · 결정 ${d.meta.max_dates["결정일"] || "-"} · 교부 ${d.meta.max_dates["교부일"] || "-"} · 선지급 ${d.meta.max_dates["선지급일"] || "-"}`;
+      }
+
+      function bindEvents() {
+        $$(".biz-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.biz = btn.dataset.biz;
+            $$(".biz-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            renderAll();
+          });
+        });
+
+        $("#region-filter").addEventListener("change", (e) => {
+          state.region = e.target.value;
+          renderAll();
+        });
+
+        $$(".control-bar .segmented button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.unit = btn.dataset.unit;
+            $$(".control-bar .segmented button").forEach((b) => b.classList.toggle("active", b === btn));
+            renderAll();
+          });
+        });
+
+        $$(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        $$("#inst-sort-pills .pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.sort;
+            state.instSort = key;
+            state.instAsc = key === "order";
+            $$("#inst-sort-pills .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            renderInstitutionsTab();
+          });
+        });
+
+        $("#btn-sort-dir").addEventListener("click", () => {
+          state.instAsc = !state.instAsc;
+          renderInstitutionsTab();
+        });
+
+        $("#inst-search").addEventListener("input", (e) => {
+          state.instSearch = e.target.value;
+          renderInstitutionsTab();
+        });
+
+        $$("#monthly-mode-seg button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.monthlyMode = btn.dataset.mode;
+            $$("#monthly-mode-seg button").forEach((b) => b.classList.toggle("active", b === btn));
+            renderMonthlyTab();
+          });
+        });
+
+        $$("#special-filter-pills .pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.specialFilter = btn.dataset.sfilter;
+            $$("#special-filter-pills .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            renderRiskTab();
+          });
+        });
+        $("#special-search").addEventListener("input", (e) => {
+          state.specialSearch = e.target.value;
+          renderRiskTab();
+        });
+
+        $$("#prepay-filter-pills .pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.prepayFilter = btn.dataset.pfilter;
+            $$("#prepay-filter-pills .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            renderRiskTab();
+          });
+        });
+        $("#prepay-search").addEventListener("input", (e) => {
+          state.prepaySearch = e.target.value;
+          renderRiskTab();
+        });
+        $("#pending-search").addEventListener("input", (e) => {
+          state.pendingSearch = e.target.value;
+          renderRiskTab();
+        });
+
+        // CSV Exports (exact 원 values)
+        $("#btn-csv-regions").addEventListener("click", () => {
+          const biz = state.biz;
+          const headers = ["광역권", "목표물량(100%)", "120% 결정한도", "140% 결정한도", "2026 결정금액", "결정률(%)", "2026 지급금액", "지급률(%)", "이월금액"];
+          const rows = state.data.regions.map((r) => {
+            const m = r.metrics[biz];
+            return [r.region, m.target, m.limit_120, m.limit_140, m.decision, m.decision_rate, m.payment, m.payment_rate, m.carryover];
+          });
+          const t = state.data.summary[biz];
+          rows.push(["전국 합계", t.target, t.limit_120, t.limit_140, t.decision, t.decision_rate, t.payment, t.payment_rate, t.carryover]);
+          downloadCSV(`2026_광역권별_실적_${biz}.csv`, headers, rows);
+        });
+
+        $("#btn-csv-inst").addEventListener("click", () => {
+          const biz = state.biz;
+          const headers = ["순위", "광역권", "기관명", "목표물량(100%)", "120% 결정한도", "140% 결정한도", "2026 결정금액", "결정률(%)", "2026 지급금액", "지급률(%)", "이월금액"];
+          const rows = getFilteredSortedInstitutions().map((inst, idx) => {
+            const m = inst.metrics[biz];
+            return [idx + 1, inst.region, inst.org, m.target, m.limit_120, m.limit_140, m.decision, m.decision_rate, m.payment, m.payment_rate, m.carryover];
+          });
+          downloadCSV(`2026_31개기관별_실적_${biz}.csv`, headers, rows);
+        });
+
+        $("#btn-csv-monthly").addEventListener("click", () => {
+          const biz = state.biz;
+          const series = state.region === "ALL" ? state.data.monthly.national[biz] : state.data.monthly.by_region[state.region][biz];
+          const headers = ["기준월", "신규 결정금액", "신규 결정건수", "2026 지급금액", "지급건수", "누적 결정(이월포함)", "누적 지급금액"];
+          const rows = series.map((s) => [s.month, s.new_decision, s.new_decision_count, s.payment, s.payment_count, s.cum_decision, s.cum_payment]);
+          downloadCSV(`2026_월별추이_${state.region}_${biz}.csv`, headers, rows);
+        });
+
+        $("#btn-csv-special").addEventListener("click", () => {
+          const headers = ["재정지원번호", "광역권", "기관명", "사업구분", "사업장명", "결정일", "완료확인일", "교부일", "보조결정금액", "보조확정금액", "감액금액", "감액률(%)", "선지급금액", "환수금액", "상태"];
+          const rows = getFilteredSpecial().map((x) => [x.support_no, x.region, x.org, x.biz_name, x.company, x.decision_date || "", x.confirm_date || "", x.payment_date || "", x.decision_amt, x.confirm_amt, x.reduction_amt, x.reduction_rate, x.prepay_amt, x.recovery_amt, x.status]);
+          downloadCSV("2026_특이사업장_500만원이상감액.csv", headers, rows);
+        });
+
+        $("#btn-csv-prepay").addEventListener("click", () => {
+          const headers = ["재정지원번호", "광역권", "기관명", "사업구분", "사업장명", "결정일", "선지급일", "보조결정금액", "선지급금액", "선지급률(%)", "보조확정금액", "잔금예상액", "진행상태"];
+          const rows = getFilteredPrepay().map((x) => [x.support_no, x.region, x.org, x.biz_name, x.company, x.decision_date || "", x.prepay_date || "", x.decision_amt, x.prepay_amt, x.prepay_rate, x.confirm_amt, x.expected_balance, x.status]);
+          downloadCSV("2026_선지급_모니터링.csv", headers, rows);
+        });
+
+        $("#btn-csv-pending").addEventListener("click", () => {
+          const headers = ["재정지원번호", "광역권", "기관명", "사업구분", "사업장명", "접수일", "보조신청금액", "보완요청일", "투자계획확인일", "확인자판단금액"];
+          const rows = getFilteredPending().map((x) => [x.support_no, x.region, x.org, x.biz_name, x.company, x.receipt_date || "", x.request_amt, x.supplement_req_date || "", x.plan_check_date || "", x.reviewer_amt]);
+          downloadCSV("2026_미결정_대기목록.csv", headers, rows);
+        });
+      }
+
+      async function bootstrap() {
+        initTheme();
+        try {
+          if (window.__DASHBOARD_DATA__) {
+            state.data = window.__DASHBOARD_DATA__;
+          } else {
+            const res = await fetch("./data/national_2026.json", { cache: "no-cache" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            state.data = await res.json();
+          }
+          hydrateMeta();
+          bindEvents();
+          renderAll();
+        } catch (err) {
+          $("#kpi-grid").innerHTML = `<div class="panel" style="grid-column:1/-1;padding:24px;color:var(--accent-red)">데이터를 불러오지 못했습니다: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>
