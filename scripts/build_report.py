@@ -81,7 +81,7 @@ REGIONS_SPEC: list[dict[str, Any]] = [
     {
         "region": "인천광역본부",
         "short": "인천권역",
-        "cap_rate": 140,  # 인천권역 140% 상향 운영
+        "cap_rate": 120,
         "orgs": [
             ("인천광역본부", 28.50, 2.70),
             ("경기북부지사", 19.40, 3.40),
@@ -987,7 +987,7 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
     row2 = write_banner(
         ws2,
         "2026년 안전일터 조성지원 사업(건설업) 전국 31개 일선기관별 실적",
-        f"기준일: {as_of} | 단위: 원 | 전국 7개 광역권 · 31개 기관 | ※ 인천권역 4개 기관 결정한도 140% 운영 | 합계 블록은 수식 연동",
+        f"기준일: {as_of} | 단위: 원 | 전국 7개 광역권 · 31개 기관 | 기본 결정한도 120%(본부 승인 시 최대 140%) | 합계 블록 수식 연동",
         10,
     )
 
@@ -1043,7 +1043,7 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
             is_incheon = inst["region"] == "인천광역본부"
             row_fill = fill_incheon if is_incheon else (fill_zebra if i_idx % 2 == 1 else None)
 
-            ws2.cell(r, 1, inst["region"]).alignment = al_left
+            ws2.cell(r, 1, inst["region_short"]).alignment = al_left
             ws2.cell(r, 2, inst["org"]).alignment = al_left
 
             if biz_key == "ALL":
@@ -1114,7 +1114,7 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
     row1 = write_banner(
         ws1,
         "2026년 안전일터 조성지원 사업(건설업) 전국 7개 광역권별 요약",
-        f"기준일: {as_of} | 단위: 원 | 전국 목표 629.67억원 (산재예방 534.67억 + 소규모 특화 95.00억) | ※ 인천광역본부 결정한도 140% 상향 운영 | 시트2 SUMIFS 연동",
+        f"기준일: {as_of} | 단위: 원 | 전국 목표 629.67억원 (산재예방 534.67억 + 소규모 특화 95.00억) | 시트2 SUMIFS 수식 연동",
         9,
     )
 
@@ -1153,8 +1153,8 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         r_start = row1
         for r_idx, reg_obj in enumerate(data["regions"]):
             r = row1
-            r_name = reg_obj["region"]
-            is_incheon = r_name == "인천광역본부"
+            r_name = reg_obj["short"]
+            is_incheon = reg_obj["region"] == "인천광역본부"
             row_fill = fill_incheon if is_incheon else (fill_zebra if r_idx % 2 == 1 else None)
 
             ws1.cell(r, 1, r_name).alignment = al_left
@@ -1253,7 +1253,7 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         vals = [
             idx,
             item["support_no"],
-            item["region"],
+            item["region_short"],
             item["org"],
             BIZ_META[item["biz"]]["short"],
             item["company"],
@@ -1362,7 +1362,7 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         vals = [
             idx,
             item["support_no"],
-            item["region"],
+            item["region_short"],
             item["org"],
             BIZ_META[item["biz"]]["short"],
             item["company"],
@@ -1458,7 +1458,7 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         vals = [
             idx,
             item["support_no"],
-            item["region"],
+            item["region_short"],
             item["org"],
             BIZ_META[item["biz"]]["short"],
             item["company"],
