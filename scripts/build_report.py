@@ -17,10 +17,9 @@ import argparse
 import datetime
 import glob
 import json
-import os
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -341,10 +340,17 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
         for r in REGION_ORDER
     }
 
-    # 소규모 특화(I/G) 세부 집계
+    # 소규모 특화(I/G) 세부 집계 (전국 + 광역권별)
     ig_subtypes: dict[str, dict[str, int]] = {
         "I": {"decision": 0, "payment": 0, "decision_count": 0, "payment_count": 0, "carryover": 0},
         "G": {"decision": 0, "payment": 0, "decision_count": 0, "payment_count": 0, "carryover": 0},
+    }
+    ig_subtypes_by_region: dict[str, dict[str, dict[str, int]]] = {
+        r: {
+            "I": {"decision": 0, "payment": 0, "decision_count": 0, "payment_count": 0, "carryover": 0},
+            "G": {"decision": 0, "payment": 0, "decision_count": 0, "payment_count": 0, "carryover": 0},
+        }
+        for r in REGION_ORDER
     }
 
     special_reductions: list[dict[str, Any]] = []
@@ -521,9 +527,10 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
                     bucket["carryover"] += dec_amt
                     bucket["carryover_count"] += 1
                     if code5 in ("I", "G"):
-                        ig_subtypes[code5]["carryover"] += dec_amt
-                        ig_subtypes[code5]["decision"] += dec_amt
-                        ig_subtypes[code5]["decision_count"] += 1
+                        for sub_target in (ig_subtypes[code5], ig_subtypes_by_region[region][code5]):
+                            sub_target["carryover"] += dec_amt
+                            sub_target["decision"] += dec_amt
+                            sub_target["decision_count"] += 1
             elif dec_dt.year == 2026:
                 bucket["new_decision"] += dec_amt
                 bucket["new_decision_count"] += 1
@@ -531,34 +538,47 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
                 m_slot["new_decision"] += dec_amt
                 m_slot["new_decision_count"] += 1
                 if code5 in ("I", "G"):
-                    ig_subtypes[code5]["decision"] += dec_amt
-                    ig_subtypes[code5]["decision_count"] += 1
+                    for sub_target in (ig_subtypes[code5], ig_subtypes_by_region[region][code5]):
+                        sub_target["decision"] += dec_amt
+                        sub_target["decision_count"] += 1
 
             # 6) 2026 지급금액 집계 (전기 선지급 중복 합산 절대 금지)
             has_prev_prepay = pre_dt is not None and pre_dt.year <= 2025
             rec_2026 = rec_amt if (rec_dt is not None and rec_dt.year == 2026) else 0
             pay_2026 = 0
-            pay_2026_month: int | None = None
+            pay_events: list[tuple[int, int]] = []
 
             if pay_dt is not None and pay_dt.year == 2026:
                 pay_2026 = net_pay if not has_prev_prepay else (pay_amt - rec_2026)
-                pay_2026_month = pay_dt.month
+                if (
+                    not has_prev_prepay
+                    and pre_dt is not None
+                    and pre_dt.year == 2026
+                    and pre_dt.month != pay_dt.month
+                    and pre_amt > 0
+                ):
+                    pay_events.append((pre_dt.month, pre_amt))
+                    pay_events.append((pay_dt.month, pay_2026 - pre_amt))
+                else:
+                    pay_events.append((pay_dt.month, pay_2026))
             elif pre_dt is not None and pre_dt.year == 2026:
                 pay_2026 = pre_amt - rec_2026
-                pay_2026_month = pre_dt.month
+                pay_events.append((pre_dt.month, pay_2026))
 
-            if pay_2026_month is not None:
+            if pay_events:
                 bucket["payment"] += pay_2026
                 if pay_2026 != 0:
                     bucket["payment_count"] += 1
-                m_slot = monthly_region[region][biz][pay_2026_month]
-                m_slot["payment"] += pay_2026
-                if pay_2026 != 0:
-                    m_slot["payment_count"] += 1
+                for ev_month, ev_amt in pay_events:
+                    m_slot = monthly_region[region][biz][ev_month]
+                    m_slot["payment"] += ev_amt
+                    if ev_amt != 0:
+                        m_slot["payment_count"] += 1
                 if code5 in ("I", "G"):
-                    ig_subtypes[code5]["payment"] += pay_2026
-                    if pay_2026 != 0:
-                        ig_subtypes[code5]["payment_count"] += 1
+                    for sub_target in (ig_subtypes[code5], ig_subtypes_by_region[region][code5]):
+                        sub_target["payment"] += pay_2026
+                        if pay_2026 != 0:
+                            sub_target["payment_count"] += 1
 
             # 7) 2026 선지급 후 잔금 미교부 모니터링
             if pre_dt is not None and pre_dt.year == 2026 and pay_dt is None:
@@ -860,6 +880,13 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
             "I": {"label": "신속지원(Quick-pass)", **ig_subtypes["I"]},
             "G": {"label": "상시지원", **ig_subtypes["G"]},
         },
+        "ig_subtypes_by_region": {
+            r: {
+                "I": {"label": "신속지원(Quick-pass)", **ig_subtypes_by_region[r]["I"]},
+                "G": {"label": "상시지원", **ig_subtypes_by_region[r]["G"]},
+            }
+            for r in REGION_ORDER
+        },
         "regions": regions,
         "institutions": institutions,
         "monthly": {
@@ -985,13 +1012,11 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
 
     # 각 블록의 데이터 시작/종료 행 기록 (시트 1 SUMIFS 및 시트 2 합계 블록 수식 참조용)
     s2_ranges: dict[str, tuple[int, int]] = {}
-    # 먼저 행 번호 계산: 각 블록은 제목(1) + 헤더(1) + 31개 기관(31) + 합계(1) + 공백(2) = 36행
-    # 블록0(ALL): start_data = row2 + 2
-    # 블록1(B):   start_data = row2 + 36 + 2
-    # 블록2(IG):  start_data = row2 + 72 + 2
+    # 먼저 행 번호 계산: 각 블록은 제목(1) + 헤더(1) + 기관수(N) + 합계(1) + 공백(2) = N + 5행
+    block_stride = len(data["institutions"]) + 5
     all_start_pre = row2 + 2
-    b_start_pre = all_start_pre + 36
-    ig_start_pre = b_start_pre + 36
+    b_start_pre = all_start_pre + block_stride
+    ig_start_pre = b_start_pre + block_stride
 
     for b_idx, (biz_key, block_title) in enumerate(blocks_spec):
         ws2.merge_cells(start_row=row2, start_column=1, end_row=row2, end_column=10)
@@ -1553,7 +1578,7 @@ def main() -> int:
         ("2026 지급금액", s_all["payment"], BASELINE_2026_11_30["payment"], "원"),
         ("이월금액", s_all["carryover"], BASELINE_2026_11_30["carryover"], "원"),
         ("2026 선지급액", v["prepay_2026_amt"], BASELINE_2026_11_30["prepay_2026_amt"], "원"),
-        ("2026 선지급건", v["prepay_2026_cnt"] if "prepay_2026_cnt" in v else v["prepay_2026_count"], BASELINE_2026_11_30["prepay_2026_cnt"], "건"),
+        ("2026 선지급건", v["prepay_2026_count"], BASELINE_2026_11_30["prepay_2026_cnt"], "건"),
         ("500만↑ 감액건", v["special_500_count"], BASELINE_2026_11_30["special_500_cnt"], "건"),
     ]
     all_exact = True
