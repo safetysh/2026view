@@ -1,0 +1,18 @@
+# Raw ERP Excel source files (must NEVER be committed)
+*권역.xlsx
+사업실적확인_*.xlsx
+raw_data/
+*.png
+*.jpg
+*.jpeg
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.tmp
+~$*.xlsx
