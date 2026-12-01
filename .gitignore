@@ -6,6 +6,10 @@ raw_data/
 *.jpg
 *.jpeg
 
+# Generated integrated Excel reports (keep local only; do not publish to Public repo)
+reports/
+*.xlsx
+
 # Python / OS / IDE artifacts
 __pycache__/
 *.py[cod]
