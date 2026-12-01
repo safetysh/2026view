@@ -29,7 +29,6 @@
       --accent-amber-soft: #fef3c7;
       --accent-red: #b91c1c;
       --accent-red-soft: #fee2e2;
-      --accent-slate: #475569;
       --chart-target: #cbd5e1;
       --chart-decision: #1d4ed8;
       --chart-payment: #0f766e;
@@ -38,7 +37,11 @@
       --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
       --radius-sm: 6px;
       --radius-md: 10px;
-      --radius-lg: 14px;
+      --fs-kpi: 1.75rem;      /* 28px */
+      --fs-title: 1rem;       /* 16px */
+      --fs-body: 0.875rem;    /* 14px */
+      --fs-sm: 0.8125rem;     /* 13px */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
     }
 
@@ -64,7 +67,6 @@
       --accent-amber-soft: rgba(245, 158, 11, 0.18);
       --accent-red: #f87171;
       --accent-red-soft: rgba(239, 68, 68, 0.2);
-      --accent-slate: #94a3b8;
       --chart-target: #475569;
       --chart-decision: #3b82f6;
       --chart-payment: #14b8a6;
@@ -79,6 +81,7 @@
       margin: 0;
       padding: 0;
       font-family: var(--font-sans);
+      font-size: 16px;
       background: var(--bg-canvas);
       color: var(--text-primary);
       line-height: 1.5;
@@ -114,33 +117,30 @@
 
     .header-title-wrap h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.375rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
     }
 
     .header-subtitle {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.82);
+      margin: 5px 0 0;
+      font-size: var(--fs-sm);
+      color: rgba(255, 255, 255, 0.84);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .meta-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.14);
+    .header-sep {
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    .header-meta-strong {
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-weight: 600;
     }
 
     .header-actions {
@@ -157,7 +157,7 @@
       gap: 6px;
       padding: 7px 13px;
       border-radius: var(--radius-sm);
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -165,7 +165,7 @@
       background: var(--bg-surface);
       color: var(--text-primary);
       text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
     }
 
     .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
@@ -213,18 +213,23 @@
       padding: 10px 0;
     }
 
+    /* Connected Segmented Business Switcher */
     .biz-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      gap: 2px;
     }
 
     @media (max-width: 768px) {
       .biz-switcher {
+        display: flex;
         flex-wrap: nowrap;
         overflow-x: auto;
         width: 100%;
-        padding-bottom: 2px;
         -webkit-overflow-scrolling: touch;
       }
       .biz-btn {
@@ -234,27 +239,25 @@
     }
 
     .biz-btn {
-      padding: 7px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      padding: 6px 13px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
       color: var(--text-secondary);
-      font-size: 0.83rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
 
     .biz-btn:hover {
-      background: var(--bg-hover);
       color: var(--text-primary);
     }
 
     .biz-btn.active {
       background: var(--accent-blue);
-      border-color: var(--accent-blue);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.24);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
     }
 
     .filter-controls {
@@ -270,10 +273,10 @@
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 0.83rem;
+      font-size: var(--fs-sm);
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 160ms var(--ease-out);
     }
 
     .select-input:focus, .text-input:focus {
@@ -292,8 +295,8 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 6px 10px;
-      font-size: 0.78rem;
+      padding: 6px 11px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -310,7 +313,7 @@
 
     /* Main Content */
     main {
-      padding: 20px 0 48px;
+      padding: 20px 0 44px;
     }
 
     /* KPI Grid */
@@ -348,47 +351,73 @@
     }
 
     .kpi-label {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: var(--text-secondary);
     }
 
+    .kpi-scope {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     .kpi-value {
-      font-size: 1.65rem;
+      font-size: var(--fs-kpi);
       font-weight: 800;
       line-height: 1.15;
       color: var(--text-primary);
       letter-spacing: -0.025em;
     }
 
+    .kpi-value-unit {
+      font-size: var(--fs-title);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
     .kpi-sub-won {
-      font-size: 0.76rem;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .kpi-footer {
       border-top: 1px solid var(--border);
-      padding-top: 9px;
+      padding-top: 10px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 6px 12px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: var(--text-secondary);
     }
 
     .kpi-footer strong { color: var(--text-primary); font-weight: 700; }
 
-    /* Badges */
+    .kpi-jump-link {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--accent-red);
+      cursor: pointer;
+    }
+
+    .kpi-jump-link:hover { text-decoration: underline; }
+
+    /* Semantic Status Badges (reserved for rates & risk states) */
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       white-space: nowrap;
+      line-height: 1.35;
     }
 
     .badge-blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
@@ -400,17 +429,17 @@
     /* Progress bars */
     .progress-track {
       position: relative;
-      height: 8px;
+      height: 7px;
       background: var(--bg-hover);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 220ms var(--ease-out);
     }
 
     .progress-fill.blue { background: var(--accent-blue); }
@@ -445,7 +474,7 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: var(--fs-title);
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -475,7 +504,7 @@
     }
 
     .panel-header {
-      padding: 14px 18px;
+      padding: 15px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -486,19 +515,20 @@
 
     .panel-title {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: var(--fs-title);
       font-weight: 700;
       color: var(--text-primary);
+      letter-spacing: -0.015em;
     }
 
     .panel-subtitle {
       margin: 2px 0 0;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
     }
 
     .panel-body {
-      padding: 16px 18px;
+      padding: 16px 20px;
     }
 
     /* Two-column highlight row */
@@ -525,7 +555,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: var(--text-secondary);
     }
 
@@ -548,19 +578,19 @@
       pointer-events: none;
       background: #0f172a;
       color: #f8fafc;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       line-height: 1.5;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      min-width: 210px;
+      min-width: 220px;
       opacity: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 140ms var(--ease-out);
     }
 
     .chart-tooltip.visible { opacity: 1; }
-    .chart-tooltip .tt-title { font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; color: #ffffff; }
+    .chart-tooltip .tt-title { font-weight: 700; font-size: var(--fs-body); margin-bottom: 4px; color: #ffffff; }
     .chart-tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; }
     .chart-tooltip .tt-label { color: #cbd5e1; }
     .chart-tooltip .tt-val { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -574,7 +604,7 @@
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.83rem;
+      font-size: var(--fs-body);
       white-space: nowrap;
     }
 
@@ -582,7 +612,7 @@
       background: var(--bg-subtle);
       color: var(--text-secondary);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       padding: 10px 10px;
       border-bottom: 1px solid var(--border-strong);
       text-align: right;
@@ -595,19 +625,19 @@
     table.data-table th.col-center, table.data-table td.col-center { text-align: center; }
 
     table.data-table td {
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       text-align: right;
       color: var(--text-primary);
     }
 
     table.data-table.compact {
-      font-size: 0.79rem;
+      font-size: var(--fs-sm);
     }
 
     table.data-table.compact th,
     table.data-table.compact td {
-      padding: 7px 7px;
+      padding: 8px 7px;
     }
 
     table.data-table tbody tr:hover { background: var(--bg-hover); }
@@ -616,25 +646,33 @@
     table.data-table tbody tr.row-incheon:hover { filter: brightness(0.97); }
     table.data-table tbody tr.row-clickable { cursor: pointer; }
     table.data-table tbody tr.row-alert { background: var(--accent-red-soft); }
-    table.data-table tbody tr.row-warn { background: var(--accent-amber-soft); }
+    table.data-table tbody tr.row-alert td:first-child { box-shadow: inset 3px 0 0 var(--accent-red); }
+    table.data-table tbody tr.row-warn td:first-child { box-shadow: inset 3px 0 0 var(--accent-amber); }
 
     table.data-table tfoot td {
       background: var(--bg-total);
       font-weight: 800;
       border-top: 2px solid var(--border-strong);
       border-bottom: none;
-      padding: 10px 12px;
+      padding: 10px 10px;
+    }
+
+    .org-region-tag {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-left: 6px;
+      font-weight: 500;
     }
 
     .mini-bar-wrap {
       display: inline-flex;
       flex-direction: column;
       align-items: flex-end;
-      min-width: 62px;
+      min-width: 64px;
     }
 
     .mini-bar {
-      width: 56px;
+      width: 58px;
       height: 4px;
       border-radius: 99px;
       background: var(--bg-hover);
@@ -648,62 +686,77 @@
       border-radius: 99px;
     }
 
-    /* Business breakdown mini cards */
+    /* Business breakdown (hairline-divided, zero nested cards) */
     .biz-breakdown-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
     }
 
-    .biz-mini-card {
-      padding: 13px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+    .biz-row {
+      padding: 14px 0;
     }
 
-    .biz-mini-head {
+    .biz-row:first-child { padding-top: 2px; }
+    .biz-row:last-child { padding-bottom: 2px; }
+    .biz-row + .biz-row { border-top: 1px solid var(--border); }
+
+    .biz-row-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
       margin-bottom: 8px;
     }
 
-    .biz-mini-name { font-size: 0.84rem; font-weight: 700; }
+    .biz-row-name {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
 
-    .biz-mini-stats {
+    .biz-row-meta {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .biz-row-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      font-size: 0.77rem;
+      font-size: var(--fs-sm);
     }
 
-    .biz-mini-stats span { color: var(--text-muted); display: block; }
-    .biz-mini-stats strong { font-size: 0.86rem; color: var(--text-primary); }
+    .biz-row-stats span { color: var(--text-muted); display: block; }
+    .biz-row-stats strong { font-size: var(--fs-body); color: var(--text-primary); font-weight: 700; }
 
-    /* Sub-tabs in Tab 4 */
+    /* Sub-tabs / Filters (connected pill strip) */
     .sub-pills {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 6px;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      gap: 2px;
     }
 
     .pill-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
       color: var(--text-secondary);
-      font-size: 0.79rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
 
+    .pill-btn:hover { color: var(--text-primary); }
+
     .pill-btn.active {
       background: var(--accent-blue);
-      border-color: var(--accent-blue);
       color: #ffffff;
     }
 
@@ -713,7 +766,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 18px;
+      padding: 11px 20px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-subtle);
     }
@@ -726,8 +779,8 @@
     }
 
     .note-strip {
-      padding: 10px 16px;
-      font-size: 0.78rem;
+      padding: 10px 20px;
+      font-size: var(--fs-sm);
       color: var(--text-secondary);
       background: var(--bg-subtle);
       border-top: 1px solid var(--border);
@@ -741,7 +794,14 @@
       padding: 36px 16px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: var(--fs-body);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
 
     @media print {
@@ -759,8 +819,10 @@
         <h1>2026년 안전일터 조성지원 사업(건설업) 통합 실적 대시보드</h1>
         <div class="header-subtitle">
           <span>전국 7개 광역권 · 31개 일선기관 사업실적 모니터링</span>
-          <span class="meta-chip" id="meta-asof">기준일 로딩중...</span>
-          <span class="meta-chip" id="meta-privacy">사업장명 마스킹</span>
+          <span class="header-sep" aria-hidden="true">|</span>
+          <span class="header-meta-strong" id="meta-asof">기준일 로딩중...</span>
+          <span class="header-sep" aria-hidden="true">·</span>
+          <span id="meta-privacy">사업장명 마스킹</span>
         </div>
       </div>
       <div class="header-actions">
@@ -987,7 +1049,7 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">특이사업장 점검 — 현장확인 감액 500만원 이상</h2>
+            <h2 class="panel-title">현장확인 감액 500만원 이상 특이사업장 점검</h2>
             <p class="panel-subtitle">보조결정금액 - 보조확정금액 ≥ 500만원 (1,000만원 초과 및 선지급 초과지급 환수 대상 별도 강조)</p>
           </div>
           <button type="button" class="btn" id="btn-csv-special">CSV 다운로드</button>
@@ -1173,6 +1235,16 @@
           .replace(/"/g, "&quot;");
       }
 
+      function niceAxisMax(rawMax, ticks = 4) {
+        const safe = Math.max(Number(rawMax) || 0, 1);
+        const rawStep = (safe * 1.08) / ticks;
+        const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+        const norm = rawStep / mag;
+        const steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+        const niceNorm = steps.find((s) => s >= norm) || 10;
+        return niceNorm * mag * ticks;
+      }
+
       function fmtAxisTick(val, yMax) {
         if (val <= 0) {
           if (state.unit === "won") return "0원";
@@ -1329,7 +1401,7 @@
           <article class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">목표물량 (100%) · ${escapeHtml(bizLabel)}</span>
-              <span class="badge badge-slate">${escapeHtml(label)}</span>
+              <span class="kpi-scope">${escapeHtml(label)}</span>
             </div>
             <div>
               <div class="kpi-value num">${fmtMoney(m.target)}</div>
@@ -1383,10 +1455,10 @@
           <article class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">특이감액 · 선지급 · 미결정 점검</span>
-              <button type="button" class="badge badge-red" id="kpi-jump-risk" style="border:none;cursor:pointer;">점검 보기 →</button>
+              <button type="button" class="kpi-jump-link" id="kpi-jump-risk">점검 보기 →</button>
             </div>
             <div>
-              <div class="kpi-value num">${fmtInt(spCount)}건 <span style="font-size:0.95rem;font-weight:600;color:var(--text-secondary)">감액 500만↑</span></div>
+              <div class="kpi-value num">${fmtInt(spCount)}건 <span class="kpi-value-unit">감액 500만↑</span></div>
               <div class="kpi-sub-won num">1천만 초과 ${sp10}건 · 초과선지급 ${spOver}건${spOver > 0 ? " (환수완료)" : ""}${isAggregate ? " · 개별목록 비공개" : ""}</div>
             </div>
             <div class="kpi-footer num">
@@ -1412,7 +1484,7 @@
           ...regs.map((r) => Math.max(r.metrics[biz].target, r.metrics[biz].decision, r.metrics[biz].payment)),
           1
         );
-        const yMax = maxVal * 1.14;
+        const yMax = niceAxisMax(maxVal, 4);
 
         const W = 780;
         const H = 300;
@@ -1430,7 +1502,7 @@
           const y = padT + plotH - (val / yMax) * plotH;
           const lbl = fmtAxisTick(val, yMax);
           gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="${i === 0 ? "" : "3 3"}" />`;
-          gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)" class="num">${lbl}</text>`;
+          gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="var(--text-muted)" class="num">${lbl}</text>`;
         }
 
         const groupW = plotW / regs.length;
@@ -1461,8 +1533,8 @@
               <rect x="${x0 + barW + gap}" y="${yP}" width="${barW}" height="${Math.max(1, hP)}" rx="3" fill="var(--chart-payment)" />
               <rect x="${x0 + (barW + gap) * 2}" y="${yD}" width="${barW}" height="${Math.max(1, hD)}" rx="3" fill="var(--chart-decision)" />
               <line x1="${x0 - 2}" y1="${yT}" x2="${x0 + barW * 3 + gap * 2 + 2}" y2="${yT}" stroke="var(--accent-amber)" stroke-width="1.6" stroke-dasharray="3 2" />
-              <text x="${cx}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11" font-weight="${isSelected ? "800" : "600"}" fill="var(--text-primary)">${escapeHtml(r.short)}</text>
-              <text x="${cx}" y="${padT + plotH + 33}" text-anchor="middle" font-size="10.5" fill="var(--accent-teal)" font-weight="700" class="num">${fmtPct(m.payment_rate)}</text>
+              <text x="${cx}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11.5" font-weight="${isSelected ? "800" : "600"}" fill="var(--text-primary)">${escapeHtml(r.short)}</text>
+              <text x="${cx}" y="${padT + plotH + 33}" text-anchor="middle" font-size="11" fill="var(--accent-teal)" font-weight="700" class="num">${fmtPct(m.payment_rate)}</text>
               <rect x="${padL + groupW * idx}" y="${padT}" width="${groupW}" height="${plotH + 36}" fill="transparent" />
             </g>
           `;
@@ -1498,7 +1570,7 @@
           });
         });
 
-        // 2. Business Breakdown Side Card
+        // 2. Business Breakdown Side Panel (hairline-divided, zero nested cards)
         const scopeB = getScopeMetrics("B").metrics;
         const scopeIG = getScopeMetrics("IG").metrics;
         const scopeAll = getScopeMetrics("ALL").metrics;
@@ -1510,12 +1582,12 @@
 
         $("#biz-breakdown-sub").textContent = `${state.region === "ALL" ? "전국 합계" : getRegionLabel(state.region)} 기준 · 단위: ${unitSuffixLabel()}`;
         $("#biz-breakdown").innerHTML = `
-          <div class="biz-mini-card">
-            <div class="biz-mini-head">
-              <span class="biz-mini-name">2-1. 건설업 산재예방 안전시설 (B)</span>
-              <span class="badge badge-blue num">${((scopeB.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
+          <div class="biz-row">
+            <div class="biz-row-head">
+              <span class="biz-row-name">2-1. 건설업 산재예방 안전시설 (B)</span>
+              <span class="biz-row-meta num" style="color:var(--accent-blue)">${((scopeB.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
             </div>
-            <div class="biz-mini-stats num">
+            <div class="biz-row-stats num">
               <div><span>목표</span><strong>${fmtMoney(scopeB.target)}</strong></div>
               <div><span>결정 (${fmtPct(scopeB.decision_rate)})</span><strong>${fmtMoney(scopeB.decision)}</strong></div>
               <div><span>지급 (${fmtPct(scopeB.payment_rate)})</span><strong>${fmtMoney(scopeB.payment)}</strong></div>
@@ -1523,12 +1595,12 @@
             <div class="progress-track" style="margin-top:8px"><div class="progress-fill teal" style="width:${Math.min(100, scopeB.payment_rate).toFixed(1)}%"></div></div>
           </div>
 
-          <div class="biz-mini-card">
-            <div class="biz-mini-head">
-              <span class="biz-mini-name">2-2. 소규모 특화(떨어짐) (I+G)</span>
-              <span class="badge badge-teal num">${((scopeIG.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
+          <div class="biz-row">
+            <div class="biz-row-head">
+              <span class="biz-row-name">2-2. 소규모 특화(떨어짐) (I+G)</span>
+              <span class="biz-row-meta num" style="color:var(--accent-teal)">${((scopeIG.target / scopeAll.target) * 100).toFixed(1)}% 비중</span>
             </div>
-            <div class="biz-mini-stats num">
+            <div class="biz-row-stats num">
               <div><span>목표</span><strong>${fmtMoney(scopeIG.target)}</strong></div>
               <div><span>결정 (${fmtPct(scopeIG.decision_rate)})</span><strong>${fmtMoney(scopeIG.decision)}</strong></div>
               <div><span>지급 (${fmtPct(scopeIG.payment_rate)})</span><strong>${fmtMoney(scopeIG.payment)}</strong></div>
@@ -1536,12 +1608,12 @@
             <div class="progress-track" style="margin-top:8px"><div class="progress-fill teal" style="width:${Math.min(100, scopeIG.payment_rate).toFixed(1)}%"></div></div>
           </div>
 
-          <div class="biz-mini-card">
-            <div class="biz-mini-head">
-              <span class="biz-mini-name">소규모 특화 세부 유형 (${escapeHtml(igScopeTag)})</span>
-              <span class="badge badge-slate">I 신속 · G 상시</span>
+          <div class="biz-row">
+            <div class="biz-row-head">
+              <span class="biz-row-name">소규모 특화 세부 유형 (${escapeHtml(igScopeTag)})</span>
+              <span class="biz-row-meta" style="color:var(--text-muted)">I 신속 · G 상시</span>
             </div>
-            <div class="biz-mini-stats num" style="grid-template-columns:1fr 1fr">
+            <div class="biz-row-stats num" style="grid-template-columns:1fr 1fr">
               <div>
                 <span>신속지원 Quick-pass (I)</span>
                 <strong>${fmtMoney(igSub.I.decision)} (${fmtInt(igSub.I.decision_count)}건)</strong>
@@ -1670,7 +1742,7 @@
                 <td class="col-center num" style="color:var(--text-muted)">${idx + 1}</td>
                 <td class="col-left">
                   <strong>${escapeHtml(inst.org)}</strong>
-                  <span style="font-size:0.74rem;color:var(--text-muted);margin-left:6px">${escapeHtml(inst.region_short)}</span>
+                  <span class="org-region-tag">${escapeHtml(inst.region_short)}</span>
                 </td>
                 <td class="num">${fmtTableMoney(m.target)}</td>
                 <td class="num">${fmtTableMoney(m.limit_120)}</td>
@@ -1746,7 +1818,7 @@
           isCum ? scopeM.target : 0,
           1
         );
-        const yMax = maxSeries * 1.15;
+        const yMax = niceAxisMax(maxSeries, 4);
 
         const W = 900;
         const H = 310;
