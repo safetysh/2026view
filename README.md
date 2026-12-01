@@ -2,9 +2,9 @@
 
 전국 **7개 광역권 · 31개 일선기관**의 2026년 안전일터 조성지원 사업(건설업) 실적을 자동 집계·검증하고, 수식 연동 통합 엑셀 보고서 및 GitHub Pages 독립 실행형 웹 대시보드를 생성하는 저장소입니다.
 
-- **웹 대시보드 (GitHub Pages)**: https://safetysh.github.io/2026view/
+- **웹 대시보드 (GitHub Pages)**: https://safetysh.github.io/2026view/ *(조회 전용 · 다운로드 버튼 제거 · 검색엔진 색인 차단)*
 - **데이터 기준일**: `2026-11-30` (최신 결정일 기준)
-- **공개 범위 보호**: Public 저장소 보안 기준에 따라 원천 ERP 파일은 `.gitignore`로 차단하며, 개별 사업장명은 가운데 마스킹(예: `(주)마디***`) 처리되어 있습니다.
+- **공개 범위 보호**: Public 저장소 보안 기준에 따라 원천 ERP 파일 및 통합 엑셀 보고서(`reports/*.xlsx`)는 `.gitignore`로 차단하며, 개별 사업장명은 가운데 마스킹(예: `(주)마디***`) 처리되어 있습니다.
 
 ---
 
@@ -28,15 +28,14 @@
 
 ```text
 .
-├── index.html                                         # GitHub Pages 독립 실행형 웹 대시보드 (라이트/다크 테마, SVG 차트, CSV 출력)
+├── index.html                                         # GitHub Pages 조회 전용 웹 대시보드 (라이트/다크 테마, SVG 차트)
+├── robots.txt                                         # 검색엔진 크롤링·색인 차단
 ├── scripts/
 │   └── build_report.py                                # 7개 권역 ERP 엑셀 파싱·검증·보고서/JSON 원클릭 생성기
 ├── data/
 │   ├── national_2026.json                             # 대시보드 구조화 데이터 (마스킹 적용)
 │   └── national_2026.js                               # 로컬 file:// 단독 실행 호환 JS 래퍼
-├── reports/
-│   └── 전국_7개권역_2026년_사업실적_통합.xlsx           # 수식(SUMIFS·SUM·비율) 연동 5개 시트 통합 보고서
-├── .gitignore                                         # 원천 ERP 엑셀(*권역.xlsx 등) 커밋 차단
+├── .gitignore                                         # 원천 ERP 엑셀(*권역.xlsx) 및 통합 엑셀(reports/) 커밋 차단
 └── README.md
 ```
 

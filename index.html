@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026년 안전일터 조성지원 사업(건설업) 전국 실적 통합 대시보드</title>
   <meta name="description" content="2026년 안전일터 조성지원 사업(건설업) 전국 7개 광역권 · 31개 일선기관 사업실적, 월별 추이, 특이사업장 감액 및 선지급 모니터링 통합 대시보드" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316325c'/%3E%3Crect x='6' y='16' width='5' height='10' rx='1.5' fill='%2360a5fa'/%3E%3Crect x='13.5' y='10' width='5' height='16' rx='1.5' fill='%23ffffff'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1.5' fill='%232dd4bf'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -826,9 +827,6 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="btn btn-header" href="./reports/전국_7개권역_2026년_사업실적_통합.xlsx" download>
-          통합 엑셀 다운로드 (.xlsx)
-        </a>
         <button type="button" class="btn btn-header" id="btn-theme" aria-label="테마 전환">
           다크 모드
         </button>
@@ -909,7 +907,6 @@
             <h2 class="panel-title">광역권별 실적 총괄표</h2>
             <p class="panel-subtitle">열 순서: 광역권 · 목표물량(100%) · 120% 결정한도 · 140% 결정한도 · 2026 결정금액 · 결정률 · 2026 지급금액 · 지급률 · 이월금액</p>
           </div>
-          <button type="button" class="btn" id="btn-csv-regions">CSV 다운로드</button>
         </div>
         <div class="table-wrap">
           <table class="data-table" id="table-regions">
@@ -943,9 +940,8 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">전국 31개 일선기관별 실적 및 순위</h2>
-            <p class="panel-subtitle" id="inst-table-sub">기관명 기준 집계 · 정렬 및 검색 후 CSV 다운로드 지원</p>
+            <p class="panel-subtitle" id="inst-table-sub">기관명 기준 집계 · 정렬 및 검색 지원</p>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-csv-inst">CSV 다운로드</button>
         </div>
         <div class="toolbar">
           <div class="toolbar-group">
@@ -1019,7 +1015,6 @@
             <h2 class="panel-title">월별 실적 상세표</h2>
             <p class="panel-subtitle">누적 결정금액은 전년 이월금액을 기초값으로 합산하여 연간 목표 대비 진도율을 산출</p>
           </div>
-          <button type="button" class="btn" id="btn-csv-monthly">CSV 다운로드</button>
         </div>
         <div class="table-wrap">
           <table class="data-table" id="table-monthly">
@@ -1052,7 +1047,6 @@
             <h2 class="panel-title">현장확인 감액 500만원 이상 특이사업장 점검</h2>
             <p class="panel-subtitle">보조결정금액 - 보조확정금액 ≥ 500만원 (1,000만원 초과 및 선지급 초과지급 환수 대상 별도 강조)</p>
           </div>
-          <button type="button" class="btn" id="btn-csv-special">CSV 다운로드</button>
         </div>
         <div class="toolbar">
           <div class="toolbar-group">
@@ -1099,7 +1093,6 @@
             <h2 class="panel-title">2026년 선지급 후 잔금 미교부 모니터링</h2>
             <p class="panel-subtitle">선지급 한도 70% 이내 · 현장확인 감액률 30% 초과 시 초과지급 환수 발생 위험 사전 관리</p>
           </div>
-          <button type="button" class="btn" id="btn-csv-prepay">CSV 다운로드</button>
         </div>
         <div class="toolbar">
           <div class="toolbar-group">
@@ -1147,7 +1140,6 @@
           </div>
           <div class="toolbar-group">
             <input type="search" id="pending-search" class="text-input" placeholder="지원번호 · 기관명 검색..." aria-label="미결정 대기 검색" />
-            <button type="button" class="btn" id="btn-csv-pending">CSV 다운로드</button>
           </div>
         </div>
         <div class="table-wrap" style="max-height: 380px; overflow-y: auto;">
@@ -1259,26 +1251,6 @@
           return `${(val / 1e8).toFixed(1)}억`;
         }
         return `${(val / 1e8).toFixed(0)}억`;
-      }
-
-      function downloadCSV(filename, headers, rows) {
-        const csvLines = [headers, ...rows].map((row) =>
-          row
-            .map((cell) => {
-              const s = String(cell ?? "");
-              return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-            })
-            .join(",")
-        );
-        const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
       }
 
       // =========================================================================
@@ -2308,56 +2280,6 @@
         $("#pending-search").addEventListener("input", (e) => {
           state.pendingSearch = e.target.value;
           renderRiskTab();
-        });
-
-        // CSV Exports (exact 원 values)
-        $("#btn-csv-regions").addEventListener("click", () => {
-          const biz = state.biz;
-          const headers = ["광역권", "목표물량(100%)", "120% 결정한도", "140% 결정한도", "2026 결정금액", "결정률(%)", "2026 지급금액", "지급률(%)", "이월금액"];
-          const rows = state.data.regions.map((r) => {
-            const m = r.metrics[biz];
-            return [r.short, m.target, m.limit_120, m.limit_140, m.decision, m.decision_rate, m.payment, m.payment_rate, m.carryover];
-          });
-          const t = state.data.summary[biz];
-          rows.push(["전국 합계", t.target, t.limit_120, t.limit_140, t.decision, t.decision_rate, t.payment, t.payment_rate, t.carryover]);
-          downloadCSV(`2026_광역권별_실적_${biz}.csv`, headers, rows);
-        });
-
-        $("#btn-csv-inst").addEventListener("click", () => {
-          const biz = state.biz;
-          const headers = ["순위", "광역권", "기관명", "목표물량(100%)", "120% 결정한도", "140% 결정한도", "2026 결정금액", "결정률(%)", "2026 지급금액", "지급률(%)", "이월금액"];
-          const rows = getFilteredSortedInstitutions().map((inst, idx) => {
-            const m = inst.metrics[biz];
-            return [idx + 1, inst.region_short, inst.org, m.target, m.limit_120, m.limit_140, m.decision, m.decision_rate, m.payment, m.payment_rate, m.carryover];
-          });
-          downloadCSV(`2026_31개기관별_실적_${biz}.csv`, headers, rows);
-        });
-
-        $("#btn-csv-monthly").addEventListener("click", () => {
-          const biz = state.biz;
-          const series = state.region === "ALL" ? state.data.monthly.national[biz] : state.data.monthly.by_region[state.region][biz];
-          const headers = ["기준월", "신규 결정금액", "신규 결정건수", "2026 지급금액", "지급건수", "누적 결정(이월포함)", "누적 지급금액"];
-          const rows = series.map((s) => [s.month, s.new_decision, s.new_decision_count, s.payment, s.payment_count, s.cum_decision, s.cum_payment]);
-          const regionTag = state.region === "ALL" ? "전국" : getRegionLabel(state.region);
-          downloadCSV(`2026_월별추이_${regionTag}_${biz}.csv`, headers, rows);
-        });
-
-        $("#btn-csv-special").addEventListener("click", () => {
-          const headers = ["재정지원번호", "광역권", "기관명", "사업구분", "사업장명", "결정일", "완료확인일", "교부일", "보조결정금액", "보조확정금액", "감액금액", "감액률(%)", "선지급금액", "환수금액", "상태"];
-          const rows = getFilteredSpecial().map((x) => [x.support_no, x.region_short, x.org, x.biz_name, x.company, x.decision_date || "", x.confirm_date || "", x.payment_date || "", x.decision_amt, x.confirm_amt, x.reduction_amt, x.reduction_rate, x.prepay_amt, x.recovery_amt, x.status]);
-          downloadCSV("2026_특이사업장_500만원이상감액.csv", headers, rows);
-        });
-
-        $("#btn-csv-prepay").addEventListener("click", () => {
-          const headers = ["재정지원번호", "광역권", "기관명", "사업구분", "사업장명", "결정일", "선지급일", "보조결정금액", "선지급금액", "선지급률(%)", "보조확정금액", "잔금예상액", "진행상태"];
-          const rows = getFilteredPrepay().map((x) => [x.support_no, x.region_short, x.org, x.biz_name, x.company, x.decision_date || "", x.prepay_date || "", x.decision_amt, x.prepay_amt, x.prepay_rate, x.confirm_amt, x.expected_balance, x.status]);
-          downloadCSV("2026_선지급_모니터링.csv", headers, rows);
-        });
-
-        $("#btn-csv-pending").addEventListener("click", () => {
-          const headers = ["재정지원번호", "광역권", "기관명", "사업구분", "사업장명", "접수일", "보조신청금액", "보완요청일", "투자계획확인일", "확인자판단금액"];
-          const rows = getFilteredPending().map((x) => [x.support_no, x.region_short, x.org, x.biz_name, x.company, x.receipt_date || "", x.request_amt, x.supplement_req_date || "", x.plan_check_date || "", x.reviewer_amt]);
-          downloadCSV("2026_미결정_대기목록.csv", headers, rows);
         });
       }
 
