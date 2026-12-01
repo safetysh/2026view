@@ -200,12 +200,16 @@
       box-shadow: var(--shadow-sm);
     }
 
+    @media (max-width: 768px) {
+      .control-bar { position: static; }
+    }
+
     .control-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px 12px;
       padding: 10px 0;
     }
 
@@ -213,6 +217,20 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .biz-switcher {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .biz-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
     }
 
     .biz-btn {
@@ -225,7 +243,6 @@
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .biz-btn:hover {
@@ -413,7 +430,9 @@
     /* Main Tabs */
     .main-tabs {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       gap: 4px;
       border-bottom: 2px solid var(--border);
       margin-bottom: 18px;
@@ -428,10 +447,11 @@
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       position: relative;
       bottom: -2px;
       border-bottom: 2px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .tab-btn:hover { color: var(--text-primary); }
@@ -723,48 +743,6 @@
       font-size: 0.88rem;
     }
 
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 960px) {
-      .guide-grid { grid-template-columns: 1fr; }
-    }
-
-    .guide-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .guide-list li + li { margin-top: 5px; }
-    .guide-list strong { color: var(--text-primary); }
-
-    .flow-steps {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin: 8px 0 12px;
-    }
-
-    .flow-step {
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .flow-arrow { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
-
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border);
@@ -826,9 +804,9 @@
   <section class="control-bar" aria-label="사업 및 권역 필터">
     <div class="container control-inner">
       <div class="biz-switcher" role="tablist" aria-label="사업명 전환">
-        <button type="button" class="biz-btn active" data-biz="ALL">안전일터 조성지원 사업(건설업) 합계</button>
-        <button type="button" class="biz-btn" data-biz="B">건설업 산재예방 안전시설 지원 사업</button>
-        <button type="button" class="biz-btn" data-biz="IG">소규모 특화 안전일터 조성지원(떨어짐)</button>
+        <button type="button" role="tab" aria-selected="true" class="biz-btn active" data-biz="ALL">안전일터 조성지원 사업(건설업) 합계</button>
+        <button type="button" role="tab" aria-selected="false" class="biz-btn" data-biz="B">건설업 산재예방 안전시설 지원 사업</button>
+        <button type="button" role="tab" aria-selected="false" class="biz-btn" data-biz="IG">소규모 특화 안전일터 조성지원(떨어짐)</button>
       </div>
       <div class="filter-controls">
         <select id="region-filter" class="select-input" aria-label="광역권 필터">
@@ -850,11 +828,10 @@
 
     <!-- Main View Tabs -->
     <nav class="main-tabs" role="tablist" aria-label="분석 탭">
-      <button type="button" class="tab-btn active" data-tab="regions">1. 광역권별 총괄</button>
-      <button type="button" class="tab-btn" data-tab="institutions">2. 31개 기관별 실적·순위</button>
-      <button type="button" class="tab-btn" data-tab="monthly">3. 월별 2026 추이</button>
-      <button type="button" class="tab-btn" data-tab="risk">4. 특이사업장 · 선지급 점검</button>
-      <button type="button" class="tab-btn" data-tab="guide">5. 2026년 지침 요약</button>
+      <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="regions">1. 광역권별 총괄</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="institutions">2. 31개 기관별 실적·순위</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="monthly">3. 월별 2026 추이</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="risk">4. 특이사업장 · 선지급 점검</button>
     </nav>
 
     <!-- TAB 1: Regions -->
@@ -863,13 +840,13 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">7개 광역권 목표물량 vs 2026 결정 · 지급 현황</h2>
+              <h2 class="panel-title">7개 광역권 목표물량 · 2026 지급 · 결정 현황</h2>
               <p class="panel-subtitle" id="region-chart-sub">막대 클릭 시 해당 권역 필터 적용 · 마우스 오버 시 원 단위 상세 조회</p>
             </div>
             <div class="chart-legend">
-              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-target)"></i>목표(100%)</span>
-              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-decision)"></i>2026 결정</span>
-              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-payment)"></i>2026 지급</span>
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-target)"></i>목표물량(100%)</span>
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-payment)"></i>2026 지급금액</span>
+              <span class="legend-item"><i class="legend-swatch" style="background:var(--chart-decision)"></i>2026 결정금액</span>
             </div>
           </div>
           <div class="panel-body">
@@ -1159,108 +1136,6 @@
         <div class="note-strip" id="pending-summary-strip"></div>
       </div>
     </section>
-
-    <!-- TAB 5: 2026 Official Guideline Summary -->
-    <section class="tab-panel" id="tab-guide">
-      <div class="guide-grid">
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2 class="panel-title">2-1. 건설업 산재예방 안전시설 지원 사업 (코드 B)</h2>
-              <p class="panel-subtitle">2026 목표 534.67억원 (수시 5,994개소) · 산업안전보건법 제158조</p>
-            </div>
-            <span class="badge badge-blue">전년 대비 +20억</span>
-          </div>
-          <div class="panel-body">
-            <ul class="guide-list">
-              <li><strong>지원대상</strong>: 산재보험 가입·완납, 공사금액(부가세 포함) <strong>50억원 미만</strong> 소규모 건설현장</li>
-              <li><strong>지급제외</strong>: 시공능력평가액 상위 300위 이내, 상호출자제한기업집단·지자체·공공단체·공공발주 공사, 보조제한기간 미종료(부정수급 5년 / 폐업·임의매각·목적외·사망재해 3년, 재위반 5년), 산재보험 체납, 당해연도 융자금 신청·결정 사업장</li>
-              <li><strong>지원한도</strong>: 같은 사업주 당 <strong>연간 최대 9,000만원</strong> / 현장당 <strong>최대 3,000만원</strong> (공단 인정 시 연 9천만원 내 현장 한도 조정 가능)</li>
-              <li><strong>5대 지원품목 및 산정기준</strong>:
-                <ul class="guide-list" style="margin-top:4px">
-                  <li><strong>시스템비계 [1205191] · 수직보호망 [1205197]</strong>: 면적구간별 <strong>정액</strong> (외주 4면 × (건축물 높이+1m), 수직보호망 4면 원칙)</li>
-                  <li><strong>낙하물방지망(플라잉넷·방호선반) [1205197]</strong>: 망폭 2m 이상, 20억 미만 <strong>65%</strong> / 20~50억 <strong>50%</strong></li>
-                  <li><strong>시스템동바리 [1205229]</strong>: 설치체적(바닥면적×층고) 기준, 20억 미만 <strong>65%</strong> / 20~50억 <strong>50%</strong></li>
-                  <li><strong>사다리형 작업발판 [1205230]</strong>: 현장당 최대 <strong>2개</strong>, 20억 미만 <strong>65%</strong> / 20~50억 <strong>50%</strong></li>
-                  <li><strong>안전대 부착설비 [1205231]</strong>: 매립형·전산볼트용 수량당 <strong>정액</strong> (단독 신청 불가 · 비계/동바리 연계필수, 최소파단강도 매립부 22.2kN / 부착설비 12.0kN)</li>
-                </ul>
-              </li>
-              <li><strong>재원운영</strong>: 7개 광역권 통합운영(권역 내 기관별 재원조정 가능), 전년도 이월 포함 연간 <strong>120%</strong> 결정한도 (초과 시 본부 건설안전실 사전승인 · <strong>인천권역 140% 상향 운영</strong>)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2 class="panel-title">2-2. 소규모 특화 안전일터 조성지원(떨어짐) (코드 I·G)</h2>
-              <p class="panel-subtitle">2026 신규 목표 95.00억원 (수시 1,065개소) · 목표물량은 2-1과 통합 관리</p>
-            </div>
-            <span class="badge badge-teal">2026 신규</span>
-          </div>
-          <div class="panel-body">
-            <ul class="guide-list">
-              <li><strong>지원대상</strong>:
-                (건설현장) 50억원 미만 지붕·철골 공사 현장(<strong>원청 사업주 한정</strong>) /
-                (공장·축사·창고) 상시근로자 <strong>10인 미만</strong> 지붕 구조물 소유·임차 사업장
-              </li>
-              <li><strong>지원한도</strong>: 건설업 현장당 3,000만원 · 사업주당 연 9,000만원 / 공장·축사·창고 사업주·법인당 <strong>연 1회 3,000만원</strong> (당해연도 사업장별 1회 한정)</li>
-              <li><strong>5대 지원품목 (전 품목 정액 · 실소요액 한도)</strong>:
-                <ul class="guide-list" style="margin-top:4px">
-                  <li><strong>지붕 영구형 추락방지 시스템</strong>: 지지로프 길이(m)별 정액 (EN/ANSI 충족, 엔드·코너앵커 충격흡수장치 내장, 스팬 15m 이내)</li>
-                  <li><strong>안전대 부착설비 6종</strong>: 수평지지대·앵커스트랩·고정/슬라이딩 빔앵커·와이어/로프형 지지로프, 수량별 정액 (EN/ANSI 충족)</li>
-                  <li><strong>추락방호망</strong>: 면적(m²)당 정액 (KS F 8082 적합)</li>
-                  <li><strong>타워형 안전작업대</strong>: 1·2열, 1·2·3단, 수량별 정액 (S마크 안전인증 + 조달 우수제품)</li>
-                  <li><strong>고소작업대</strong>: 12·16·18m 굴절형(18m 초과도 18m 단가 지원), 규격·임대기간별 정액 (안전인증, 반입·반출일 일시·GPS 사진 확인)</li>
-                </ul>
-              </li>
-              <li><strong>사후기술지도·보증</strong>: 공장·축사·창고는 하자보증보험(소요액 100만원↑ 시 공급가액 30%·3년2개월) 및 지붕 영구형 추락방지시스템에 한해 다음 연도부터 <strong>최대 3년간 연 1회 이상</strong> 사후기술지도 실시</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">추진절차 비교 (상시지원 vs 신속지원 Quick-pass) 및 핵심 기한·선지급·환수 기준</h2>
-            <p class="panel-subtitle">2026년 건설안전실 안전일터 조성지원 사업 추진지침(원문 1~28쪽) 기준</p>
-          </div>
-        </div>
-        <div class="panel-body">
-          <div style="margin-bottom:14px">
-            <strong style="font-size:0.84rem">① 상시지원 (2-1 코드 B / 2-2 코드 G)</strong>
-            <div class="flow-steps">
-              <span class="flow-step">보조금 신청 (사업주)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">투자계획 확인 (공단)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">보조대상 결정·통보 (근무일 15일)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">설비 투자·설치 (4개월 내, 3개월 독려)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">투자완료 확인 (근무일 15일)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">보조금 지급</span>
-            </div>
-            <strong style="font-size:0.84rem">② 신속지원 Quick-pass (2-2 코드 I)</strong>
-            <div class="flow-steps">
-              <span class="flow-step">감독·점검·기술지도 (노동부·공단·지킴이·지도기관)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">선 설비투자·시설개선 (사업주)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">보조금 신청 (연계확인서 첨부)</span><span class="flow-arrow">→</span>
-              <span class="flow-step">현장 시설개선 확인 (10일 이내) + 심사위 사후 상정</span><span class="flow-arrow">→</span>
-              <span class="flow-step">보조금 지급</span>
-            </div>
-          </div>
-
-          <div class="guide-grid" style="margin-bottom:0">
-            <ul class="guide-list">
-              <li><strong>핵심 처리 기한</strong>: 보완기한 <strong>30일</strong>(미보완 시 반려·취소), 투자완료기한 <strong>결정통보 후 4개월</strong>(3개월 경과 시 유선·SMS 독려, 연장 1회 최대 1개월), 설치완료 확인요청 <strong>완료 후 5일 이내</strong>, 지급요청 <strong>공사종료일 2개월 이내</strong>(1개월 미요청 시 안내)</li>
-              <li><strong>선지급 제도</strong>: 투자진행 중 현장에 <strong>결정금액의 70% 이내</strong> 선지급(1,000만원 이상 적극 유도, 30일 이내 지급). 지급보증보험증권 기준: 건설현장(선지급 요청일 이전일~<strong>공사종료일+6개월</strong>, 선지급액의 <strong>120%</strong> 이상) / 공장·축사·창고(4년, 결정액 전액)</li>
-            </ul>
-            <ul class="guide-list">
-              <li><strong>감액·환수 및 취소</strong>: 잔금 = <code>보조확정금액 - 선지급액</code>. 현장확인 감액률 30% 초과로 <code>확정액 &lt; 선지급액</code> 발생 시 초과지급 환수 대상. 사전 이의제기 20일(연락두절 공문 20일 + 내용증명 10일 총 30일↑) 부여 후 심사위 취소</li>
-              <li><strong>부정수급 방지 &amp; 위임제도</strong>: 페이백 등 부정수급 시 <strong>보조금 + 최대 5배 제재부가금</strong> 환수 및 형사고발. 전년도 지급 사업장의 <strong>10%(최소 10개소)</strong> 전자세금계산서 발급사실 추가 모니터링. 자부담금 증빙+위임장 제출 시 임대·설치업체 직접 지급(연중 시행)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
@@ -1340,6 +1215,22 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function fmtAxisTick(val, yMax) {
+        if (val <= 0) {
+          if (state.unit === "won") return "0원";
+          if (state.unit === "million" || yMax < 1e8) return "0백만";
+          return "0억";
+        }
+        if (state.unit === "won") return `${fmtInt(val)}원`;
+        if (state.unit === "million" || yMax < 1e8) {
+          return `${Math.round(val / 1e6).toLocaleString("ko-KR")}백만`;
+        }
+        if (yMax < 5e8) {
+          return `${(val / 1e8).toFixed(1)}억`;
+        }
+        return `${(val / 1e8).toFixed(0)}억`;
       }
 
       function downloadCSV(filename, headers, rows) {
@@ -1445,12 +1336,17 @@
         const bizLabel = state.data.businesses.find((b) => b.key === state.biz).short;
         const execVsDec = m.decision > 0 ? ((m.payment / m.decision) * 100).toFixed(1) : "0.0";
 
+        const isAggregate = state.data.meta.privacy_mode === "aggregate";
+        const vMeta = state.data.meta.validation;
         const spList = filterByScope(state.data.special_reductions);
-        const sp10 = spList.filter((x) => x.over_10m).length;
-        const spOver = spList.filter((x) => x.over_prepay).length;
+        const spCount = isAggregate && state.region === "ALL" && state.biz === "ALL" ? vMeta.special_500_count : spList.length;
+        const sp10 = isAggregate && state.region === "ALL" && state.biz === "ALL" ? vMeta.special_1000_count : spList.filter((x) => x.over_10m).length;
+        const spOver = isAggregate && state.region === "ALL" && state.biz === "ALL" ? vMeta.over_prepay_count : spList.filter((x) => x.over_prepay).length;
         const prList = filterByScope(state.data.prepay_monitoring);
-        const prAmt = prList.reduce((acc, x) => acc + x.prepay_amt, 0);
+        const prCount = isAggregate && state.region === "ALL" && state.biz === "ALL" ? vMeta.prepay_2026_count : prList.length;
+        const prAmt = isAggregate && state.region === "ALL" && state.biz === "ALL" ? vMeta.prepay_2026_amt : prList.reduce((acc, x) => acc + x.prepay_amt, 0);
         const pdList = filterByScope(state.data.pending_2026);
+        const pdCount = isAggregate && state.region === "ALL" && state.biz === "ALL" ? vMeta.pending_2026_count : pdList.length;
 
         const decFillClass =
           m.decision_rate > cap_rate
@@ -1462,6 +1358,10 @@
         const payPctBar = Math.min(100, m.payment_rate);
 
         const decBadgeClass = m.decision_rate > cap_rate ? "badge-amber" : "badge-blue";
+        const payGapHtml =
+          m.payment > m.target
+            ? `<span>목표 초과 <strong style="color:var(--accent-teal)">+${fmtMoney(m.payment - m.target)}</strong></span>`
+            : `<span>목표 잔여 <strong>${fmtMoney(m.target - m.payment)}</strong></span>`;
 
         $("#kpi-grid").innerHTML = `
           <article class="kpi-card">
@@ -1514,7 +1414,7 @@
             </div>
             <div class="kpi-footer num">
               <span>결정 대비 집행률 <strong>${execVsDec}%</strong></span>
-              <span>목표 잔여 <strong>${fmtMoney(Math.max(0, m.target - m.payment))}</strong></span>
+              ${payGapHtml}
             </div>
           </article>
 
@@ -1524,12 +1424,12 @@
               <button type="button" class="badge badge-red" id="kpi-jump-risk" style="border:none;cursor:pointer;">점검 보기 →</button>
             </div>
             <div>
-              <div class="kpi-value num">${fmtInt(spList.length)}건 <span style="font-size:0.95rem;font-weight:600;color:var(--text-secondary)">감액 500만↑</span></div>
-              <div class="kpi-sub-won num">1천만 초과 ${sp10}건 · 초과선지급 ${spOver}건${spOver > 0 ? " (환수완료)" : ""}</div>
+              <div class="kpi-value num">${fmtInt(spCount)}건 <span style="font-size:0.95rem;font-weight:600;color:var(--text-secondary)">감액 500만↑</span></div>
+              <div class="kpi-sub-won num">1천만 초과 ${sp10}건 · 초과선지급 ${spOver}건${spOver > 0 ? " (환수완료)" : ""}${isAggregate ? " · 개별목록 비공개" : ""}</div>
             </div>
             <div class="kpi-footer num">
-              <span>2026 선지급 <strong>${fmtInt(prList.length)}건</strong> (${fmtMoney(prAmt)})</span>
-              <span>미결정 대기 <strong>${fmtInt(pdList.length)}건</strong></span>
+              <span>2026 선지급 <strong>${fmtInt(prCount)}건</strong> (${fmtMoney(prAmt)})</span>
+              <span>미결정 대기 <strong>${fmtInt(pdCount)}건</strong></span>
             </div>
           </article>
         `;
@@ -1554,7 +1454,7 @@
 
         const W = 780;
         const H = 310;
-        const padL = 56;
+        const padL = state.unit === "won" ? 112 : 62;
         const padR = 16;
         const padT = 22;
         const padB = 56;
@@ -1566,7 +1466,7 @@
         for (let i = 0; i <= ticks; i++) {
           const val = (yMax / ticks) * i;
           const y = padT + plotH - (val / yMax) * plotH;
-          const lbl = state.unit === "million" ? `${Math.round(val / 1e6)}백만` : `${(val / 1e8).toFixed(0)}억`;
+          const lbl = fmtAxisTick(val, yMax);
           gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="${i === 0 ? "" : "3 3"}" />`;
           gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)" class="num">${lbl}</text>`;
         }
@@ -1599,8 +1499,8 @@
             <g class="reg-bar-group" data-region="${escapeHtml(r.region)}" style="cursor:pointer;opacity:${dimmed ? 0.35 : 1}">
               ${isSelected ? `<rect x="${padL + groupW * idx + 4}" y="${padT}" width="${groupW - 8}" height="${plotH}" rx="6" fill="var(--accent-blue-soft)" opacity="0.55" />` : ""}
               <rect x="${x0}" y="${yT}" width="${barW}" height="${Math.max(1, hT)}" rx="3" fill="var(--chart-target)" />
-              <rect x="${x0 + barW + gap}" y="${yD}" width="${barW}" height="${Math.max(1, hD)}" rx="3" fill="var(--chart-decision)" />
-              <rect x="${x0 + (barW + gap) * 2}" y="${yP}" width="${barW}" height="${Math.max(1, hP)}" rx="3" fill="var(--chart-payment)" />
+              <rect x="${x0 + barW + gap}" y="${yP}" width="${barW}" height="${Math.max(1, hP)}" rx="3" fill="var(--chart-payment)" />
+              <rect x="${x0 + (barW + gap) * 2}" y="${yD}" width="${barW}" height="${Math.max(1, hD)}" rx="3" fill="var(--chart-decision)" />
               <line x1="${x0 - 2}" y1="${yCap}" x2="${x0 + barW * 3 + gap * 2 + 2}" y2="${yCap}" stroke="${r.cap_rate === 140 ? "var(--accent-blue)" : "var(--accent-amber)"}" stroke-width="1.5" stroke-dasharray="3 2" />
               <text x="${cx}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11.5" font-weight="${isSelected ? "800" : "600"}" fill="var(--text-primary)">${escapeHtml(r.short.replace("권역", ""))}</text>
               <text x="${cx}" y="${padT + plotH + 33}" text-anchor="middle" font-size="10.5" fill="var(--accent-teal)" font-weight="700" class="num">${fmtPct(m.payment_rate)}</text>
@@ -1611,7 +1511,7 @@
         });
 
         $("#region-svg-wrap").innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:330px;min-width:560px;display:block" role="img" aria-label="7개 광역권 목표 대비 결정 및 지급 차트">
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:330px;min-width:560px;display:block" role="img" aria-label="7개 광역권 목표물량, 2026 지급금액, 결정금액 차트">
             ${gridSvg}
             ${barsSvg}
           </svg>
@@ -1626,8 +1526,8 @@
               e,
               `<div class="tt-title">${escapeHtml(rObj.region)} (${rObj.org_count}개 기관 · 한도 ${rObj.cap_rate}%)</div>
                <div class="tt-row"><span class="tt-label">목표물량(100%)</span><span class="tt-val">${fmtInt(m.target)}원</span></div>
-               <div class="tt-row"><span class="tt-label">2026 결정금액</span><span class="tt-val">${fmtInt(m.decision)}원 (${fmtPct(m.decision_rate)})</span></div>
                <div class="tt-row"><span class="tt-label">2026 지급금액</span><span class="tt-val">${fmtInt(m.payment)}원 (${fmtPct(m.payment_rate)})</span></div>
+               <div class="tt-row"><span class="tt-label">2026 결정금액</span><span class="tt-val">${fmtInt(m.decision)}원 (${fmtPct(m.decision_rate)})</span></div>
                <div class="tt-row"><span class="tt-label">이월금액</span><span class="tt-val">${fmtInt(m.carryover)}원</span></div>`
             );
           });
@@ -1644,7 +1544,11 @@
         const scopeB = getScopeMetrics("B").metrics;
         const scopeIG = getScopeMetrics("IG").metrics;
         const scopeAll = getScopeMetrics("ALL").metrics;
-        const igSub = d.ig_subtypes;
+        const igSub =
+          state.region !== "ALL" && d.ig_subtypes_by_region && d.ig_subtypes_by_region[state.region]
+            ? d.ig_subtypes_by_region[state.region]
+            : d.ig_subtypes;
+        const igScopeTag = state.region === "ALL" ? "전국" : state.region.replace("광역본부", "권역");
 
         $("#biz-breakdown-sub").textContent = `${state.region === "ALL" ? "전국 합계" : state.region} 기준 · 단위: ${unitSuffixLabel()}`;
         $("#biz-breakdown").innerHTML = `
@@ -1676,7 +1580,7 @@
 
           <div class="biz-mini-card">
             <div class="biz-mini-head">
-              <span class="biz-mini-name">소규모 특화 세부 유형 (전국)</span>
+              <span class="biz-mini-name">소규모 특화 세부 유형 (${escapeHtml(igScopeTag)})</span>
               <span class="badge badge-slate">I 신속 · G 상시</span>
             </div>
             <div class="biz-mini-stats num" style="grid-template-columns:1fr 1fr">
@@ -1882,7 +1786,7 @@
 
         const W = 900;
         const H = 310;
-        const padL = 62;
+        const padL = state.unit === "won" ? 112 : 66;
         const padR = 24;
         const padT = 22;
         const padB = 42;
@@ -1893,7 +1797,7 @@
         for (let i = 0; i <= 4; i++) {
           const val = (yMax / 4) * i;
           const y = padT + plotH - (val / yMax) * plotH;
-          const lbl = state.unit === "million" ? `${Math.round(val / 1e6)}백만` : `${(val / 1e8).toFixed(0)}억`;
+          const lbl = fmtAxisTick(val, yMax);
           gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="${i === 0 ? "" : "3 3"}" />`;
           gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)" class="num">${lbl}</text>`;
         }
@@ -2252,7 +2156,11 @@
       // =========================================================================
       function switchTab(tabKey) {
         state.tab = tabKey;
-        $$(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabKey));
+        $$(".tab-btn").forEach((b) => {
+          const active = b.dataset.tab === tabKey;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
         $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabKey}`));
       }
 
@@ -2267,6 +2175,7 @@
       function hydrateMeta() {
         const d = state.data;
         const v = d.meta.validation;
+        $$("table.data-table thead th").forEach((th) => th.setAttribute("scope", "col"));
         $("#meta-asof").textContent = `${d.meta.data_as_of} 기준`;
         const privMap = { mask: "사업장명 마스킹", full: "실명 포함", aggregate: "기관별 집계" };
         $("#meta-privacy").textContent = privMap[d.meta.privacy_mode] || d.meta.privacy_mode;
@@ -2289,7 +2198,11 @@
         $$(".biz-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             state.biz = btn.dataset.biz;
-            $$(".biz-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            $$(".biz-btn").forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("active", active);
+              b.setAttribute("aria-selected", active ? "true" : "false");
+            });
             renderAll();
           });
         });
