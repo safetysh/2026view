@@ -968,6 +968,36 @@
       gap: 8px;
     }
 
+    .toolbar-sub {
+      padding: 8px 20px;
+      background: var(--bg-surface);
+    }
+
+    .toolbar-label {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .btn-clear-hl {
+      padding: 5px 10px;
+      font-size: var(--fs-sm);
+    }
+
+    .btn-clear-hl:disabled {
+      opacity: 0.42;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .highlight-status {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent-blue);
+      white-space: nowrap;
+    }
+
     .note-strip {
       padding: 10px 20px;
       font-size: var(--fs-sm);
@@ -1601,11 +1631,21 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">전국 31개 일선기관별 실적 및 순위</h2>
-            <p class="panel-subtitle" id="inst-table-sub">기관명 기준 집계 · 정렬 및 검색 지원</p>
+            <p class="panel-subtitle" id="inst-table-sub">기관 유형별 묶음(광역본부 7 · 지역본부 9 · 지사 15) · 권역 색상 강조 · 정렬 및 검색 지원</p>
           </div>
         </div>
         <div class="toolbar">
           <div class="toolbar-group">
+            <span class="toolbar-label">기관유형</span>
+            <div class="sub-pills" id="inst-type-pills" role="group" aria-label="기관 유형별 묶음">
+              <button type="button" class="pill-btn active" data-itype="ALL" aria-pressed="true">전체 (31)</button>
+              <button type="button" class="pill-btn" data-itype="광역본부" aria-pressed="false" title="광역본부 7개소만 보기 (재클릭 시 해제)">광역본부 (7)</button>
+              <button type="button" class="pill-btn" data-itype="지역본부" aria-pressed="false" title="지역본부 9개소만 보기 (재클릭 시 해제)">지역본부 (9)</button>
+              <button type="button" class="pill-btn" data-itype="지사" aria-pressed="false" title="지사 15개소만 보기 (재클릭 시 해제)">지사 (15)</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <span class="toolbar-label">정렬</span>
             <div class="sub-pills" id="inst-sort-pills">
               <button type="button" class="pill-btn active" data-sort="order">권역순</button>
               <button type="button" class="pill-btn" data-sort="payment_rate">지급률순</button>
@@ -1618,6 +1658,14 @@
           <div class="toolbar-group">
             <input type="search" id="inst-search" class="text-input" placeholder="기관명 또는 권역 검색..." aria-label="기관명 검색" />
           </div>
+        </div>
+        <div class="toolbar toolbar-sub">
+          <div class="toolbar-group">
+            <span class="toolbar-label">권역 강조</span>
+            <div class="sub-pills" id="inst-highlight-pills" role="group" aria-label="권역별 색상 강조"></div>
+            <button type="button" class="btn btn-clear-hl" id="btn-clear-highlight" title="선택된 권역 강조 해제">강조 해제</button>
+          </div>
+          <span class="highlight-status" id="inst-highlight-status">인천권역 4개소 강조 중</span>
         </div>
         <div class="table-wrap">
           <table class="data-table" id="table-institutions">
@@ -1641,7 +1689,7 @@
         </div>
         <div class="note-strip">
           <span id="inst-count-note">총 31개 기관 표시</span>
-          <span>※ 파란 강조: 인천권역 4개 기관 · 결정률 120% 초과(주황) · 140% 초과(빨강)</span>
+          <span id="inst-highlight-note">※ 파란 강조: 인천권역 4개 기관 · 결정률 120% 초과(주황) · 140% 초과(빨강)</span>
         </div>
       </div>
     </section>
@@ -1894,6 +1942,8 @@
         region: "ALL",
         unit: "eok", // 'eok' | 'million' | 'won'
         tab: "regions",
+        instType: "ALL", // 'ALL' | '광역본부' | '지역본부' | '지사'
+        instHighlightRegion: "인천광역본부", // region key or null
         instSort: "order",
         instAsc: true,
         instSearch: "",
@@ -2411,11 +2461,19 @@
       // =========================================================================
       // TAB 2: 31 Institutions Table
       // =========================================================================
+      function getOrgType(orgName) {
+        if (orgName.includes("광역본부")) return "광역본부";
+        if (orgName.includes("지역본부")) return "지역본부";
+        if (orgName.includes("지사")) return "지사";
+        return "기타";
+      }
+
       function getFilteredSortedInstitutions() {
         const biz = state.biz;
         const q = state.instSearch.trim().toLowerCase();
         let list = state.data.institutions.filter((inst) => {
           if (state.region !== "ALL" && inst.region !== state.region) return false;
+          if (state.instType !== "ALL" && getOrgType(inst.org) !== state.instType) return false;
           if (
             q &&
             !inst.org.toLowerCase().includes(q) &&
@@ -2440,26 +2498,64 @@
 
       function renderInstitutionsTab() {
         const biz = state.biz;
+        const scopedRegionInsts = state.data.institutions.filter(
+          (inst) => state.region === "ALL" || inst.region === state.region
+        );
+        const typeCounts = {
+          ALL: scopedRegionInsts.length,
+          광역본부: scopedRegionInsts.filter((x) => getOrgType(x.org) === "광역본부").length,
+          지역본부: scopedRegionInsts.filter((x) => getOrgType(x.org) === "지역본부").length,
+          지사: scopedRegionInsts.filter((x) => getOrgType(x.org) === "지사").length,
+        };
+        const typeLabels = { ALL: "전체", 광역본부: "광역본부", 지역본부: "지역본부", 지사: "지사" };
+        $$("#inst-type-pills .pill-btn").forEach((b) => {
+          const k = b.dataset.itype;
+          const active = state.instType === k;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.textContent = `${typeLabels[k]} (${typeCounts[k]})`;
+        });
+
         const list = getFilteredSortedInstitutions();
         const tbody = $("#table-institutions tbody");
         const tfoot = $("#table-institutions tfoot");
 
+        const hlReg = state.instHighlightRegion;
+        const hlMatchedCount = hlReg ? list.filter((x) => x.region === hlReg).length : 0;
+        const hlLabel = hlReg ? getRegionLabel(hlReg) : null;
+
+        $$("#inst-highlight-pills .pill-btn").forEach((b) => {
+          const active = hlReg === b.dataset.hregion;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        const clearBtn = $("#btn-clear-highlight");
+        clearBtn.disabled = !hlReg;
+        $("#inst-highlight-status").textContent = hlLabel
+          ? `${hlLabel} ${hlMatchedCount}개소 강조 중`
+          : "강조 없음";
+        $("#inst-highlight-note").textContent = hlLabel
+          ? `※ 파란 강조: ${hlLabel} (${hlMatchedCount}개 기관 · 재클릭 시 해제) · 결정률 120% 초과(주황) · 140% 초과(빨강)`
+          : "※ 권역 강조: 없음 (상단 권역 클릭 시 색상 강조) · 결정률 120% 초과(주황) · 140% 초과(빨강)";
+
         $("#btn-sort-dir").textContent = state.instAsc ? "오름차순 ↑" : "내림차순 ↓";
+
+        const typeTag = state.instType === "ALL" ? "총" : `${state.instType}`;
 
         if (!list.length) {
           tbody.innerHTML = `<tr><td colspan="10" class="empty-state">조건에 해당하는 기관이 없습니다.</td></tr>`;
           tfoot.innerHTML = "";
-          $("#inst-count-note").textContent = "0개 기관 표시";
+          $("#inst-count-note").textContent = `${typeTag} 0개 기관 표시`;
           return;
         }
 
         tbody.innerHTML = list
           .map((inst, idx) => {
             const m = inst.metrics[biz];
-            const isIncheon = inst.region === "인천광역본부";
+            const isHighlighted = hlReg && inst.region === hlReg;
             const decBadge = m.decision_rate > 140 ? "badge badge-red" : m.decision_rate > 120 ? "badge badge-amber" : "";
             return `
-              <tr class="${isIncheon ? "row-incheon" : ""}">
+              <tr class="${isHighlighted ? "row-incheon" : ""}">
                 <td class="col-center num" style="color:var(--text-muted)">${idx + 1}</td>
                 <td class="col-left">
                   <strong>${escapeHtml(inst.org)}</strong>
@@ -2504,7 +2600,7 @@
         tfoot.innerHTML = `
           <tr>
             <td class="col-center">-</td>
-            <td class="col-left">조회 합계 <span class="hide-xs">(${list.length}개 기관) <span style="font-weight:500;color:var(--text-muted)">[${unitSuffixLabel()}]</span></span></td>
+            <td class="col-left">조회 합계 <span class="hide-xs">(${state.instType === "ALL" ? "" : `${state.instType} `}${list.length}개 기관) <span style="font-weight:500;color:var(--text-muted)">[${unitSuffixLabel()}]</span></span></td>
             <td class="num">${fmtTableMoney(sum.target)}</td>
             <td class="num">${fmtTableMoney(sum.limit_120)}</td>
             <td class="num">${fmtTableMoney(sum.limit_140)}</td>
@@ -2515,7 +2611,7 @@
             <td class="num">${fmtTableMoney(sum.carryover)}</td>
           </tr>
         `;
-        $("#inst-count-note").textContent = `총 ${list.length}개 기관 표시 (단위: ${unitSuffixLabel()})`;
+        $("#inst-count-note").textContent = `${typeTag} ${list.length}개 기관 표시 (단위: ${unitSuffixLabel()})`;
       }
 
       // =========================================================================
@@ -3216,11 +3312,20 @@
         $("#meta-privacy").textContent = privMap[d.meta.privacy_mode] || d.meta.privacy_mode;
 
         const sel = $("#region-filter");
+        const hlWrap = $("#inst-highlight-pills");
         d.regions.forEach((r) => {
           const opt = document.createElement("option");
           opt.value = r.region;
           opt.textContent = `${r.short} (${r.org_count}개 기관)`;
           sel.appendChild(opt);
+
+          const hBtn = document.createElement("button");
+          hBtn.type = "button";
+          hBtn.className = "pill-btn";
+          hBtn.dataset.hregion = r.region;
+          hBtn.title = `${r.short} 색상 강조 (다시 클릭 시 해제)`;
+          hBtn.textContent = r.short;
+          hlWrap.appendChild(hBtn);
         });
       }
 
@@ -3270,6 +3375,27 @@
 
         $$(".tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        $$("#inst-type-pills .pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.itype;
+            state.instType = key !== "ALL" && state.instType === key ? "ALL" : key;
+            renderInstitutionsTab();
+          });
+        });
+
+        $("#inst-highlight-pills").addEventListener("click", (e) => {
+          const btn = e.target.closest(".pill-btn[data-hregion]");
+          if (!btn) return;
+          const reg = btn.dataset.hregion;
+          state.instHighlightRegion = state.instHighlightRegion === reg ? null : reg;
+          renderInstitutionsTab();
+        });
+
+        $("#btn-clear-highlight").addEventListener("click", () => {
+          state.instHighlightRegion = null;
+          renderInstitutionsTab();
         });
 
         $$("#inst-sort-pills .pill-btn").forEach((btn) => {
