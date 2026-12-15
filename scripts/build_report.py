@@ -254,9 +254,26 @@ def mask_company_name(name: str, mode: str = "mask") -> str:
     return f"{prefix}{masked_core}"
 
 
+REGION_FILE_RE = re.compile(
+    r"^(경기|광주|대구|대전(?:세종)?|부산|서울|인천)권역.*\.xlsx$",
+    re.IGNORECASE,
+)
+CANONICAL_REGION_KEYS = ("경기", "광주", "대구", "대전", "부산", "서울", "인천")
+
+
+def _extract_region_key(filename: str) -> str | None:
+    if filename.startswith("~$"):
+        return None
+    m = REGION_FILE_RE.match(filename)
+    if not m:
+        return None
+    key = m.group(1)
+    return "대전" if key.startswith("대전") else key
+
+
 def discover_input_files(input_dir: str | None) -> list[Path]:
-    """7개 권역 엑셀 파일 자동 탐색."""
-    candidates: list[Path] = []
+    """7개 권역 엑셀 파일(*권역*.xlsx) 자동 탐색 (권역별 최신 파일 우선 선택)."""
+    best_found: dict[str, Path] = {}
     search_dirs: list[Path] = []
     if input_dir:
         search_dirs.append(Path(input_dir))
@@ -274,20 +291,36 @@ def discover_input_files(input_dir: str | None) -> list[Path]:
     for d in search_dirs:
         if not d.exists():
             continue
-        found = sorted(Path(p) for p in glob.glob(str(d / "*권역.xlsx")))
-        # 임시 파일(~$...) 제외
-        found = [p for p in found if not p.name.startswith("~$")]
-        if len(found) == 7:
-            return found
-        if found and len(found) > len(candidates):
-            candidates = found
+        raw_paths: list[Path] = []
+        for pattern in ("*권역*.xlsx", "*/*권역*.xlsx"):
+            raw_paths.extend(Path(p) for p in glob.glob(str(d / pattern)))
 
-    if len(candidates) != 7:
+        by_region: dict[str, list[Path]] = {}
+        for p in raw_paths:
+            if not p.is_file():
+                continue
+            rkey = _extract_region_key(p.name)
+            if rkey is None:
+                continue
+            by_region.setdefault(rkey, []).append(p)
+
+        latest_per_region: dict[str, Path] = {
+            rkey: max(paths, key=lambda x: (x.stat().st_mtime, x.name))
+            for rkey, paths in by_region.items()
+        }
+        if len(latest_per_region) == 7:
+            return [latest_per_region[k] for k in CANONICAL_REGION_KEYS]
+        if len(latest_per_region) > len(best_found):
+            best_found = latest_per_region
+
+    if len(best_found) != 7:
+        missing = [k for k in CANONICAL_REGION_KEYS if k not in best_found]
         raise FileNotFoundError(
-            f"7개 권역 엑셀 파일(*권역.xlsx)을 찾지 못했습니다. 발견: {[p.name for p in candidates]} "
+            f"7개 권역 엑셀 파일(*권역*.xlsx)을 모두 찾지 못했습니다. "
+            f"발견: {[p.name for p in best_found.values()]}, 누락 권역: {missing} "
             f"(탐색 경로: {[str(d) for d in search_dirs]})"
         )
-    return candidates
+    return [best_found[k] for k in CANONICAL_REGION_KEYS]
 
 
 # =============================================================================
@@ -1530,7 +1563,7 @@ def main() -> int:
     parser.add_argument(
         "--input-dir",
         default=None,
-        help="7개 권역 엑셀(*권역.xlsx) 폴더 경로 (미지정 시 자동 탐색)",
+        help="7개 권역 엑셀(*권역*.xlsx) 폴더 경로 (미지정 시 자동 탐색 · 권역별 최신 파일 선택)",
     )
     parser.add_argument(
         "--privacy",
