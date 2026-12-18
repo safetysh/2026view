@@ -156,6 +156,17 @@ BIZ_META = {
     },
 }
 
+# 2026년 지급금액 수동 고정 보정 테이블 (ERP 원천 오지급·금액 오류 보정용)
+# 엑셀을 최신본으로 재업로드해도 아래 재정지원번호의 2026년 지급금액은 항상 고정값으로 집계됩니다.
+PAYMENT_2026_OVERRIDES: dict[str, dict[str, Any]] = {
+    "2521B0007": {
+        "org": "인천광역본부",
+        "payment_2026": 5_824_000,
+        "default_month": 1,
+        "note": "인천광역본부 2521B0007 ERP 금액 오류 보정 (2026년 지급금액 5,824,000원 고정)",
+    },
+}
+
 BASELINE_2026_11_30 = {
     "total_rows": 29155,
     "excluded_rows": 1670,
@@ -389,6 +400,7 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
     special_reductions: list[dict[str, Any]] = []
     prepay_monitoring: list[dict[str, Any]] = []
     pending_2026: list[dict[str, Any]] = []
+    payment_overrides_applied: list[dict[str, Any]] = []
 
     required_headers = [
         "권역",
@@ -597,6 +609,31 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
             elif pre_dt is not None and pre_dt.year == 2026:
                 pay_2026 = pre_amt - rec_2026
                 pay_events.append((pre_dt.month, pay_2026))
+
+            override = PAYMENT_2026_OVERRIDES.get(support_no)
+            if override is not None:
+                raw_pay_2026 = pay_2026
+                pay_2026 = int(override["payment_2026"])
+                ov_month = (
+                    pay_dt.month
+                    if (pay_dt is not None and pay_dt.year == 2026)
+                    else (
+                        pre_dt.month
+                        if (pre_dt is not None and pre_dt.year == 2026)
+                        else int(override.get("default_month", 1))
+                    )
+                )
+                pay_events = [(ov_month, pay_2026)]
+                payment_overrides_applied.append(
+                    {
+                        "support_no": support_no,
+                        "org": org,
+                        "raw_payment_2026": raw_pay_2026,
+                        "fixed_payment_2026": pay_2026,
+                        "month": f"2026-{ov_month:02d}",
+                        "note": override["note"],
+                    }
+                )
 
             if pay_events:
                 bucket["payment"] += pay_2026
@@ -901,6 +938,7 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
                 "biz_cross_verified": True,
                 "biz_cross_counts": {f"{k[0]}:{k[1]}": v for k, v in sorted(biz_cross_counts.items())},
                 "region_mismatch_count": region_mismatch_count,
+                "payment_overrides_applied": payment_overrides_applied,
             },
         },
         "businesses": [
@@ -1627,6 +1665,12 @@ def main() -> int:
     print(f"  - 산재예방(B)       : 결정 {s_b['decision']:,}원 ({s_b['decision_rate']:.1f}%) | 지급 {s_b['payment']:,}원 ({s_b['payment_rate']:.1f}%)")
     print(f"  - 소규모특화(I+G)   : 결정 {s_ig['decision']:,}원 ({s_ig['decision_rate']:.1f}%) | 지급 {s_ig['payment']:,}원 ({s_ig['payment_rate']:.1f}%)")
     print(f"  - 2026 미결정 대기  : {v['pending_2026_count']}건 ({v['pending_2026_request_amt']:,}원)")
+    if v.get("payment_overrides_applied"):
+        for ov in v["payment_overrides_applied"]:
+            print(
+                f"  - 지급액 고정 보정  : {ov['support_no']} ({ov['org']}) "
+                f"{ov['raw_payment_2026']:,}원 -> {ov['fixed_payment_2026']:,}원 [{ov['month']}]"
+            )
     print(f"  - 기준치(2026-11-30) 1원 단위 일치 여부: {'100% 일치' if all_exact else '최신 데이터 변동 발생'}")
     print("=" * 72)
     return 0

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "2026년 안전일터 조성지원 사업(건설업) 전국 실적 통합 대시보드",
-    "generated_at": "2026-12-18T02:06:30Z",
+    "generated_at": "2026-12-18T02:27:05Z",
     "data_as_of": "2026-12-18",
     "max_dates": {
       "접수일": "2026-12-17",
@@ -39,7 +39,17 @@
         "G:소규모 특화(떨어짐)()": 209,
         "I:(신속)소규모 특화(떨어짐)()": 455
       },
-      "region_mismatch_count": 0
+      "region_mismatch_count": 0,
+      "payment_overrides_applied": [
+        {
+          "support_no": "2521B0007",
+          "org": "인천광역본부",
+          "raw_payment_2026": 18304000,
+          "fixed_payment_2026": 5824000,
+          "month": "2026-01",
+          "note": "인천광역본부 2521B0007 ERP 금액 오류 보정 (2026년 지급금액 5,824,000원 고정)"
+        }
+      ]
     }
   },
   "businesses": [
@@ -69,7 +79,7 @@
       "limit_140": 88153800000,
       "decision": 77073933000,
       "decision_rate": 122.4,
-      "payment": 59094364299,
+      "payment": 59081884299,
       "payment_rate": 93.8,
       "carryover": 13970888000,
       "new_decision": 63103045000,
@@ -84,7 +94,7 @@
       "limit_140": 74853800000,
       "decision": 70341242000,
       "decision_rate": 131.6,
-      "payment": 53457381299,
+      "payment": 53444901299,
       "payment_rate": 100.0,
       "carryover": 13970888000,
       "new_decision": 56370354000,
@@ -513,8 +523,8 @@
           "limit_140": 11718000000,
           "decision": 10728916000,
           "decision_rate": 128.2,
-          "payment": 8140990299,
-          "payment_rate": 97.3,
+          "payment": 8128510299,
+          "payment_rate": 97.1,
           "carryover": 2425100000,
           "new_decision": 8303816000,
           "carryover_count": 140,
@@ -528,8 +538,8 @@
           "limit_140": 10080000000,
           "decision": 9711543000,
           "decision_rate": 134.9,
-          "payment": 7301935299,
-          "payment_rate": 101.4,
+          "payment": 7289455299,
+          "payment_rate": 101.2,
           "carryover": 2425100000,
           "new_decision": 7286443000,
           "carryover_count": 140,
@@ -1713,8 +1723,8 @@
           "limit_140": 4368000000,
           "decision": 4121915000,
           "decision_rate": 132.1,
-          "payment": 2918288000,
-          "payment_rate": 93.5,
+          "payment": 2905808000,
+          "payment_rate": 93.1,
           "carryover": 1015221000,
           "new_decision": 3106694000,
           "carryover_count": 55,
@@ -1728,8 +1738,8 @@
           "limit_140": 3990000000,
           "decision": 3900260000,
           "decision_rate": 136.9,
-          "payment": 2768368000,
-          "payment_rate": 97.1,
+          "payment": 2755888000,
+          "payment_rate": 96.7,
           "carryover": 1015221000,
           "new_decision": 2885039000,
           "carryover_count": 55,
@@ -2371,10 +2381,10 @@
           "label": "1월",
           "new_decision": 2395987000,
           "new_decision_count": 158,
-          "payment": 4000617299,
+          "payment": 3988137299,
           "payment_count": 268,
           "cum_decision": 16366875000,
-          "cum_payment": 4000617299
+          "cum_payment": 3988137299
         },
         {
           "month": "2026-02",
@@ -2384,7 +2394,7 @@
           "payment": 2301578000,
           "payment_count": 163,
           "cum_decision": 19983349000,
-          "cum_payment": 6302195299
+          "cum_payment": 6289715299
         },
         {
           "month": "2026-03",
@@ -2394,7 +2404,7 @@
           "payment": 2821601000,
           "payment_count": 172,
           "cum_decision": 25731089000,
-          "cum_payment": 9123796299
+          "cum_payment": 9111316299
         },
         {
           "month": "2026-04",
@@ -2404,7 +2414,7 @@
           "payment": 2523352000,
           "payment_count": 181,
           "cum_decision": 32026072000,
-          "cum_payment": 11647148299
+          "cum_payment": 11634668299
         },
         {
           "month": "2026-05",
@@ -2414,7 +2424,7 @@
           "payment": 2630450000,
           "payment_count": 211,
           "cum_decision": 38130335000,
-          "cum_payment": 14277598299
+          "cum_payment": 14265118299
         },
         {
           "month": "2026-06",
@@ -2424,7 +2434,7 @@
           "payment": 5871377000,
           "payment_count": 475,
           "cum_decision": 44059349000,
-          "cum_payment": 20148975299
+          "cum_payment": 20136495299
         },
         {
           "month": "2026-07",
@@ -2434,7 +2444,7 @@
           "payment": 4525694000,
           "payment_count": 372,
           "cum_decision": 50450099000,
-          "cum_payment": 24674669299
+          "cum_payment": 24662189299
         },
         {
           "month": "2026-08",
@@ -2444,7 +2454,7 @@
           "payment": 3365961000,
           "payment_count": 273,
           "cum_decision": 55801178000,
-          "cum_payment": 28040630299
+          "cum_payment": 28028150299
         },
         {
           "month": "2026-09",
@@ -2454,7 +2464,7 @@
           "payment": 6730822000,
           "payment_count": 505,
           "cum_decision": 61822027000,
-          "cum_payment": 34771452299
+          "cum_payment": 34758972299
         },
         {
           "month": "2026-10",
@@ -2464,7 +2474,7 @@
           "payment": 4809973000,
           "payment_count": 394,
           "cum_decision": 68153599000,
-          "cum_payment": 39581425299
+          "cum_payment": 39568945299
         },
         {
           "month": "2026-11",
@@ -2474,7 +2484,7 @@
           "payment": 9135941000,
           "payment_count": 709,
           "cum_decision": 73906156000,
-          "cum_payment": 48717366299
+          "cum_payment": 48704886299
         },
         {
           "month": "2026-12",
@@ -2484,7 +2494,7 @@
           "payment": 10376998000,
           "payment_count": 768,
           "cum_decision": 77073933000,
-          "cum_payment": 59094364299
+          "cum_payment": 59081884299
         }
       ],
       "B": [
@@ -2493,10 +2503,10 @@
           "label": "1월",
           "new_decision": 2395987000,
           "new_decision_count": 158,
-          "payment": 4000617299,
+          "payment": 3988137299,
           "payment_count": 268,
           "cum_decision": 16366875000,
-          "cum_payment": 4000617299
+          "cum_payment": 3988137299
         },
         {
           "month": "2026-02",
@@ -2506,7 +2516,7 @@
           "payment": 2301578000,
           "payment_count": 163,
           "cum_decision": 19983349000,
-          "cum_payment": 6302195299
+          "cum_payment": 6289715299
         },
         {
           "month": "2026-03",
@@ -2516,7 +2526,7 @@
           "payment": 2821601000,
           "payment_count": 172,
           "cum_decision": 25634240000,
-          "cum_payment": 9123796299
+          "cum_payment": 9111316299
         },
         {
           "month": "2026-04",
@@ -2526,7 +2536,7 @@
           "payment": 2442362000,
           "payment_count": 175,
           "cum_decision": 31772592000,
-          "cum_payment": 11566158299
+          "cum_payment": 11553678299
         },
         {
           "month": "2026-05",
@@ -2536,7 +2546,7 @@
           "payment": 2559484000,
           "payment_count": 202,
           "cum_decision": 37374296000,
-          "cum_payment": 14125642299
+          "cum_payment": 14113162299
         },
         {
           "month": "2026-06",
@@ -2546,7 +2556,7 @@
           "payment": 5340163000,
           "payment_count": 421,
           "cum_decision": 42646503000,
-          "cum_payment": 19465805299
+          "cum_payment": 19453325299
         },
         {
           "month": "2026-07",
@@ -2556,7 +2566,7 @@
           "payment": 3999554000,
           "payment_count": 303,
           "cum_decision": 48546874000,
-          "cum_payment": 23465359299
+          "cum_payment": 23452879299
         },
         {
           "month": "2026-08",
@@ -2566,7 +2576,7 @@
           "payment": 3059649000,
           "payment_count": 234,
           "cum_decision": 53182862000,
-          "cum_payment": 26525008299
+          "cum_payment": 26512528299
         },
         {
           "month": "2026-09",
@@ -2576,7 +2586,7 @@
           "payment": 5992121000,
           "payment_count": 428,
           "cum_decision": 58342074000,
-          "cum_payment": 32517129299
+          "cum_payment": 32504649299
         },
         {
           "month": "2026-10",
@@ -2586,7 +2596,7 @@
           "payment": 4133083000,
           "payment_count": 314,
           "cum_decision": 63730644000,
-          "cum_payment": 36650212299
+          "cum_payment": 36637732299
         },
         {
           "month": "2026-11",
@@ -2596,7 +2606,7 @@
           "payment": 7731860000,
           "payment_count": 579,
           "cum_decision": 68187249000,
-          "cum_payment": 44382072299
+          "cum_payment": 44369592299
         },
         {
           "month": "2026-12",
@@ -2606,7 +2616,7 @@
           "payment": 9075309000,
           "payment_count": 656,
           "cum_decision": 70341242000,
-          "cum_payment": 53457381299
+          "cum_payment": 53444901299
         }
       ],
       "IG": [
@@ -4212,10 +4222,10 @@
             "label": "1월",
             "new_decision": 242780000,
             "new_decision_count": 12,
-            "payment": 878215299,
+            "payment": 865735299,
             "payment_count": 60,
             "cum_decision": 2667880000,
-            "cum_payment": 878215299
+            "cum_payment": 865735299
           },
           {
             "month": "2026-02",
@@ -4225,7 +4235,7 @@
             "payment": 465556000,
             "payment_count": 26,
             "cum_decision": 2893515000,
-            "cum_payment": 1343771299
+            "cum_payment": 1331291299
           },
           {
             "month": "2026-03",
@@ -4235,7 +4245,7 @@
             "payment": 295975000,
             "payment_count": 16,
             "cum_decision": 3420260000,
-            "cum_payment": 1639746299
+            "cum_payment": 1627266299
           },
           {
             "month": "2026-04",
@@ -4245,7 +4255,7 @@
             "payment": 382335000,
             "payment_count": 21,
             "cum_decision": 4013040000,
-            "cum_payment": 2022081299
+            "cum_payment": 2009601299
           },
           {
             "month": "2026-05",
@@ -4255,7 +4265,7 @@
             "payment": 453973000,
             "payment_count": 27,
             "cum_decision": 4521491000,
-            "cum_payment": 2476054299
+            "cum_payment": 2463574299
           },
           {
             "month": "2026-06",
@@ -4265,7 +4275,7 @@
             "payment": 583123000,
             "payment_count": 41,
             "cum_decision": 5009932000,
-            "cum_payment": 3059177299
+            "cum_payment": 3046697299
           },
           {
             "month": "2026-07",
@@ -4275,7 +4285,7 @@
             "payment": 449984000,
             "payment_count": 30,
             "cum_decision": 5657086000,
-            "cum_payment": 3509161299
+            "cum_payment": 3496681299
           },
           {
             "month": "2026-08",
@@ -4285,7 +4295,7 @@
             "payment": 279739000,
             "payment_count": 19,
             "cum_decision": 6473692000,
-            "cum_payment": 3788900299
+            "cum_payment": 3776420299
           },
           {
             "month": "2026-09",
@@ -4295,7 +4305,7 @@
             "payment": 653672000,
             "payment_count": 45,
             "cum_decision": 7781476000,
-            "cum_payment": 4442572299
+            "cum_payment": 4430092299
           },
           {
             "month": "2026-10",
@@ -4305,7 +4315,7 @@
             "payment": 647443000,
             "payment_count": 45,
             "cum_decision": 9330122000,
-            "cum_payment": 5090015299
+            "cum_payment": 5077535299
           },
           {
             "month": "2026-11",
@@ -4315,7 +4325,7 @@
             "payment": 1534692000,
             "payment_count": 112,
             "cum_decision": 10386767000,
-            "cum_payment": 6624707299
+            "cum_payment": 6612227299
           },
           {
             "month": "2026-12",
@@ -4325,7 +4335,7 @@
             "payment": 1516283000,
             "payment_count": 110,
             "cum_decision": 10728916000,
-            "cum_payment": 8140990299
+            "cum_payment": 8128510299
           }
         ],
         "B": [
@@ -4334,10 +4344,10 @@
             "label": "1월",
             "new_decision": 242780000,
             "new_decision_count": 12,
-            "payment": 878215299,
+            "payment": 865735299,
             "payment_count": 60,
             "cum_decision": 2667880000,
-            "cum_payment": 878215299
+            "cum_payment": 865735299
           },
           {
             "month": "2026-02",
@@ -4347,7 +4357,7 @@
             "payment": 465556000,
             "payment_count": 26,
             "cum_decision": 2893515000,
-            "cum_payment": 1343771299
+            "cum_payment": 1331291299
           },
           {
             "month": "2026-03",
@@ -4357,7 +4367,7 @@
             "payment": 295975000,
             "payment_count": 16,
             "cum_decision": 3420260000,
-            "cum_payment": 1639746299
+            "cum_payment": 1627266299
           },
           {
             "month": "2026-04",
@@ -4367,7 +4377,7 @@
             "payment": 382335000,
             "payment_count": 21,
             "cum_decision": 3999909000,
-            "cum_payment": 2022081299
+            "cum_payment": 2009601299
           },
           {
             "month": "2026-05",
@@ -4377,7 +4387,7 @@
             "payment": 453973000,
             "payment_count": 27,
             "cum_decision": 4433315000,
-            "cum_payment": 2476054299
+            "cum_payment": 2463574299
           },
           {
             "month": "2026-06",
@@ -4387,7 +4397,7 @@
             "payment": 499527000,
             "payment_count": 29,
             "cum_decision": 4860002000,
-            "cum_payment": 2975581299
+            "cum_payment": 2963101299
           },
           {
             "month": "2026-07",
@@ -4397,7 +4407,7 @@
             "payment": 359459000,
             "payment_count": 19,
             "cum_decision": 5443865000,
-            "cum_payment": 3335040299
+            "cum_payment": 3322560299
           },
           {
             "month": "2026-08",
@@ -4407,7 +4417,7 @@
             "payment": 256399000,
             "payment_count": 16,
             "cum_decision": 6120063000,
-            "cum_payment": 3591439299
+            "cum_payment": 3578959299
           },
           {
             "month": "2026-09",
@@ -4417,7 +4427,7 @@
             "payment": 556617000,
             "payment_count": 36,
             "cum_decision": 7270265000,
-            "cum_payment": 4148056299
+            "cum_payment": 4135576299
           },
           {
             "month": "2026-10",
@@ -4427,7 +4437,7 @@
             "payment": 558969000,
             "payment_count": 36,
             "cum_decision": 8658870000,
-            "cum_payment": 4707025299
+            "cum_payment": 4694545299
           },
           {
             "month": "2026-11",
@@ -4437,7 +4447,7 @@
             "payment": 1182263000,
             "payment_count": 92,
             "cum_decision": 9554925000,
-            "cum_payment": 5889288299
+            "cum_payment": 5876808299
           },
           {
             "month": "2026-12",
@@ -4447,7 +4457,7 @@
             "payment": 1412647000,
             "payment_count": 101,
             "cum_decision": 9711543000,
-            "cum_payment": 7301935299
+            "cum_payment": 7289455299
           }
         ],
         "IG": [
