@@ -25,6 +25,7 @@
       --brand-navy: #16325c;
       --brand-navy-2: #1f487e;
       --accent-blue: #1d4ed8;
+      --accent-blue-fill: #1d4ed8;
       --accent-blue-soft: #dbeafe;
       --accent-teal: #0f766e;
       --accent-teal-soft: #ccfbf1;
@@ -38,6 +39,7 @@
       --chart-grid: #e2e8f0;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --shadow-tab-active: 0 2px 8px rgba(29, 78, 216, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       --radius-sm: 6px;
       --radius-md: 10px;
       --fs-kpi: 1.75rem;      /* 28px */
@@ -64,6 +66,7 @@
       --brand-navy: #0f1e36;
       --brand-navy-2: #1b365d;
       --accent-blue: #60a5fa;
+      --accent-blue-fill: #2563eb;
       --accent-blue-soft: rgba(59, 130, 246, 0.18);
       --accent-teal: #2dd4bf;
       --accent-teal-soft: rgba(20, 184, 166, 0.18);
@@ -77,6 +80,7 @@
       --chart-grid: #1e293b;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-tab-active: 0 4px 14px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -548,40 +552,122 @@
 
     /* Main Tabs */
     .main-tabs {
+      position: relative;
       display: flex;
+      align-items: stretch;
       flex-wrap: nowrap;
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
-      gap: 4px;
-      border-bottom: 2px solid var(--border);
+      gap: 8px;
+      padding: 2px 0;
       margin-bottom: 18px;
-      scrollbar-width: thin;
+      scrollbar-width: none;
+    }
+
+    .main-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-slider {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      height: calc(100% - 4px);
+      border-radius: 9px;
+      background: var(--accent-blue-fill);
+      box-shadow: var(--shadow-tab-active);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      will-change: transform;
+      transition: transform 240ms var(--ease-out), width 240ms var(--ease-out);
+    }
+
+    .main-tabs.has-slider .tab-slider {
+      opacity: 1;
     }
 
     .tab-btn {
-      padding: 10px 18px 11px;
-      border: none;
-      background: transparent;
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--bg-surface);
       color: var(--text-secondary);
-      font-size: var(--fs-title);
+      font-size: 0.9375rem;
       font-weight: 700;
       font-family: inherit;
+      letter-spacing: -0.015em;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      border-bottom: 2px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 100ms var(--ease-out);
     }
 
-    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn:not(.active):hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      border-color: var(--accent-blue);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.98);
+    }
 
     .tab-btn.active {
-      color: var(--accent-blue);
-      border-bottom-color: var(--accent-blue);
+      color: #ffffff;
+      border-color: transparent;
+      background: var(--accent-blue-fill);
+      box-shadow: var(--shadow-tab-active);
+    }
+
+    .main-tabs.has-slider .tab-btn.active {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .tab-ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .tab-btn.active .tab-ico {
+      transform: scale(1.06);
     }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel.active {
+      display: block;
+      animation: tabPanelReveal 200ms var(--ease-out) both;
+    }
+
+    @keyframes tabPanelReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(var(--tab-slide-x, 0px), 4px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
 
     /* Cards / Panels */
     .panel {
@@ -1202,14 +1288,20 @@
 
     @media (max-width: 960px) and (min-width: 641px) {
       .main-tabs {
-        gap: 0;
+        gap: 6px;
         padding-right: 0;
       }
 
       .tab-btn {
         font-size: var(--fs-sm);
-        padding: 10px 8px 11px;
+        padding: 8px 10px;
+        gap: 5px;
         letter-spacing: -0.02em;
+      }
+
+      .tab-ico {
+        width: 14px;
+        height: 14px;
       }
     }
 
@@ -1307,7 +1399,8 @@
       }
 
       .main-tabs {
-        padding-right: 28px;
+        gap: 6px;
+        padding: 2px 28px 2px 0;
       }
 
       .main-tabs-wrap::after {
@@ -1315,15 +1408,16 @@
         position: absolute;
         top: 0;
         right: 0;
-        bottom: 2px;
+        bottom: 0;
         width: 28px;
         pointer-events: none;
         background: linear-gradient(to right, transparent, var(--bg-canvas));
       }
 
       .tab-btn {
-        font-size: 0.9375rem;
-        padding: 10px 14px 11px;
+        flex: 0 0 auto;
+        font-size: var(--fs-body);
+        padding: 9px 13px;
       }
 
       [data-unit="won"] .biz-row-stats.two-col {
@@ -1487,9 +1581,28 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+      .tab-slider {
+        transition: none;
+      }
+      .tab-btn,
+      .btn {
+        transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+      }
+      .tab-btn:active,
+      .tab-btn.active .tab-ico,
+      .btn:active {
+        transform: none;
+        scale: none;
+      }
+      .tab-panel.active {
+        animation: tabPanelFadeOnly 140ms ease both;
+      }
+      @keyframes tabPanelFadeOnly {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .progress-fill {
+        transition: none;
       }
     }
 
@@ -1551,11 +1664,27 @@
     <!-- Main View Tabs -->
     <div class="main-tabs-wrap">
       <nav class="main-tabs" role="tablist" aria-label="분석 탭">
-        <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="regions">1. 광역권별 총괄</button>
-        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="institutions">2. 31개 기관별 실적·순위</button>
-        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="monthly">3. 월별 2026 추이</button>
-        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="risk">4. 특이사업장 · 미결정 점검</button>
-        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="prepay">5. 선지급 현황 · 점검</button>
+        <span class="tab-slider" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" aria-controls="tab-regions" tabindex="0" class="tab-btn active" data-tab="regions">
+          <svg class="tab-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="3.5" height="7" rx="1"/><rect x="8.25" y="6" width="3.5" height="11" rx="1"/><rect x="13.5" y="3" width="3.5" height="14" rx="1"/></svg>
+          <span>1. 광역권별 총괄</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-institutions" tabindex="-1" class="tab-btn" data-tab="institutions">
+          <svg class="tab-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v12"/><path d="M12 9h3a1 1 0 0 1 1 1v7"/><path d="M2.5 17h15"/><path d="M7 8h1.5M7 11.5h1.5"/></svg>
+          <span>2. 31개 기관별 실적·순위</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-monthly" tabindex="-1" class="tab-btn" data-tab="monthly">
+          <svg class="tab-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l4.5-4.5 3.5 2.5L17 6"/><path d="M13 6h4v4"/></svg>
+          <span>3. 월별 2026 추이</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-risk" tabindex="-1" class="tab-btn" data-tab="risk">
+          <svg class="tab-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l7.5 13H2.5L10 3z"/><path d="M10 8v3.5"/><circle cx="10" cy="14" r="0.6" fill="currentColor"/></svg>
+          <span>4. 특이사업장 · 미결정 점검</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-prepay" tabindex="-1" class="tab-btn" data-tab="prepay">
+          <svg class="tab-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M2.5 8.5h15"/><path d="M6 12.5h3"/></svg>
+          <span>5. 선지급 현황 · 점검</span>
+        </button>
       </nav>
     </div>
 
@@ -3298,17 +3427,54 @@
       // =========================================================================
       // Render Everything & Wire Events
       // =========================================================================
+      function positionTabSlider({ animate = true } = {}) {
+        const nav = $(".main-tabs");
+        const slider = nav ? nav.querySelector(".tab-slider") : null;
+        const activeBtn = nav ? nav.querySelector(".tab-btn.active") : null;
+        if (!nav || !slider || !activeBtn) return;
+        const x = activeBtn.offsetLeft;
+        const w = activeBtn.offsetWidth;
+        if (!w) return;
+        if (!animate || !nav.classList.contains("has-slider")) {
+          const prev = slider.style.transition;
+          slider.style.transition = "none";
+          slider.style.width = `${w}px`;
+          slider.style.transform = `translate3d(${x}px, 0, 0)`;
+          slider.getBoundingClientRect();
+          nav.classList.add("has-slider");
+          slider.style.transition = prev;
+        } else {
+          slider.style.width = `${w}px`;
+          slider.style.transform = `translate3d(${x}px, 0, 0)`;
+        }
+      }
+
       function switchTab(tabKey) {
+        const tabBtns = $$(".tab-btn");
+        const prevIdx = tabBtns.findIndex((b) => b.dataset.tab === state.tab);
+        const nextIdx = tabBtns.findIndex((b) => b.dataset.tab === tabKey);
+        const slideDir = prevIdx >= 0 && nextIdx >= 0 && prevIdx !== nextIdx
+          ? (nextIdx > prevIdx ? 1 : -1)
+          : 0;
+
         state.tab = tabKey;
         hideTooltip();
         let activeBtn = null;
-        $$(".tab-btn").forEach((b) => {
+        tabBtns.forEach((b) => {
           const active = b.dataset.tab === tabKey;
           b.classList.toggle("active", active);
           b.setAttribute("aria-selected", active ? "true" : "false");
+          b.setAttribute("tabindex", active ? "0" : "-1");
           if (active) activeBtn = b;
         });
-        $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabKey}`));
+        $$(".tab-panel").forEach((p) => {
+          const isTarget = p.id === `tab-${tabKey}`;
+          if (isTarget) {
+            p.style.setProperty("--tab-slide-x", `${slideDir * 10}px`);
+          }
+          p.classList.toggle("active", isTarget);
+        });
+        positionTabSlider({ animate: true });
         if (activeBtn && window.innerWidth <= 900 && activeBtn.scrollIntoView) {
           activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         }
@@ -3394,9 +3560,31 @@
           });
         });
 
-        $$(".tab-btn").forEach((btn) => {
+        const tabBtns = $$(".tab-btn");
+        tabBtns.forEach((btn, idx) => {
           btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+          btn.addEventListener("keydown", (e) => {
+            let targetIdx = null;
+            if (e.key === "ArrowRight") targetIdx = (idx + 1) % tabBtns.length;
+            else if (e.key === "ArrowLeft") targetIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+            else if (e.key === "Home") targetIdx = 0;
+            else if (e.key === "End") targetIdx = tabBtns.length - 1;
+            if (targetIdx !== null) {
+              e.preventDefault();
+              tabBtns[targetIdx].focus();
+              switchTab(tabBtns[targetIdx].dataset.tab);
+            }
+          });
         });
+
+        window.addEventListener("resize", () => positionTabSlider({ animate: false }), { passive: true });
+        const mainTabsNav = $(".main-tabs");
+        if (mainTabsNav && typeof ResizeObserver === "function") {
+          new ResizeObserver(() => positionTabSlider({ animate: false })).observe(mainTabsNav);
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => positionTabSlider({ animate: false }));
+        }
 
         $$("#inst-type-pills .pill-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -3489,6 +3677,7 @@
           hydrateMeta();
           bindEvents();
           renderAll();
+          requestAnimationFrame(() => positionTabSlider({ animate: false }));
         } catch (err) {
           $("#kpi-grid").innerHTML = `<div class="panel" style="grid-column:1/-1;padding:24px;color:var(--accent-red)">데이터를 불러오지 못했습니다: ${escapeHtml(err.message)}</div>`;
         }
