@@ -111,7 +111,7 @@
     .container {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding-inline: 20px;
     }
 
     .header-inner {
@@ -120,7 +120,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 18px 0;
+      padding-block: 18px;
     }
 
     .header-title-wrap h1 {
@@ -218,7 +218,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px 12px;
-      padding: 10px 0;
+      padding-block: 10px;
     }
 
     /* Connected Segmented Business Switcher */
@@ -321,7 +321,8 @@
 
     /* Main Content */
     main {
-      padding: 20px 0 44px;
+      padding-top: 20px;
+      padding-bottom: 44px;
     }
 
     /* KPI Grid */
@@ -1313,7 +1314,7 @@
 
     @media (max-width: 768px) {
       .header-inner {
-        padding: 14px 0;
+        padding-block: 14px;
         gap: 10px;
       }
 
@@ -1395,7 +1396,7 @@
 
     @media (max-width: 640px) {
       .container {
-        padding: 0 14px;
+        padding-inline: 14px;
       }
 
       .main-tabs {
@@ -1430,7 +1431,7 @@
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: start;
         gap: 8px 10px;
-        padding: 12px 0;
+        padding-block: 12px;
       }
 
       .header-title-wrap {
@@ -1464,7 +1465,8 @@
       }
 
       main {
-        padding: 14px 0 36px;
+        padding-top: 14px;
+        padding-bottom: 36px;
       }
 
       .kpi-grid {
