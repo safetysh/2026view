@@ -59,7 +59,10 @@ sudo apt-get install -y python3-openpyxl
 # 기본 실행 (사업장명 마스킹 적용)
 /usr/bin/python3 scripts/build_report.py --input-dir ./raw_data --privacy mask
 
-# 옵션 선택: mask(기본·마스킹) | full(실명 포함, 내부용) | aggregate(기관별 집계 전용)
+# 옵션 선택: mask(기본·마스킹) | full(내부용 실명 엑셀 전용·공개 data/ 미갱신) | aggregate(기관별 집계 전용)
+
+# 최초 1회 보안 커밋 훅 활성화 (실명 데이터·엑셀 파일 오커밋 자동 차단)
+git config core.hooksPath .githooks
 ```
 
 ---

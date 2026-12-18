@@ -265,6 +265,28 @@ def mask_company_name(name: str, mode: str = "mask") -> str:
     return f"{prefix}{masked_core}"
 
 
+EXCEL_FORMULA_TRIGGER_CHARS = ("=", "+", "-", "@")
+EXCEL_FORMULA_CONTROL_CHARS = ("\t", "\r", "\n")
+
+
+def sanitize_excel_text(value: Any) -> Any:
+    """원천 문자열의 Excel 수식 인젝션(Formula Injection) 방어.
+
+    - 의도된 집계 수식(=SUM, =IF 등)이 아닌 원천 데이터 텍스트 셀에만 적용합니다.
+    - '=', '+', '-', '@' 또는 제어문자(\\t, \\r, \\n)로 시작하는 문자열(선행 공백 포함)에
+      작은따옴표(')를 붙여 일반 텍스트로 강제 처리합니다.
+    - 단일 하이픈('-') 빈값 표기는 그대로 유지합니다.
+    """
+    if not isinstance(value, str) or not value or value == "-":
+        return value
+    stripped = value.lstrip(" \t\r\n")
+    if value[0] in EXCEL_FORMULA_CONTROL_CHARS or (
+        stripped and stripped[0] in EXCEL_FORMULA_TRIGGER_CHARS
+    ):
+        return "'" + value
+    return value
+
+
 REGION_FILE_RE = re.compile(
     r"^(경기|광주|대구|대전(?:세종)?|부산|서울|인천)권역.*\.xlsx$",
     re.IGNORECASE,
@@ -1114,8 +1136,8 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
             is_incheon = inst["region"] == "인천광역본부"
             row_fill = fill_incheon if is_incheon else (fill_zebra if i_idx % 2 == 1 else None)
 
-            ws2.cell(r, 1, inst["region_short"]).alignment = al_left
-            ws2.cell(r, 2, inst["org"]).alignment = al_left
+            ws2.cell(r, 1, sanitize_excel_text(inst["region_short"])).alignment = al_left
+            ws2.cell(r, 2, sanitize_excel_text(inst["org"])).alignment = al_left
 
             if biz_key == "ALL":
                 r_b = b_start_pre + i_idx
@@ -1228,7 +1250,7 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
             is_incheon = reg_obj["region"] == "인천광역본부"
             row_fill = fill_incheon if is_incheon else (fill_zebra if r_idx % 2 == 1 else None)
 
-            ws1.cell(r, 1, r_name).alignment = al_left
+            ws1.cell(r, 1, sanitize_excel_text(r_name)).alignment = al_left
             ws1.cell(r, 2, f"=SUMIFS({s2_ref}!$C${s2_start}:$C${s2_end},{s2_ref}!$A${s2_start}:$A${s2_end},$A{r})")
             ws1.cell(r, 3, f"=ROUND(B{r}*1.2,0)")
             ws1.cell(r, 4, f"=ROUND(B{r}*1.4,0)")
@@ -1323,14 +1345,14 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         r = row3
         vals = [
             idx,
-            item["support_no"],
-            item["region_short"],
-            item["org"],
-            BIZ_META[item["biz"]]["short"],
-            item["company"],
-            item["decision_date"] or "",
-            item["confirm_date"] or "",
-            item["payment_date"] or "",
+            sanitize_excel_text(item["support_no"]),
+            sanitize_excel_text(item["region_short"]),
+            sanitize_excel_text(item["org"]),
+            sanitize_excel_text(BIZ_META[item["biz"]]["short"]),
+            sanitize_excel_text(item["company"]),
+            sanitize_excel_text(item["decision_date"] or ""),
+            sanitize_excel_text(item["confirm_date"] or ""),
+            sanitize_excel_text(item["payment_date"] or ""),
             item["decision_amt"],
             item["confirm_amt"],
             f"=J{r}-K{r}",
@@ -1339,8 +1361,9 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
             item["prepay_amt"],
             f'=IF(AND(O{r}>0,K{r}<O{r}),"초과선지급","")',
             item["recovery_amt"],
-            item["status"],
+            sanitize_excel_text(item["status"]),
         ]
+        s3_formula_cols = {12, 13, 14, 16}
         row_fill = (
             fill_alert
             if item["over_prepay"]
@@ -1348,6 +1371,8 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         )
         for c_i, v in enumerate(vals, start=1):
             cell = ws3.cell(r, c_i, v)
+            if isinstance(v, str) and c_i not in s3_formula_cols:
+                cell.data_type = "s"
             cell.font = (
                 f_alert
                 if (item["over_prepay"] and c_i in (16, 18))
@@ -1432,24 +1457,27 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         r = row4
         vals = [
             idx,
-            item["support_no"],
-            item["region_short"],
-            item["org"],
-            BIZ_META[item["biz"]]["short"],
-            item["company"],
-            item["decision_date"] or "",
-            item["prepay_date"] or "",
+            sanitize_excel_text(item["support_no"]),
+            sanitize_excel_text(item["region_short"]),
+            sanitize_excel_text(item["org"]),
+            sanitize_excel_text(BIZ_META[item["biz"]]["short"]),
+            sanitize_excel_text(item["company"]),
+            sanitize_excel_text(item["decision_date"] or ""),
+            sanitize_excel_text(item["prepay_date"] or ""),
             item["decision_amt"],
             item["prepay_amt"],
             f"=IF(I{r}>0,J{r}/I{r},0)",
-            item["confirm_date"] or "",
+            sanitize_excel_text(item["confirm_date"] or ""),
             item["confirm_amt"],
             f"=IF(M{r}>0,M{r}-J{r},I{r}-J{r})",
-            item["status"],
+            sanitize_excel_text(item["status"]),
         ]
+        s4_formula_cols = {11, 14}
         row_fill = fill_warn if item["status"] == "완료확인(잔금대기)" else (fill_zebra if idx % 2 == 0 else None)
         for c_i, v in enumerate(vals, start=1):
             cell = ws4.cell(r, c_i, v)
+            if isinstance(v, str) and c_i not in s4_formula_cols:
+                cell.data_type = "s"
             cell.font = f_data
             cell.border = b_cell
             if row_fill is not None:
@@ -1528,22 +1556,24 @@ def build_excel_report(data: dict[str, Any], out_path: Path) -> None:
         r = row5
         vals = [
             idx,
-            item["support_no"],
-            item["region_short"],
-            item["org"],
-            BIZ_META[item["biz"]]["short"],
-            item["company"],
-            item["receipt_date"] or "",
+            sanitize_excel_text(item["support_no"]),
+            sanitize_excel_text(item["region_short"]),
+            sanitize_excel_text(item["org"]),
+            sanitize_excel_text(BIZ_META[item["biz"]]["short"]),
+            sanitize_excel_text(item["company"]),
+            sanitize_excel_text(item["receipt_date"] or ""),
             item["request_amt"],
-            item["supplement_req_date"] or "",
-            item["supplement_sub_date"] or "",
-            item["plan_check_date"] or "",
+            sanitize_excel_text(item["supplement_req_date"] or ""),
+            sanitize_excel_text(item["supplement_sub_date"] or ""),
+            sanitize_excel_text(item["plan_check_date"] or ""),
             item["reviewer_amt"],
-            item["review_result"],
+            sanitize_excel_text(item["review_result"]),
         ]
         row_fill = fill_zebra if idx % 2 == 0 else None
         for c_i, v in enumerate(vals, start=1):
             cell = ws5.cell(r, c_i, v)
+            if isinstance(v, str):
+                cell.data_type = "s"
             cell.font = f_data
             cell.border = b_cell
             if row_fill is not None:
@@ -1607,7 +1637,7 @@ def main() -> int:
         "--privacy",
         choices=("mask", "full", "aggregate"),
         default="mask",
-        help="공개 범위 옵션: mask(기본·사업장명 마스킹), full(실명 포함), aggregate(기관 집계 전용)",
+        help="공개 범위 옵션: mask(기본·사업장명 마스킹), full(내부용 실명 엑셀 전용·공개 data/ 미갱신), aggregate(기관 집계 전용)",
     )
     args = parser.parse_args()
 
@@ -1623,15 +1653,22 @@ def main() -> int:
     build_excel_report(data, excel_out)
 
     # JSON / JS 출력 (내부 _excel_lists 제거)
-    json_payload = {k: v for k, v in data.items() if not k.startswith("_")}
-    json_out = repo_root / "data" / "national_2026.json"
-    js_out = repo_root / "data" / "national_2026.js"
-    json_out.parent.mkdir(parents=True, exist_ok=True)
+    # 보안 가드(SEC-03): --privacy full(실명 포함)은 내부 엑셀 전용으로 제한하여 Public 배포 경로(data/) 덮어쓰기 차단
+    if args.privacy == "full":
+        print(
+            "[3/4] JSON/JS 데이터 생성 건너뜀 (--privacy full 모드: "
+            "내부 보고용 엑셀만 생성하며 공개 웹 경로 data/national_2026.{json,js}는 변경하지 않습니다.)"
+        )
+    else:
+        json_payload = {k: v for k, v in data.items() if not k.startswith("_")}
+        json_out = repo_root / "data" / "national_2026.json"
+        js_out = repo_root / "data" / "national_2026.js"
+        json_out.parent.mkdir(parents=True, exist_ok=True)
 
-    json_text = json.dumps(json_payload, ensure_ascii=False, indent=2)
-    json_out.write_text(json_text, encoding="utf-8")
-    js_out.write_text(f"window.__DASHBOARD_DATA__ = {json_text};\n", encoding="utf-8")
-    print(f"[3/4] JSON/JS 데이터 생성: {json_out} ({len(json_text):,} bytes)")
+        json_text = json.dumps(json_payload, ensure_ascii=False, indent=2)
+        json_out.write_text(json_text, encoding="utf-8")
+        js_out.write_text(f"window.__DASHBOARD_DATA__ = {json_text};\n", encoding="utf-8")
+        print(f"[3/4] JSON/JS 데이터 생성: {json_out} ({len(json_text):,} bytes)")
 
     # 자가 검증 체크섬 비교 리포트
     v = data["meta"]["validation"]

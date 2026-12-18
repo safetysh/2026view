@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# SEC-03 / SEC-01 재발 방지용 pre-commit 보안 훅
+# 1) 엑셀 파일(*.xlsx, *.xls, *.xlsm)의 스테이징·커밋 차단
+# 2) data/*.json 및 data/*.js 내 실명 모드("privacy_mode": "full") 커밋 차단
+
+set -euo pipefail
+
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -z "$staged_files" ]; then
+  exit 0
+fi
+
+blocked=0
+
+while IFS= read -r path; do
+  [ -z "$path" ] && continue
+
+  # 1. 원천·통합 엑셀 파일 커밋 차단
+  case "$path" in
+    *.xlsx|*.XLSX|*.xls|*.XLS|*.xlsm|*.XLSM|reports/*)
+      echo "[보안 차단] 엑셀 또는 reports/ 경로 파일은 Public 저장소에 커밋할 수 없습니다: $path" >&2
+      echo "            해제 방법: git reset HEAD -- \"$path\"" >&2
+      blocked=1
+      continue
+      ;;
+  esac
+
+  # 2. 공개 웹 데이터(data/*.json, data/*.js)에 실명 모드("privacy_mode": "full") 혼입 차단
+  case "$path" in
+    data/*.json|data/*.js)
+      if git show ":$path" | grep -Eq '"privacy_mode"[[:space:]]*:[[:space:]]*"full"'; then
+        echo "[보안 차단] 실명 모드(\"privacy_mode\": \"full\") 데이터가 공개 경로($path)에 스테이징되었습니다." >&2
+        echo "            공개 배포용 데이터는 '--privacy mask' 또는 '--privacy aggregate'로 재생성하세요." >&2
+        blocked=1
+      fi
+      ;;
+  esac
+done <<< "$staged_files"
+
+if [ "$blocked" -ne 0 ]; then
+  echo "[pre-commit] 보안 정책 위반으로 커밋이 중단되었습니다." >&2
+  exit 1
+fi
+
+exit 0
