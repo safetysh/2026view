@@ -1,0 +1,5 @@
+# 2026view 로컬 ETL 파이프라인(scripts/build_report.py) 의존성 (SEC-11)
+# openpyxl: ERP 엑셀 파싱 및 수식 연동 통합 엑셀 보고서 생성
+# defusedxml: openpyxl이 XLSX 내부 XML 파싱 시 XXE/엔티티 확장을 자동 방어
+openpyxl==3.1.5
+defusedxml==0.7.1

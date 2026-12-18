@@ -10,15 +10,7 @@
       "선지급일": "2026-12-17"
     },
     "privacy_mode": "mask",
-    "source_files": [
-      "경기권역_12.18.xlsx",
-      "광주권역_12.18.xlsx",
-      "대구권역_12.18.xlsx",
-      "대전권역_12.18.xlsx",
-      "부산권역_12.18.xlsx",
-      "서울권역_12.18.xlsx",
-      "인천권역_12.18.xlsx"
-    ],
+    "source_file_count": 7,
     "validation": {
       "total_rows": 29330,
       "excluded_rows": 1695,
@@ -40,16 +32,7 @@
         "I:(신속)소규모 특화(떨어짐)()": 455
       },
       "region_mismatch_count": 0,
-      "payment_overrides_applied": [
-        {
-          "support_no": "2521B0007",
-          "org": "인천광역본부",
-          "raw_payment_2026": 18304000,
-          "fixed_payment_2026": 5824000,
-          "month": "2026-01",
-          "note": "인천광역본부 2521B0007 ERP 금액 오류 보정 (2026년 지급금액 5,824,000원 고정)"
-        }
-      ]
+      "payment_overrides_count": 1
     }
   },
   "businesses": [
@@ -5343,7 +5326,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5367,7 +5349,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5391,7 +5372,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5415,7 +5395,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5439,7 +5418,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5463,7 +5441,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5487,7 +5464,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5511,7 +5487,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5535,7 +5510,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5559,7 +5533,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5583,7 +5556,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5607,7 +5579,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5631,7 +5602,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5655,7 +5625,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5679,7 +5648,6 @@
       "over_prepay": true,
       "recovery_amt": 25053000,
       "recovery_date": "2026-05-07",
-      "recovery_reason": "초과금(투자계획 변경 등)",
       "status": "초과선지급(환수완료)"
     },
     {
@@ -5703,7 +5671,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5727,7 +5694,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5751,7 +5717,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5775,7 +5740,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5799,7 +5763,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5823,7 +5786,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5847,7 +5809,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -5871,7 +5832,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5895,7 +5855,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5919,7 +5878,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5943,7 +5901,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5967,7 +5924,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -5991,7 +5947,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6015,7 +5970,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6039,7 +5993,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6063,7 +6016,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6087,7 +6039,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6111,7 +6062,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6135,7 +6085,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6159,7 +6108,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6183,7 +6131,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6207,7 +6154,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6231,7 +6177,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6255,7 +6200,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -6279,7 +6223,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6303,7 +6246,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6327,7 +6269,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -6351,7 +6292,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6375,7 +6315,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6399,7 +6338,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6423,7 +6361,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     },
     {
@@ -6447,7 +6384,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "미교부(확정)"
     },
     {
@@ -6471,7 +6407,6 @@
       "over_prepay": false,
       "recovery_amt": 0,
       "recovery_date": null,
-      "recovery_reason": "",
       "status": "교부완료"
     }
   ],
@@ -8791,8 +8726,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-01-12",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2685B0005",
@@ -8808,8 +8742,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-02-20",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2623B0027",
@@ -8825,8 +8758,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-03-11",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2661B0018",
@@ -8842,8 +8774,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-04-01",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2626B0056",
@@ -8859,8 +8790,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-04-10",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2628B0022",
@@ -8876,8 +8806,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-04-17",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2691B0074",
@@ -8893,8 +8822,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-05-21",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2626B0111",
@@ -8910,8 +8838,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-06-16",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2641I0002",
@@ -8927,8 +8854,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-07-02",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2622I0009",
@@ -8944,8 +8870,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-07-06",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2691B0099",
@@ -8961,8 +8886,7 @@
       "supplement_req_date": "2026-07-09",
       "supplement_sub_date": "2026-07-09",
       "plan_check_date": "2026-07-09",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2622B0137",
@@ -8978,8 +8902,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-07-24",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2622B0139",
@@ -8995,8 +8918,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-07-24",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2663B0037",
@@ -9012,8 +8934,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-08-10",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2625B0027",
@@ -9029,8 +8950,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-08-06",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2661B0073",
@@ -9046,8 +8966,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-08-19",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2693G0004",
@@ -9063,8 +8982,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-09-10",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2661B0098",
@@ -9080,8 +8998,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-10-08",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2661B0109",
@@ -9097,8 +9014,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-11-02",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2681B0149",
@@ -9114,8 +9030,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-11-10",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2664G0010",
@@ -9131,8 +9046,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-11-12",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2664G0011",
@@ -9148,8 +9062,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-11-12",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2663B0055",
@@ -9165,8 +9078,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-11-19",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2652B0052",
@@ -9182,8 +9094,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": "2026-11-17",
-      "reviewer_amt": 22727000,
-      "review_result": ""
+      "reviewer_amt": 22727000
     },
     {
       "support_no": "2682B0168",
@@ -9199,8 +9110,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2641B0170",
@@ -9216,8 +9126,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2662B0114",
@@ -9233,8 +9142,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2641B0171",
@@ -9250,8 +9158,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2641B0172",
@@ -9267,8 +9174,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2682B0169",
@@ -9284,8 +9190,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2685B0099",
@@ -9301,8 +9206,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2685B0100",
@@ -9318,8 +9222,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2685B0101",
@@ -9335,8 +9238,7 @@
       "supplement_req_date": null,
       "supplement_sub_date": null,
       "plan_check_date": null,
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     },
     {
       "support_no": "2691G0009",
@@ -9352,8 +9254,7 @@
       "supplement_req_date": "2026-12-17",
       "supplement_sub_date": "2026-12-17",
       "plan_check_date": "2026-12-17",
-      "reviewer_amt": 0,
-      "review_result": ""
+      "reviewer_amt": 0
     }
   ]
 }

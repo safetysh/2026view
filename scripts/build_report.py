@@ -8,7 +8,7 @@
 
 실행 예시:
   /usr/bin/python3 scripts/build_report.py
-  /usr/bin/python3 scripts/build_report.py --input-dir /home/antigravity/upload --privacy mask
+  /usr/bin/python3 scripts/build_report.py --input-dir ./raw_data --privacy mask
 """
 
 from __future__ import annotations
@@ -17,8 +17,10 @@ import argparse
 import datetime
 import glob
 import json
+import os
 import re
 import sys
+import zipfile
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -304,29 +306,77 @@ def _extract_region_key(filename: str) -> str | None:
     return "대전" if key.startswith("대전") else key
 
 
+MAX_XLSX_FILE_BYTES = 50 * 1024 * 1024  # 50MB
+MAX_XLSX_UNCOMPRESSED_BYTES = 250 * 1024 * 1024  # 250MB
+
+
+def validate_xlsx_file(fp: Path) -> None:
+    """XLSX 입력 파일 크기 및 압축 해제 총량(Zip Bomb) 사전 검증 (SEC-09)."""
+    resolved = fp.resolve()
+    if not resolved.is_file():
+        raise FileNotFoundError(f"엑셀 파일이 존재하지 않습니다: {resolved}")
+    file_size = resolved.stat().st_size
+    if file_size > MAX_XLSX_FILE_BYTES:
+        raise ValueError(
+            f"엑셀 파일 크기 상한({MAX_XLSX_FILE_BYTES // (1024 * 1024)}MB) 초과: "
+            f"{resolved.name} ({file_size:,} bytes)"
+        )
+    if not zipfile.is_zipfile(resolved):
+        raise ValueError(f"유효한 XLSX(ZIP) 형식이 아닙니다: {resolved.name}")
+    with zipfile.ZipFile(resolved, "r") as zf:
+        total_uncompressed = sum(info.file_size for info in zf.infolist())
+    if total_uncompressed > MAX_XLSX_UNCOMPRESSED_BYTES:
+        raise ValueError(
+            f"엑셀 내부 압축해제 크기 상한({MAX_XLSX_UNCOMPRESSED_BYTES // (1024 * 1024)}MB) 초과: "
+            f"{resolved.name} ({total_uncompressed:,} bytes)"
+        )
+
+
+def serialize_js_json(json_text: str) -> str:
+    """JS 래퍼(data/national_2026.js) 출력용 특수문자 안전 이스케이프 (SEC-10)."""
+    return (
+        json_text.replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
 def discover_input_files(input_dir: str | None) -> list[Path]:
     """7개 권역 엑셀 파일(*권역*.xlsx) 자동 탐색 (권역별 최신 파일 우선 선택)."""
     best_found: dict[str, Path] = {}
     search_dirs: list[Path] = []
     if input_dir:
-        search_dirs.append(Path(input_dir))
+        candidate = Path(input_dir).expanduser().resolve()
+        if not candidate.is_dir():
+            raise NotADirectoryError(f"--input-dir 경로가 유효한 디렉터리가 아닙니다: {candidate}")
+        search_dirs.append(candidate)
     else:
         repo_root = Path(__file__).resolve().parent.parent
+        env_input_dir = os.environ.get("REPORT_INPUT_DIR", "").strip()
+        if env_input_dir:
+            search_dirs.append(Path(env_input_dir).expanduser().resolve())
+        home_dir = Path.home()
         search_dirs.extend(
             [
-                Path("/home/antigravity/upload"),
+                home_dir / "upload",
                 repo_root / "raw_data",
                 repo_root,
-                Path("/home/antigravity"),
+                home_dir,
             ]
         )
 
-    for d in search_dirs:
-        if not d.exists():
+    seen_dirs: set[Path] = set()
+    for raw_d in search_dirs:
+        d = raw_d.resolve()
+        if d in seen_dirs or not d.is_dir():
             continue
+        seen_dirs.add(d)
+        escaped_base = glob.escape(str(d))
         raw_paths: list[Path] = []
         for pattern in ("*권역*.xlsx", "*/*권역*.xlsx"):
-            raw_paths.extend(Path(p) for p in glob.glob(str(d / pattern)))
+            raw_paths.extend(Path(p) for p in glob.glob(os.path.join(escaped_base, pattern)))
 
         by_region: dict[str, list[Path]] = {}
         for p in raw_paths:
@@ -351,7 +401,7 @@ def discover_input_files(input_dir: str | None) -> list[Path]:
         raise FileNotFoundError(
             f"7개 권역 엑셀 파일(*권역*.xlsx)을 모두 찾지 못했습니다. "
             f"발견: {[p.name for p in best_found.values()]}, 누락 권역: {missing} "
-            f"(탐색 경로: {[str(d) for d in search_dirs]})"
+            f"(탐색 경로 수: {len(seen_dirs)})"
         )
     return [best_found[k] for k in CANONICAL_REGION_KEYS]
 
@@ -453,23 +503,42 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
         "클린사업참여구분",
     ]
 
-    for fp in files:
+    def _open_xlsx_rows(fp: Path):
+        validate_xlsx_file(fp)
         wb = openpyxl.load_workbook(fp, read_only=True, data_only=True)
-        ws = wb.active
-        rows_iter = ws.iter_rows(values_only=True)
-        raw_headers = next(rows_iter)
-        headers = [str(h).strip() if h is not None else "" for h in raw_headers]
+        try:
+            ws = wb.active
+            if ws is None:
+                raise ValueError(f"{fp.name} 활성 워크시트가 존재하지 않습니다.")
+            raw_iter = ws.iter_rows(values_only=True)
+            raw_headers = next(raw_iter, None)
+            if raw_headers is None:
+                raise ValueError(f"{fp.name} 시트가 비어 있어 1행 헤더를 읽을 수 없습니다.")
+            headers = [str(h).strip() if h is not None else "" for h in raw_headers]
 
-        # 1행 헤더명 동적 매핑 (컬럼 위치 하드코딩 금지)
-        hmap: dict[str, int] = {}
-        for idx, h in enumerate(headers):
-            if h and h not in hmap:
-                hmap[h] = idx
+            # 1행 헤더명 동적 매핑 (컬럼 위치 하드코딩 금지)
+            hmap_local: dict[str, int] = {}
+            for idx, h in enumerate(headers):
+                if h and h not in hmap_local:
+                    hmap_local[h] = idx
 
-        missing = [h for h in required_headers if h not in hmap]
-        if missing:
+            missing = [h for h in required_headers if h not in hmap_local]
+            if missing:
+                raise KeyError(f"{fp.name} 필수 헤더 누락: {missing}")
+        except BaseException:
             wb.close()
-            raise KeyError(f"{fp.name} 필수 헤더 누락: {missing}")
+            raise
+
+        def _rows_with_close():
+            try:
+                yield from raw_iter
+            finally:
+                wb.close()
+
+        return hmap_local, _rows_with_close()
+
+    for fp in files:
+        hmap, rows_iter = _open_xlsx_rows(fp)
 
         def get(row: tuple[Any, ...], col: str) -> Any:
             idx = hmap[col]
@@ -495,7 +564,6 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
             # 2) 기관명·광역권·사업구분 매핑
             org = str(get(row, "기관명") or "").strip()
             if org not in ORG_INFO:
-                wb.close()
                 raise ValueError(f"미등록 기관명 발견: {org!r} (파일: {fp.name})")
             region = ORG_INFO[org]["region"]
             reg_col = str(get(row, "권역") or "").strip()
@@ -504,7 +572,6 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
 
             support_no = str(get(row, "재정지원번호") or "").strip()
             if len(support_no) < 5:
-                wb.close()
                 raise ValueError(f"비정상 재정지원번호: {support_no!r} (파일: {fp.name})")
             code5 = support_no[4]
             clean_type = str(get(row, "클린사업참여구분") or "").strip()
@@ -749,8 +816,6 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
                         }
                     )
 
-        wb.close()
-
     # 정렬
     special_reductions.sort(key=lambda x: (-x["reduction_amt"], x["support_no"]))
     prepay_monitoring.sort(key=lambda x: (x["prepay_date"] or "", x["support_no"]))
@@ -931,9 +996,19 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
     data_as_of = fmt_date(max_dates["결정일"]) or datetime.date.today().isoformat()
 
     # privacy_mode == 'aggregate'일 경우 개별 사업장 목록 제외
-    out_special = [] if privacy_mode == "aggregate" else special_reductions
+    # 보안 최소화(SEC-04): 웹 화면에 미사용되는 자유서술 필드(recovery_reason, review_result)는
+    # 공개 JSON/JS에서 제외하고 내부 엑셀(_excel_lists)에만 유지합니다.
+    out_special = (
+        []
+        if privacy_mode == "aggregate"
+        else [{k: v for k, v in item.items() if k != "recovery_reason"} for item in special_reductions]
+    )
     out_prepay = [] if privacy_mode == "aggregate" else prepay_monitoring
-    out_pending = [] if privacy_mode == "aggregate" else pending_2026
+    out_pending = (
+        []
+        if privacy_mode == "aggregate"
+        else [{k: v for k, v in item.items() if k != "review_result"} for item in pending_2026]
+    )
 
     payload = {
         "meta": {
@@ -942,7 +1017,7 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
             "data_as_of": data_as_of,
             "max_dates": {k: fmt_date(v) for k, v in max_dates.items()},
             "privacy_mode": privacy_mode,
-            "source_files": [p.name for p in files],
+            "source_file_count": len(files),
             "validation": {
                 "total_rows": total_rows,
                 "excluded_rows": excluded_total,
@@ -960,7 +1035,7 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
                 "biz_cross_verified": True,
                 "biz_cross_counts": {f"{k[0]}:{k[1]}": v for k, v in sorted(biz_cross_counts.items())},
                 "region_mismatch_count": region_mismatch_count,
-                "payment_overrides_applied": payment_overrides_applied,
+                "payment_overrides_count": len(payment_overrides_applied),
             },
         },
         "businesses": [
@@ -990,12 +1065,13 @@ def parse_and_aggregate(files: list[Path], privacy_mode: str) -> dict[str, Any]:
         "special_reductions": out_special,
         "prepay_monitoring": out_prepay,
         "pending_2026": out_pending,
-        # 엑셀 생성용 원천 리스트 (JSON 직렬화 시 제거)
+        # 내부 엑셀·로컬 로그 전용 원천 데이터 (공개 JSON/JS 직렬화 시 제외)
         "_excel_lists": {
             "special_reductions": special_reductions,
             "prepay_monitoring": prepay_monitoring,
             "pending_2026": pending_2026,
         },
+        "_payment_overrides_applied": payment_overrides_applied,
     }
     return payload
 
@@ -1667,7 +1743,8 @@ def main() -> int:
 
         json_text = json.dumps(json_payload, ensure_ascii=False, indent=2)
         json_out.write_text(json_text, encoding="utf-8")
-        js_out.write_text(f"window.__DASHBOARD_DATA__ = {json_text};\n", encoding="utf-8")
+        js_safe_text = serialize_js_json(json_text)
+        js_out.write_text(f"window.__DASHBOARD_DATA__ = {js_safe_text};\n", encoding="utf-8")
         print(f"[3/4] JSON/JS 데이터 생성: {json_out} ({len(json_text):,} bytes)")
 
     # 자가 검증 체크섬 비교 리포트
@@ -1702,8 +1779,9 @@ def main() -> int:
     print(f"  - 산재예방(B)       : 결정 {s_b['decision']:,}원 ({s_b['decision_rate']:.1f}%) | 지급 {s_b['payment']:,}원 ({s_b['payment_rate']:.1f}%)")
     print(f"  - 소규모특화(I+G)   : 결정 {s_ig['decision']:,}원 ({s_ig['decision_rate']:.1f}%) | 지급 {s_ig['payment']:,}원 ({s_ig['payment_rate']:.1f}%)")
     print(f"  - 2026 미결정 대기  : {v['pending_2026_count']}건 ({v['pending_2026_request_amt']:,}원)")
-    if v.get("payment_overrides_applied"):
-        for ov in v["payment_overrides_applied"]:
+    overrides_log = data.get("_payment_overrides_applied") or v.get("payment_overrides_applied")
+    if overrides_log:
+        for ov in overrides_log:
             print(
                 f"  - 지급액 고정 보정  : {ov['support_no']} ({ov['org']}) "
                 f"{ov['raw_payment_2026']:,}원 -> {ov['fixed_payment_2026']:,}원 [{ov['month']}]"

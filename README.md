@@ -4,7 +4,8 @@
 
 - **웹 대시보드 (GitHub Pages)**: https://safetysh.github.io/2026view/ *(조회 전용 · 다운로드 버튼 제거 · 검색엔진 색인 차단)*
 - **데이터 기준일**: `2026-11-30` (최신 결정일 기준)
-- **공개 범위 보호**: Public 저장소 보안 기준에 따라 원천 ERP 파일 및 통합 엑셀 보고서(`reports/*.xlsx`)는 `.gitignore`로 차단하며, 개별 사업장명은 가운데 마스킹(예: `(주)마디***`) 처리되어 있습니다.
+- **공개 범위 보호**: Public 저장소 보안 기준에 따라 원천 ERP 파일 및 통합 엑셀 보고서(`reports/*.xlsx`)는 `.gitignore`와 `.githooks/pre-commit`으로 차단하며, 개별 사업장명은 가운데 마스킹(예: `(주)마디***`) 처리되어 있습니다.
+- **Public 호스팅 접근통제 원칙**: `robots.txt`와 `<meta name="robots">`는 검색엔진 색인 차단용 권고이며 인증·접근통제 수단이 아닙니다. Public GitHub Pages 환경에서는 `data/national_2026.{json,js}`를 누구나 직접 조회할 수 있으므로, **외부 공개가 허용된 범위의 데이터만 `data/`에 배포**하고 내부용 실명·자유서술 항목은 로컬 전용 통합 엑셀(`reports/*.xlsx`)로만 관리합니다.
 
 ---
 
@@ -53,8 +54,9 @@
 7개 권역 엑셀 파일(`*권역.xlsx`)을 `raw_data/` 폴더(또는 지정 경로)에 배치한 뒤 아래 명령을 실행합니다.
 
 ```bash
-# 최초 1회 openpyxl 설치 (Ubuntu/Debian 기준)
-sudo apt-get install -y python3-openpyxl
+# 최초 1회 의존성 설치 (Ubuntu/Debian 패키지 또는 pip 택 1)
+sudo apt-get install -y python3-openpyxl python3-defusedxml
+# 또는: pip install -r requirements.txt
 
 # 기본 실행 (사업장명 마스킹 적용)
 /usr/bin/python3 scripts/build_report.py --input-dir ./raw_data --privacy mask

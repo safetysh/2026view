@@ -6,6 +6,7 @@
   <title>2026년 안전일터 조성지원 사업(건설업) 전국 실적 통합 대시보드</title>
   <meta name="description" content="2026년 안전일터 조성지원 사업(건설업) 전국 7개 광역권 · 31개 일선기관 사업실적, 월별 추이, 특이사업장 감액 및 선지급 모니터링 통합 대시보드" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316325c'/%3E%3Crect x='6' y='16' width='5' height='10' rx='1.5' fill='%2360a5fa'/%3E%3Crect x='13.5' y='10' width='5' height='16' rx='1.5' fill='%23ffffff'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1.5' fill='%232dd4bf'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -1987,7 +1988,8 @@
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function niceAxisMax(rawMax, ticks = 4) {
@@ -2019,22 +2021,40 @@
       // =========================================================================
       // Theme Toggle
       // =========================================================================
+      function readSavedTheme() {
+        try {
+          const val = localStorage.getItem("view2026_theme");
+          return val === "dark" || val === "light" ? val : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeSavedTheme(theme) {
+        try {
+          localStorage.setItem("view2026_theme", theme);
+        } catch (_) {
+          // 스토리지 차단(시크릿 모드·보안 정책) 환경에서는 메모리 상태만 유지
+        }
+      }
+
       function initTheme() {
-        const saved = localStorage.getItem("view2026_theme");
+        const saved = readSavedTheme();
         const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         const theme = saved || (prefersDark ? "dark" : "light");
         applyTheme(theme);
 
         $("#btn-theme").addEventListener("click", () => {
           const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          localStorage.setItem("view2026_theme", next);
+          writeSavedTheme(next);
           applyTheme(next);
         });
       }
 
       function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        $("#btn-theme").textContent = theme === "dark" ? "라이트 모드" : "다크 모드";
+        const safeTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", safeTheme);
+        $("#btn-theme").textContent = safeTheme === "dark" ? "라이트 모드" : "다크 모드";
       }
 
       // =========================================================================
@@ -2393,7 +2413,8 @@
               e.preventDefault();
               const key = row.dataset.biz;
               setBizFilter(key, { toggle: true });
-              const nextEl = $(`#biz-breakdown .biz-selectable[data-biz="${key}"]`);
+              const safeKey = window.CSS && typeof CSS.escape === "function" ? CSS.escape(key) : String(key).replace(/["\\]/g, "\\$&");
+              const nextEl = $(`#biz-breakdown .biz-selectable[data-biz="${safeKey}"]`);
               if (nextEl) nextEl.focus();
             }
           });
@@ -2682,7 +2703,7 @@
               <g class="m-slot" data-idx="${i}" style="cursor:pointer">
                 <rect x="${xD}" y="${yD}" width="${barW}" height="${Math.max(1, hD)}" rx="3" fill="var(--chart-decision)" />
                 <rect x="${xP}" y="${yP}" width="${barW}" height="${Math.max(1, hP)}" rx="3" fill="var(--chart-payment)" />
-                <text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">${s.label}</text>
+                <text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">${escapeHtml(s.label)}</text>
                 <rect x="${padL + slotW * i}" y="${padT}" width="${slotW}" height="${plotH + 26}" fill="transparent" />
               </g>
             `;
@@ -2708,7 +2729,7 @@
               <g class="m-slot" data-idx="${i}" style="cursor:pointer">
                 <circle cx="${cx}" cy="${yD}" r="4.2" fill="var(--chart-decision)" stroke="var(--bg-surface)" stroke-width="1.5" />
                 <circle cx="${cx}" cy="${yP}" r="4.2" fill="var(--chart-payment)" stroke="var(--bg-surface)" stroke-width="1.5" />
-                <text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">${s.label}</text>
+                <text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">${escapeHtml(s.label)}</text>
                 <rect x="${padL + slotW * i}" y="${padT}" width="${slotW}" height="${plotH + 26}" fill="transparent" />
               </g>
             `;
@@ -2729,7 +2750,7 @@
           const s = series[idx];
           const cumDecRate = scopeM.target > 0 ? (s.cum_decision / scopeM.target) * 100 : 0;
           const cumPayRate = scopeM.target > 0 ? (s.cum_payment / scopeM.target) * 100 : 0;
-          const ttHtml = `<div class="tt-title">${s.month} (${state.region === "ALL" ? "전국" : getRegionLabel(state.region)})</div>
+          const ttHtml = `<div class="tt-title">${escapeHtml(s.month)} (${escapeHtml(state.region === "ALL" ? "전국" : getRegionLabel(state.region))})</div>
                <div class="tt-row"><span class="tt-label">월 신규 결정</span><span class="tt-val">${fmtInt(s.new_decision)}원 (${fmtInt(s.new_decision_count)}건)</span></div>
                <div class="tt-row"><span class="tt-label">월 전체 지급</span><span class="tt-val">${fmtInt(s.payment)}원 (${fmtInt(s.payment_count)}건)</span></div>
                <div class="tt-row"><span class="tt-label">누적 결정(이월포함)</span><span class="tt-val">${fmtInt(s.cum_decision)}원 (${fmtPct(cumDecRate)})</span></div>
@@ -2781,7 +2802,7 @@
               const cpr = scopeM.target > 0 ? (s.cum_payment / scopeM.target) * 100 : 0;
               return `
                 <tr>
-                  <td class="col-center"><strong>${s.month}</strong></td>
+                  <td class="col-center"><strong>${escapeHtml(s.month)}</strong></td>
                   <td class="num">${fmtTableMoney(s.new_decision)}</td>
                   <td class="num">${fmtInt(s.new_decision_count)}건</td>
                   <td class="num">${fmtTableMoney(s.payment)}</td>
@@ -2895,10 +2916,10 @@
                 <tr class="${rowCls}">
                   <td class="col-center num"><strong>${escapeHtml(x.support_no)}</strong></td>
                   <td class="col-left">${escapeHtml(x.org)}</td>
-                  <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${x.biz_code})`}</td>
+                  <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${escapeHtml(x.biz_code)})`}</td>
                   <td class="col-left">${escapeHtml(x.company)}</td>
-                  <td class="col-center num">${x.decision_date || "-"}</td>
-                  <td class="col-center num">${x.confirm_date || "-"}</td>
+                  <td class="col-center num">${escapeHtml(x.decision_date || "-")}</td>
+                  <td class="col-center num">${escapeHtml(x.confirm_date || "-")}</td>
                   <td class="num">${fmtInt(x.decision_amt)}</td>
                   <td class="num">${fmtInt(x.confirm_amt)}</td>
                   <td class="num"><strong style="color:${x.over_10m ? "var(--accent-red)" : "var(--accent-amber)"}">${fmtInt(x.reduction_amt)}</strong></td>
@@ -2949,12 +2970,12 @@
               <tr>
                 <td class="col-center num"><strong>${escapeHtml(x.support_no)}</strong></td>
                 <td class="col-left">${escapeHtml(x.org)}</td>
-                <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${x.biz_code})`}</td>
+                <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${escapeHtml(x.biz_code)})`}</td>
                 <td class="col-left">${escapeHtml(x.company)}</td>
-                <td class="col-center num">${x.receipt_date || "-"}</td>
+                <td class="col-center num">${escapeHtml(x.receipt_date || "-")}</td>
                 <td class="num">${fmtInt(x.request_amt)}</td>
-                <td class="col-center num">${x.supplement_req_date || "-"}</td>
-                <td class="col-center num">${x.plan_check_date || "-"}</td>
+                <td class="col-center num">${escapeHtml(x.supplement_req_date || "-")}</td>
+                <td class="col-center num">${escapeHtml(x.plan_check_date || "-")}</td>
                 <td class="num">${x.reviewer_amt > 0 ? fmtInt(x.reviewer_amt) : "-"}</td>
               </tr>
             `
@@ -3062,7 +3083,7 @@
             </div>
             <div>
               <div class="kpi-value num">${fmtInt(over30Cnt)}건 <span class="kpi-value-unit">30일↑ 경과</span></div>
-              <div class="kpi-sub-won num">60일↑ ${fmtInt(over60Cnt)}건 · 최장 경과 ${fmtInt(maxDays)}일 (${d.meta.data_as_of} 기준)</div>
+              <div class="kpi-sub-won num">60일↑ ${fmtInt(over60Cnt)}건 · 최장 경과 ${fmtInt(maxDays)}일 (${escapeHtml(d.meta.data_as_of)} 기준)</div>
             </div>
             <div class="kpi-footer num">
               <span>초과선지급(환수) <strong>${fmtInt(scopedOverPrepay.length)}건</strong></span>
@@ -3235,10 +3256,10 @@
                 <tr class="${rowCls}">
                   <td class="col-center num"><strong>${escapeHtml(x.support_no)}</strong></td>
                   <td class="col-left">${escapeHtml(x.org)}</td>
-                  <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${x.biz_code})`}</td>
+                  <td class="col-left">${x.biz === "B" ? "산재예방(B)" : `특화(${escapeHtml(x.biz_code)})`}</td>
                   <td class="col-left">${escapeHtml(x.company)}</td>
-                  <td class="col-center num">${x.decision_date || "-"}</td>
-                  <td class="col-center num">${x.prepay_date || "-"}</td>
+                  <td class="col-center num">${escapeHtml(x.decision_date || "-")}</td>
+                  <td class="col-center num">${escapeHtml(x.prepay_date || "-")}</td>
                   <td class="col-center">${dayBadge}</td>
                   <td class="num">${fmtInt(x.decision_amt)}</td>
                   <td class="num"><strong>${fmtInt(x.prepay_amt)}</strong></td>
@@ -3270,7 +3291,7 @@
         }
         $("#prepay-summary-strip").innerHTML = `
           <span>표시 건수: <strong>${pr.length}건</strong> (선지급액 합계 <strong>${fmtInt(pr.reduce((a, b) => a + b.prepay_amt, 0))}원</strong> · 잔금예상 <strong>${fmtInt(pr.reduce((a, b) => a + b.expected_balance, 0))}원</strong>)</span>
-          <span>※ 선지급일 오름차순 정렬 · 경과일수 ${d.meta.data_as_of} 기준 (30일↑ 주황 · 60일↑ 빨강)</span>
+          <span>※ 선지급일 오름차순 정렬 · 경과일수 ${escapeHtml(d.meta.data_as_of)} 기준 (30일↑ 주황 · 60일↑ 빨강)</span>
         `;
       }
 
